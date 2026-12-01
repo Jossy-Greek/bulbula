@@ -77,6 +77,28 @@ dashboard is still the source of truth.
 branches published from the banks' own lists, 12 leads pending. It skips
 existing names, so it is safe to rerun.
 
+### Database usage alert (Neon)
+
+Neon's free plan allows **5 GB of network transfer a month per project** (bytes leaving the database).
+In November 2026 this site used it up: the admin, the forms and every deploy failed until the 1st.
+A daily cron (`vercel.json` → `/cron/neon-usage`, 06:00 UTC) now reads each project's transfer from
+Neon's API (`lib/neon-usage.ts`) and tells the admin on Telegram:
+
+- **Warning** at 50%, or when the month's pace would pass the allowance before the reset (judged after
+  three days and 10% used).
+- **Alarm** at 80%.
+- A short "all fine" note on **Mondays**, so a silent week means the check itself is broken.
+
+It covers every project in the Neon account (Bulbula and the other sites), and it reads Neon's API,
+never the database, so it still works when the database is unreachable.
+
+Needs on Vercel (Production): `NEON_API_KEY` (Neon console → Account settings → API keys),
+`CRON_SECRET` (any long random string; Vercel sends it to the cron route) and the Telegram variables
+above. `NEON_PROJECT_ID` comes from the Neon integration. `NEON_TRANSFER_LIMIT_GB` overrides the 5.
+
+If it warns: don't deploy that site once it is close to 100% (a new deploy starts with an empty page
+cache and can't rebuild pages without the database), and look for what reads so much.
+
 ## Google Maps leads (2026-10-26)
 
 `scripts/data/google-maps-leads-2026-10-26.json` holds 160 places found by

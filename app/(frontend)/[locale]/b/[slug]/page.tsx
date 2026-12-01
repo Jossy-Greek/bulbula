@@ -12,8 +12,6 @@ import CorrectionForm from "@/components/CorrectionForm";
 import ShareButtons from "@/components/ShareButtons";
 import GoogleReviews from "@/components/GoogleReviews";
 import Reviews from "@/components/Reviews";
-import Stars from "@/components/Stars";
-import GoogleSummary from "@/components/GoogleSummary";
 import MenuSection from "@/components/MenuSection";
 import { services as serviceNames } from "@/data/services";
 import { getContent, isLocale, locales } from "@/data/content";
@@ -23,7 +21,9 @@ import { alternates, clip, placeLine } from "@/lib/seo";
 import { formatDistance, metres } from "@/lib/geo";
 import { getReviews } from "@/lib/reviews";
 
-export const revalidate = 300;
+// Admin edits refresh this at once (lib/revalidate.ts); the daily refresh is only a fallback,
+// kept long so the database (billed while awake) can sleep between edits.
+export const revalidate = 86400;
 // New listings published after a deploy are rendered on first visit.
 export const dynamicParams = true;
 
@@ -131,18 +131,6 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
                     )}
                   </p>
                 ) : null}
-                {l.google ? (
-                  <a
-                    href={maps}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold ring-1 ring-white/20 hover:bg-white/15"
-                  >
-                    <span className="text-sm font-extrabold text-white">{l.google.rating.toFixed(1)}</span>
-                    <Stars value={l.google.rating} size={12} />
-                    <span className="text-white/80">{(l.google.count === 1 ? c.ui.onGoogleOne : c.ui.onGoogle.replace("{n}", String(l.google.count)))}</span>
-                  </a>
-                ) : null}
               </div>
               {l.offer ? (
                 <p className="mt-4 inline-flex items-start gap-2 rounded-xl bg-marigold-soft px-4 py-2.5 text-[15px] font-semibold text-river">
@@ -202,7 +190,6 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
             ) : null}
             {showMenus && l.menu.length ? <MenuSection menu={l.menu} source={l.menuSource} ui={c.ui} locale={locale} /> : null}
             <Reviews slug={l.slug} summary={summary} c={c} />
-            {l.google ? <GoogleSummary google={l.google} mapsUrl={maps} ui={c.ui} /> : null}
             <GoogleReviews placeId={l.googlePlaceId} hasPhone={Boolean(l.phone)} ui={c.ui} locale={locale} />
             {l.lat != null && l.lng != null ? (
               <div>
