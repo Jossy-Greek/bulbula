@@ -59,7 +59,7 @@ export type Listing = {
  */
 export type CardListing = Pick<
   Listing,
-  "id" | "slug" | "name" | "category" | "description" | "generated" | "landmark" | "address" | "lat" | "lng" | "phone" | "mapsUrl" | "hoursSpec" | "hours" | "photo" | "claimed" | "unconfirmed"
+  "id" | "slug" | "name" | "category" | "description" | "generated" | "landmark" | "address" | "lat" | "lng" | "phone" | "mapsUrl" | "hoursSpec" | "hours" | "photo" | "claimed" | "unconfirmed" | "featured" | "offer"
 >;
 
 /** A card's share of a listing. Auto-written descriptions are dropped (cards hide them anyway). */
@@ -83,6 +83,9 @@ export function toCard(l: Listing): CardListing {
     photo: l.photo,
     claimed: l.claimed,
     unconfirmed: l.unconfirmed,
+    // Featured places show their badge and offer line on cards too.
+    featured: l.featured,
+    offer: l.offer,
   };
 }
 
