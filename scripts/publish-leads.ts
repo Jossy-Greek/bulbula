@@ -3,6 +3,7 @@
  *
  *   DRY_RUN=1 npx payload run scripts/publish-leads.ts
  *   npx payload run scripts/publish-leads.ts
+ *   AREA=tulu-dimtu npx payload run scripts/publish-leads.ts   # one area only
  *
  * Takes every pending listing that came from research (source "admin", no
  * submitter) and sets status published + unconfirmed. Owner submissions are
@@ -21,11 +22,22 @@ const REJECT: Record<string, string> = {
 };
 
 const payload = await getPayload({ config });
-const pending = (await payload.find({ collection: "businesses", where: { status: { equals: "pending" } }, locale: "en", limit: 5000, depth: 0 })).docs;
+const AREA = process.env.AREA;
+const area = AREA ? (await payload.find({ collection: "areas", where: { slug: { equals: AREA } }, limit: 1, depth: 0 })).docs[0] : null;
+if (AREA && !area) throw new Error(`No area ${AREA}`);
+const pending = (
+  await payload.find({
+    collection: "businesses",
+    where: { status: { equals: "pending" }, ...(area ? { area: { equals: area.id } } : {}) },
+    locale: "en",
+    limit: 5000,
+    depth: 0,
+  })
+).docs;
 
 let published = 0;
 for (const b of pending) {
-  if (b.submitter?.name || b.source !== "admin") continue; // owner submissions stay in the queue
+  if (b.submitter?.name || (b.source !== "admin" && b.source !== "osm")) continue; // owner submissions stay in the queue
   if (KEEP_PENDING.has(b.name)) {
     console.log(`  keep pending: ${b.name}`);
     continue;
