@@ -115,15 +115,6 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[s
           </div>
         </section>
 
-        {points.length ? (
-          <section className="border-y border-border bg-raised py-14 sm:py-20">
-            <div className="container-x">
-              <SectionHeader eyebrow={c.mapSection.eyebrow} title={f(t.map)} locale={locale} />
-              <MapLoader points={points} locale={locale} detailsLabel={c.ui.details} mapsLabel={c.ui.openInMaps} fit />
-              <p className="mt-2 text-xs text-muted">{c.ui.osmCredit}</p>
-            </div>
-          </section>
-        ) : null}
 
         <section className="py-14 sm:py-20">
           <div className="container-x">
@@ -135,6 +126,16 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[s
             </ul>
           </div>
         </section>
+
+        {points.length ? (
+          <section className="border-y border-border bg-raised py-14 sm:py-20">
+            <div className="container-x">
+              <SectionHeader eyebrow={c.mapSection.eyebrow} title={f(t.map)} locale={locale} />
+              <MapLoader points={points} locale={locale} detailsLabel={c.ui.details} mapsLabel={c.ui.openInMaps} fit />
+              <p className="mt-2 text-xs text-muted">{c.ui.osmCredit}</p>
+            </div>
+          </section>
+        ) : null}
 
         {areas.length > 1 ? (
           <section className="border-t border-border py-12">

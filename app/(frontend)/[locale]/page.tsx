@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, Download, Plus, Smartphone } from "lucide-react";
+import { ArrowRight, Check, Download, MapPin, Plus, Smartphone } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SectionHeader from "@/components/SectionHeader";
@@ -17,7 +17,6 @@ import { localeHref } from "@/lib/href";
 import { getLatestReviews } from "@/lib/reviews";
 import { getProof, shown } from "@/lib/proof";
 import OwnerProof from "@/components/OwnerProof";
-import AreaCards from "@/components/AreaCards";
 
 // Admin edits refresh this at once (lib/revalidate.ts); the daily refresh is only a fallback,
 // kept long so the database (billed while awake) can sleep between edits.
@@ -83,7 +82,40 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           <h1 className="font-display rise rise-2 mt-5 max-w-3xl text-[2.6rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[68px]">{c.hero.title}</h1>
           <p className="rise rise-3 mt-5 max-w-xl text-[17px] leading-relaxed text-white/80">{c.hero.body}</p>
 
-          <div className="rise rise-4 relative z-30 mt-9">
+
+          {/* Areas come first and big: pick one, then see the businesses inside it (/areas/[slug]). */}
+          <div className="rise rise-3 mt-8">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{c.areasSection.title}</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {areas.map((a) => (
+                <li key={a.slug}>
+                  <Link
+                    href={localeHref(locale, `/areas/${a.slug}`)}
+                    prefetch={false}
+                    className="group flex h-full items-center gap-4 rounded-[20px] border-2 border-b-[5px] border-white/25 bg-white/10 p-5 backdrop-blur-sm transition-[transform,background-color,border-color] hover:-translate-y-0.5 hover:border-marigold hover:bg-white/15 active:translate-y-0"
+                  >
+                    <span className="grid h-14 w-14 flex-none place-items-center rounded-2xl bg-marigold text-river transition-transform group-hover:-rotate-6 group-hover:scale-110">
+                      <MapPin className="h-7 w-7" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="font-display block text-2xl font-extrabold leading-tight sm:text-[1.7rem]">{a.name}</span>
+                      <span className="mt-1 block text-sm text-white/70">
+                        {[a.subCity, a.count === 1 ? c.areasSection.one : c.areasSection.places.replace("{n}", String(a.count))].filter(Boolean).join(" · ")}
+                      </span>
+                    </span>
+                    <ArrowRight className="h-6 w-6 flex-none text-marigold transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-white/65">
+              {c.areasSection.soon.title}.{" "}
+              <Link href={localeHref(locale, "/about")} className="font-semibold text-marigold underline-offset-4 hover:underline">
+                {c.areasSection.soon.link}
+              </Link>
+            </p>
+          </div>
+          <div className="rise rise-4 relative z-30 mt-8">
             <HeroSearch
               locale={locale}
               ui={c.ui}
@@ -91,23 +123,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               places={listings.map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, icon: l.category.icon }))}
             />
           </div>
-
-          <ul className="rise rise-4 -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-            {withCount
-              .filter((x) => x.group === "business")
-              .slice(0, 5)
-              .map((x) => (
-                <li key={x.slug} className="flex-none">
-                  <Link
-                    href={`${localeHref(locale, "/businesses")}?c=${x.slug}`}
-                    prefetch={false}
-                    className="chip chip-dark"
-                  >
-                    <CategoryIcon name={x.icon} className="h-4 w-4 text-marigold" /> {x.name}
-                  </Link>
-                </li>
-              ))}
-          </ul>
 
           <dl className="rise rise-4 mt-10 flex flex-wrap gap-x-10 gap-y-4">
             <div className="flex flex-col-reverse">
@@ -129,16 +144,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </section>
 
       <main>
-        {/* Areas first: pick a neighbourhood, then its places in detail (/areas/[slug]). */}
         <section className="py-14 sm:py-20">
-          <div className="container-x">
-            <SectionHeader eyebrow={c.areasSection.eyebrow} title={c.areasSection.title} locale={locale} />
-            <p className="-mt-4 mb-6 text-muted">{c.areasSection.body}</p>
-            <AreaCards areas={areas} listings={listings} c={c} locale={locale} />
-          </div>
-        </section>
-
-        <section className="border-t border-border py-14 sm:py-20">
           <div className="container-x">
             <SectionHeader eyebrow={c.categoriesSection.eyebrow} title={c.categoriesSection.title} locale={locale} />
             {(["business", "community"] as const).map((group) => {
