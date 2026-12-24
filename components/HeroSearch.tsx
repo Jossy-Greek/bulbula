@@ -2,13 +2,14 @@
 
 import { useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 import CategoryIcon from "./CategoryIcon";
 import { matchesQuery } from "@/lib/search";
 import { localeHref } from "@/lib/href";
 import type { Content } from "@/data/content";
+import { useSavedArea } from "@/lib/area-pref";
 
-type Place = { slug: string; name: string; category: string; icon: string };
+type Place = { slug: string; name: string; category: string; icon: string; area?: string };
 type Cat = { slug: string; name: string; icon: string; count: number };
 type Option = { kind: "category" | "place" | "search"; label: string; sub?: string; icon?: string; href: string };
 
@@ -16,8 +17,9 @@ type Option = { kind: "category" | "place" | "search"; label: string; sub?: stri
  * The home-page search with suggestions as you type: matching categories and
  * places, then "search for …". Keyboard: ↑ ↓ to move, Enter to open, Esc to close.
  * Without JavaScript it is still a plain GET form to /businesses?q=.
+ * When the visitor has a remembered area, suggestions and results stay in it (one tap widens it).
  */
-export default function HeroSearch({ locale, ui, places, categories }: { locale: Content["locale"]; ui: Content["ui"]; places: Place[]; categories: Cat[] }) {
+export default function HeroSearch({ locale, ui, places, categories, areas = [], t }: { locale: Content["locale"]; ui: Content["ui"]; places: Place[]; categories: Cat[]; areas?: { slug: string; name: string }[]; t?: Pick<Content["areasSection"], "searchIn" | "everywhere"> }) {
   const router = useRouter();
   const id = useId();
   const [q, setQ] = useState("");
@@ -25,20 +27,27 @@ export default function HeroSearch({ locale, ui, places, categories }: { locale:
   const [active, setActive] = useState(0);
   const box = useRef<HTMLFormElement>(null);
   const list = localeHref(locale, "/businesses");
+  const saved = useSavedArea();
+  const [everywhere, setEverywhere] = useState(false);
+  const scope = everywhere ? undefined : areas.find((a) => a.slug === saved);
+  const inScope = scope ? places.filter((p) => p.area === scope.slug) : places;
+  const withArea = (href: string) => (scope ? `${href}${href.includes("?") ? "&" : "?"}a=${scope.slug}` : href);
 
   const options = useMemo<Option[]>(() => {
     const t = q.trim();
     if (t.length < 2) return [];
+    const count = (c: Cat) => (scope ? inScope.filter((p) => p.category === c.name).length : c.count);
     const cats = categories
-      .filter((c) => c.count > 0 && matchesQuery(c.name, t))
+      .filter((c) => count(c) > 0 && matchesQuery(c.name, t))
       .slice(0, 3)
-      .map((c) => ({ kind: "category" as const, label: c.name, sub: ui.results.replace("{n}", String(c.count)), icon: c.icon, href: `${list}?c=${c.slug}` }));
-    const found = places
+      .map((c) => ({ kind: "category" as const, label: c.name, sub: ui.results.replace("{n}", String(count(c))), icon: c.icon, href: withArea(`${list}?c=${c.slug}`) }));
+    const found = inScope
       .filter((p) => matchesQuery(`${p.name} ${p.category}`, t))
       .slice(0, 5)
       .map((p) => ({ kind: "place" as const, label: p.name, sub: p.category, icon: p.icon, href: localeHref(locale, `/b/${p.slug}`) }));
-    return [...cats, ...found, { kind: "search" as const, label: `“${t}”`, sub: ui.searchButton, href: `${list}?q=${encodeURIComponent(t)}` }];
-  }, [q, places, categories, list, locale, ui]);
+    return [...cats, ...found, { kind: "search" as const, label: `“${t}”`, sub: ui.searchButton, href: withArea(`${list}?q=${encodeURIComponent(t)}`) }];
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- withArea and count only read scope/inScope, listed here
+  }, [q, inScope, scope, categories, list, locale, ui]);
 
   const show = open && options.length > 0;
   const go = (o: Option) => {
@@ -47,6 +56,7 @@ export default function HeroSearch({ locale, ui, places, categories }: { locale:
   };
 
   return (
+    <div className="max-w-2xl">
     <form
       ref={box}
       action={list}
@@ -60,7 +70,7 @@ export default function HeroSearch({ locale, ui, places, categories }: { locale:
       onBlur={(e) => {
         if (!box.current?.contains(e.relatedTarget as Node)) setOpen(false);
       }}
-      className="relative flex max-w-2xl gap-2 rounded-[22px] bg-white p-2 shadow-[0_6px_0_rgba(0,0,0,0.28)]"
+      className="relative flex gap-2 rounded-[22px] bg-white p-2 shadow-[0_6px_0_rgba(0,0,0,0.28)]"
     >
       <label className="relative flex-1">
         <span className="sr-only">{ui.search}</span>
@@ -95,6 +105,7 @@ export default function HeroSearch({ locale, ui, places, categories }: { locale:
           className="h-12 w-full rounded-xl bg-transparent pl-11 pr-3 text-[16px] text-ink placeholder:text-[#7b8c8f] focus:outline-none"
         />
       </label>
+      {scope ? <input type="hidden" name="a" value={scope.slug} /> : null}
       <button type="submit" className="btn btn-marigold">
         {ui.searchButton}
       </button>
@@ -130,5 +141,15 @@ export default function HeroSearch({ locale, ui, places, categories }: { locale:
         </ul>
       ) : null}
     </form>
+    {scope && t ? (
+      <p className="mt-2.5 flex flex-wrap items-center gap-x-2 text-sm text-white/75">
+        <MapPin className="h-4 w-4 text-marigold" aria-hidden="true" /> {t.searchIn.replace("{a}", scope.name)}
+        <span aria-hidden="true">·</span>
+        <button type="button" onClick={() => setEverywhere(true)} className="min-h-9 font-semibold text-marigold underline-offset-4 hover:underline">
+          {t.everywhere}
+        </button>
+      </p>
+    ) : null}
+    </div>
   );
 }
