@@ -17,6 +17,7 @@ import * as migration_20261124_112823_users_reviewer_role from './20261124_11282
 import * as migration_20261126_111306_owner_stats_key from './20261126_111306_owner_stats_key';
 import * as migration_20261126_114241_featured_tools from './20261126_114241_featured_tools';
 import * as migration_20261224_094536_areas from './20261224_094536_areas';
+import * as migration_20261224_160000_summit_area from './20261224_160000_summit_area';
 
 export const migrations = [
   {
@@ -113,5 +114,10 @@ export const migrations = [
     up: migration_20261224_094536_areas.up,
     down: migration_20261224_094536_areas.down,
     name: '20261224_094536_areas'
+  },
+  {
+    up: migration_20261224_160000_summit_area.up,
+    down: migration_20261224_160000_summit_area.down,
+    name: '20261224_160000_summit_area',
   },
 ];
