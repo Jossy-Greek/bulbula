@@ -23,7 +23,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
     <>
       <Nav c={c} />
       <PageHero eyebrow={c.footer.privacy} title={p.title} intro={p.intro} />
-      <main className="py-12 sm:py-16">
+      <main id="main" tabIndex={-1} className="py-12 sm:py-16">
         <article className="container-x max-w-3xl space-y-10">
           <p className="text-sm text-muted">
             {p.updated}: <time dateTime={UPDATED}>{UPDATED}</time>

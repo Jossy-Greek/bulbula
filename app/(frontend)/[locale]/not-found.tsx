@@ -20,7 +20,7 @@ export default function NotFound() {
   return (
     <>
       <NavClient c={navText(c)} />
-      <main className="container-x flex flex-1 flex-col items-center justify-center py-32 text-center">
+      <main id="main" tabIndex={-1} className="container-x flex flex-1 flex-col items-center justify-center py-32 text-center">
         <p className="font-display text-6xl font-extrabold text-teal">404</p>
         <h1 className="font-display mt-4 text-3xl font-extrabold text-river">{t.title}</h1>
         <p className="mt-3 max-w-md text-muted">{t.body}</p>

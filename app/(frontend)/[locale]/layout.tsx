@@ -57,6 +57,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   return (
     <html lang={locale} data-scroll-behavior="smooth" className={`h-full ${fonts}`}>
       <body className="flex min-h-full flex-col">
+        <a href="#main" className="sr-only z-[2000] rounded-xl bg-marigold px-4 py-3 font-semibold text-river focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          {getContent(locale).ui.skip}
+        </a>
         {children}
         <Tracker />
       </body>

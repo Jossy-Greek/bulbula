@@ -60,7 +60,7 @@ export default async function OwnerStatsPage({ params }: PageProps<"/[locale]/st
           </p>
         ) : null}
       </PageHero>
-      <main className="py-12 sm:py-16">
+      <main id="main" tabIndex={-1} className="py-12 sm:py-16">
         <div className="container-x max-w-4xl space-y-10">
           {stats.now.visits === 0 ? <p className="rounded-xl bg-marigold-soft/60 px-4 py-3 text-ink ring-1 ring-marigold/40">{t.empty}</p> : null}
 

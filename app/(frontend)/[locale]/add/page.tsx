@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import AddForm from "@/components/AddForm";
-import { alternates } from "@/lib/seo";
+import { alternates, ogImages } from "@/lib/seo";
 import { getContent, isLocale } from "@/data/content";
 import OwnerProof from "@/components/OwnerProof";
 import { getProof } from "@/lib/proof";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/add">) {
     title: c.addPage.title,
     description: c.meta.add,
     alternates: alternates(locale, "/add"),
-    openGraph: { title: c.addPage.title, description: c.meta.add },
+    openGraph: { images: ogImages(locale), title: c.addPage.title, description: c.meta.add },
   };
 }
 
@@ -42,7 +42,7 @@ export default async function AddPage({ params, searchParams }: PageProps<"/[loc
     <>
       <Nav c={c} />
       <PageHero eyebrow={c.addPage.eyebrow} title={c.addPage.title} intro={c.addPage.intro} />
-      <main className="py-10 sm:py-14">
+      <main id="main" tabIndex={-1} className="py-10 sm:py-14">
         <div className="container-x max-w-3xl">
           <OwnerProof c={c} proof={proof} className="mb-8 rounded-2xl bg-tint px-5 py-4 text-teal-text" />
           <AddForm t={c.addPage} locale={locale} categories={categories} areas={areas} claim={claim} />

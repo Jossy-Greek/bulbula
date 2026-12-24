@@ -105,6 +105,9 @@ export type Content = {
     /** "{n}" shown of "{t}". */
     showing: string;
     sortRecommended: string;
+    /** What "Recommended" means, under the sort switch. */
+    sortHint: string;
+    skip: string;
     sortAZ: string;
     clearFilters: string;
     addIt: string;
@@ -122,14 +125,14 @@ export type Content = {
   /** /areas: every area. */
   areasPage: { title: string; intro: string; description: string };
   /** /areas/[slug]: {a} area name, {s} sub-city, {n} number of places. */
-  areaPage: { eyebrow: string; description: string; intro: string; other: string };
+  areaPage: { eyebrow: string; description: string; intro: string; other: string; browse: string; catTitle: string; catDescription: string; catIntro: string; catAll: string };
   newest: { eyebrow: string; title: string; link: Link };
   featuredSection: { eyebrow: string; title: string; body: string };
   /** What an owner gets: only things the site really does today. */
   ownerBand: { title: string; body: string; points: string[]; button: string };
   /** Live numbers (lib/proof.ts); each shows only once it is big enough. {n} is the number. */
   proof: { contacts: string; reviews: string; views: string; ownerContacts: string; ownerClaimed: string };
-  appBand: { title: string; body: string; button: string; note: string };
+  appBand: { title: string; body: string; button: string; note: string; install: { button: string; ios: string; other: string } };
   correction: { prompt: string; message: string; contact: string; send: string; sending: string; thanks: string; error: string };
   categoryPage: { title: string; description: string; intro: string; browse: string; all: string };
   notFound: { title: string; body: string; search: string; searchButton: string; home: string; browse: string };
@@ -141,6 +144,8 @@ export type Content = {
     title: string;
     intro: string;
     claimingTitle: string;
+    /** The shorter form: optional parts fold away; claims ask for you and the phone first. */
+    quick: { details: string; detailsHint: string; links: string; about: string; verify: string; businessPhone: string };
     sections: { business: string; contact: string; about: string; you: string };
     fields: {
       nameEn: string;
@@ -335,6 +340,8 @@ const en: Content = {
     allInCategory: "All {c}",
     showing: "Showing {n} of {t}",
     sortRecommended: "Recommended",
+    sortHint: "Recommended: featured places first, then ones run by their owners, then confirmed ones.",
+    skip: "Skip to content",
     sortAZ: "A–Z",
     clearFilters: "Clear filters",
     addIt: "Add a place",
@@ -381,8 +388,13 @@ const en: Content = {
     description: "{n} places in {a}, Addis Ababa: cafés, shops, pharmacies, banks and services, with phone numbers, hours and directions.",
     intro: "{n} places in {a}.",
     other: "Other areas",
+    browse: "Browse {a} by category",
+    catTitle: "{c} in {a}",
+    catDescription: "{n} {c} in {a}, Addis Ababa, with phone numbers, hours and directions.",
+    catIntro: "{n} places in {a}, Addis Ababa.",
+    catAll: "All places in {a}",
   },
-  newest: { eyebrow: "In the directory", title: "Places near you", link: { label: "See all", href: "/businesses" } },
+  newest: { eyebrow: "In the directory", title: "A few places to start", link: { label: "See all", href: "/businesses" } },
   featuredSection: { eyebrow: "Featured", title: "Featured places", body: "These places pay to be shown first, which keeps the directory free for everyone." },
   ownerBand: {
     title: "Own a business here?",
@@ -407,6 +419,11 @@ const en: Content = {
     body: "Find what's open now, call or get directions in one tap, and keep working without internet. Free for Android.",
     button: "Get the Android app",
     note: "Free · Android",
+    install: {
+      button: "Or add the website to your home screen",
+      ios: "In Safari, tap Share, then “Add to Home Screen”.",
+      other: "Open your browser’s menu (⋮), then “Add to Home screen” or “Install app”.",
+    },
   },
   correction: {
     prompt: "What's wrong or missing? A new phone number, hours, a closed place…",
@@ -440,6 +457,14 @@ const en: Content = {
     title: "Add your business",
     intro: "Tell us about your business. We check every submission and publish it within a few days.",
     claimingTitle: "Claiming",
+    quick: {
+      details: "Add or correct the details now (optional)",
+      detailsHint: "Name, area, hours, links, description and photo. You can also tell us when we call.",
+      links: "Website and social links (optional)",
+      about: "Description and photo (optional)",
+      businessPhone: "Business phone (shown on the listing)",
+      verify: "How we check a claim: before handing over a listing, we call you on the number you give here, and the business’s listed number when it has one.",
+    },
     sections: { business: "Your business", contact: "How customers reach you", about: "Describe it", you: "About you" },
     fields: {
       nameEn: "Business name (English)",
@@ -670,6 +695,8 @@ const am: Content = {
     allInCategory: "ሁሉም {c}",
     showing: "ከ{t} {n} በማሳየት ላይ",
     sortRecommended: "የሚመከሩ",
+    sortHint: "የሚመከሩ፦ ተለይተው የቀረቡ ቦታዎች መጀመሪያ፣ ከዚያ በባለቤቶቻቸው የሚተዳደሩ፣ ከዚያ የተረጋገጡ።",
+    skip: "ወደ ይዘቱ ይዝለሉ",
     sortAZ: "ሀ–ፐ",
     clearFilters: "ማጣሪያዎችን አጽዳ",
     addIt: "ቦታ ያክሉ",
@@ -716,8 +743,13 @@ const am: Content = {
     description: "በ{a}፣ አዲስ አበባ ያሉ {n} ቦታዎች፦ ካፌዎች፣ ሱቆች፣ ፋርማሲዎች፣ ባንኮችና አገልግሎቶች ከስልክ ቁጥር፣ የስራ ሰዓትና አቅጣጫ ጋር።",
     intro: "በ{a} {n} ቦታዎች።",
     other: "ሌሎች አካባቢዎች",
+    browse: "{a}ን በዘርፍ ያስሱ",
+    catTitle: "በ{a} ያሉ {c}",
+    catDescription: "በ{a}፣ አዲስ አበባ ያሉ {n} {c} ከስልክ ቁጥር፣ የስራ ሰዓትና አቅጣጫ ጋር።",
+    catIntro: "በ{a}፣ አዲስ አበባ {n} ቦታዎች።",
+    catAll: "በ{a} ያሉ ቦታዎች በሙሉ",
   },
-  newest: { eyebrow: "በማውጫው", title: "በአቅራቢያዎ ያሉ ቦታዎች", link: { label: "ሁሉንም ይመልከቱ", href: "/businesses" } },
+  newest: { eyebrow: "በማውጫው", title: "ለመጀመር ጥቂት ቦታዎች", link: { label: "ሁሉንም ይመልከቱ", href: "/businesses" } },
   featuredSection: { eyebrow: "ተለይተው የቀረቡ", title: "ተለይተው የቀረቡ ቦታዎች", body: "እነዚህ ቦታዎች ቀድመው እንዲታዩ ይከፍላሉ፤ ይህም ማውጫውን ለሁሉም ነጻ ያደርገዋል።" },
   ownerBand: {
     title: "እዚህ ንግድ አለዎት?",
@@ -742,6 +774,11 @@ const am: Content = {
     body: "አሁን ክፍት የሆኑ ቦታዎችን ያግኙ፣ በአንድ ንክኪ ይደውሉ ወይም አቅጣጫ ያግኙ፣ ያለ ኢንተርኔትም ይሰራል። ለአንድሮይድ ነፃ።",
     button: "የአንድሮይድ መተግበሪያውን ያግኙ",
     note: "ነፃ · አንድሮይድ",
+    install: {
+      button: "ወይም ድረ-ገጹን በስልክዎ መነሻ ገጽ ላይ ያክሉ",
+      ios: "በSafari ውስጥ Share የሚለውን ይንኩ፣ ከዚያ “Add to Home Screen”ን ይምረጡ።",
+      other: "የአሳሽዎን ምናሌ (⋮) ይክፈቱ፣ ከዚያ “Add to Home screen” ወይም “Install app”ን ይምረጡ።",
+    },
   },
   correction: {
     prompt: "ምን ተሳስቷል ወይም ጎድሏል? አዲስ ስልክ ቁጥር፣ የስራ ሰዓት፣ የተዘጋ ቦታ…",
@@ -775,6 +812,14 @@ const am: Content = {
     title: "ንግድዎን ያክሉ",
     intro: "ስለ ንግድዎ ይንገሩን። እያንዳንዱን ማመልከቻ አጣርተን በጥቂት ቀናት ውስጥ እናትማለን።",
     claimingTitle: "እየተረከቡ ያሉት",
+    quick: {
+      details: "ዝርዝሮቹን አሁን ያክሉ ወይም ያርሙ (አማራጭ)",
+      detailsHint: "ስም፣ አካባቢ፣ የስራ ሰዓት፣ ሊንኮች፣ መግለጫና ፎቶ። ስንደውልልዎም ሊነግሩን ይችላሉ።",
+      links: "ድረ-ገጽና የማኅበራዊ ሚዲያ ሊንኮች (አማራጭ)",
+      about: "መግለጫና ፎቶ (አማራጭ)",
+      businessPhone: "የንግዱ ስልክ (በገጹ ላይ ይታያል)",
+      verify: "የይገባኛል ጥያቄን እንዴት እንደምናረጋግጥ፦ ዝርዝሩን ከማስረከባችን በፊት እዚህ በሚሰጡት ቁጥር፣ ንግዱ የተመዘገበ ቁጥር ካለው ደግሞ በእሱም እንደውላለን።",
+    },
     sections: { business: "ንግድዎ", contact: "ደንበኞች እንዴት ያገኙዎታል", about: "ይግለጹት", you: "ስለ እርስዎ" },
     fields: {
       nameEn: "የንግዱ ስም (በእንግሊዝኛ)",
