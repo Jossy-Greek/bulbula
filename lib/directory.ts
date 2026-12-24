@@ -1,4 +1,5 @@
 import "server-only";
+import { byName } from "@/lib/sort";
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -220,7 +221,7 @@ async function readListings(locale: Locale): Promise<Listing[]> {
         Number(b.claimed) - Number(a.claimed) ||
         Number(a.unconfirmed) - Number(b.unconfirmed) ||
         Number(Boolean(b.phone)) - Number(Boolean(a.phone)) ||
-        a.name.localeCompare(b.name),
+        byName(a.name, b.name),
     );
 }
 

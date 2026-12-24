@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Clock, Map as MapIcon, MapPin, Navigation2, Phone, Sparkles, Tag } from "lucide-react";
+import { BadgeCheck, Clock, Map as MapIcon, MapPin, Navigation2, Phone, Plus, Sparkles, Tag } from "lucide-react";
 import OpenBadge from "./OpenBadge";
 import { parseHours } from "@/lib/hours";
 import { telHref } from "@/lib/links";
@@ -103,6 +103,12 @@ export default function BusinessCard({
             </li>
           ) : null}
         </ul>
+        {/* Few details yet (most research leads): ask the owner, instead of leaving the card bare. */}
+        {!l.claimed && !l.phone && !l.hours ? (
+          <Link href={`${localeHref(c.locale, "/add")}?claim=${l.slug}`} className="relative z-10 mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-marigold-soft/70 px-3 py-1.5 text-[13px] font-semibold text-river transition-colors hover:bg-marigold">
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" /> {c.ui.addPhone}
+          </Link>
+        ) : null}
         <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t-2 border-border pt-3">
           {l.phone ? (
             <a href={telHref(l.phone)} className="btn btn-soft">
