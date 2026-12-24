@@ -115,6 +115,12 @@ export type Content = {
   hero: { eyebrow: string; title: string; body: string; stats: { businesses: string; categories: string } };
   categoriesSection: { eyebrow: string; title: string };
   mapSection: { eyebrow: string; title: string; body: string };
+  /** Home: the areas come first; each card opens that area's page. {n} is a count. */
+  areasSection: { eyebrow: string; title: string; body: string; places: string; one: string; explore: string; soon: { title: string; body: string; link: string } };
+  /** /areas: every area. */
+  areasPage: { title: string; intro: string; description: string };
+  /** /areas/[slug]: {a} area name, {s} sub-city, {n} number of places. */
+  areaPage: { eyebrow: string; description: string; intro: string; categories: string; map: string; places: string; all: string; other: string };
   newest: { eyebrow: string; title: string; link: Link };
   featuredSection: { eyebrow: string; title: string; body: string };
   /** What an owner gets: only things the site really does today. */
@@ -224,10 +230,10 @@ export type Content = {
 const en: Content = {
   locale: "en",
   meta: {
-    title: "Bulbula Directory — local businesses in Addis Ababa",
+    title: "Addis Ababa Directory — local businesses in Addis Ababa",
     description: "Find cafés, shops, pharmacies, banks, services and community places in Bole Bulbula, Tulu Dimtu and more of Addis Ababa — with contacts, hours, websites and map.",
     businesses: "Cafés, bakeries, pharmacies, banks, shops and services in Bole Bulbula, Tulu Dimtu and more of Addis Ababa: search by name or category, see who's open now, call or get directions.",
-    about: "Bulbula Directory is a free local guide to neighbourhoods of Addis Ababa, starting with Bole Bulbula and Tulu Dimtu: who runs it, where the listings come from, and how to add or correct a place.",
+    about: "Addis Ababa Directory is a free local guide to neighbourhoods of Addis Ababa, starting with Bole Bulbula and Tulu Dimtu: who runs it, where the listings come from, and how to add or correct a place.",
     add: "List your business in Addis Ababa for free, or claim your listing to add photos, hours, a description and your website. Reviewed before it goes live.",
   },
   ui: {
@@ -329,24 +335,49 @@ const en: Content = {
     sortAZ: "A–Z",
     clearFilters: "Clear filters",
     addIt: "Add a place",
-    source: { osm: "Source: OpenStreetMap", owner: "Added by the business", admin: "Added by Bulbula Directory" },
+    source: { osm: "Source: OpenStreetMap", owner: "Added by the business", admin: "Added by Addis Ababa Directory" },
     suggestEdit: "Suggest a correction",
     days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   },
   nav: [
     { label: "Home", href: "/" },
+    { label: "Areas", href: "/areas" },
     { label: "Businesses", href: "/businesses" },
     { label: "About", href: "/about" },
   ],
   cta: { label: "Add your business", href: "/add" },
   hero: {
-    eyebrow: "Bole Bulbula · Tulu Dimtu · Addis Ababa",
+    eyebrow: "Addis Ababa · area by area",
     title: "Everything in your neighbourhood, in one place.",
-    body: "Cafés, bakeries, pharmacies, banks, shops and services in Bole Bulbula and Tulu Dimtu — with phone numbers, hours, websites and directions.",
+    body: "Pick your area — Bole Bulbula, Tulu Dimtu and more to come — and find cafés, pharmacies, banks, shops and services with phone numbers, hours and directions.",
     stats: { businesses: "places listed", categories: "categories" },
   },
   categoriesSection: { eyebrow: "Browse", title: "What are you looking for?" },
   mapSection: { eyebrow: "On the map", title: "Your area at a glance", body: "Every listing with a known location. Tap a pin for details." },
+  areasSection: {
+    eyebrow: "Areas",
+    title: "Choose your area",
+    body: "Each area has its own map, categories and places.",
+    places: "{n} places",
+    one: "1 place",
+    explore: "Explore",
+    soon: { title: "More areas coming", body: "We're adding neighbourhoods across Addis Ababa. Want yours next? Tell us.", link: "Suggest an area" },
+  },
+  areasPage: {
+    title: "Areas of Addis Ababa",
+    intro: "Pick a neighbourhood to see its places, categories and map.",
+    description: "Neighbourhoods of Addis Ababa on the directory, each with its cafés, shops, pharmacies, banks and services.",
+  },
+  areaPage: {
+    eyebrow: "{s} · Addis Ababa",
+    description: "{n} places in {a}, Addis Ababa: cafés, shops, pharmacies, banks and services, with phone numbers, hours and directions.",
+    intro: "{n} places in {a}.",
+    categories: "What's in {a}",
+    map: "{a} on the map",
+    places: "Places in {a}",
+    all: "See all {n} places in {a}",
+    other: "Other areas",
+  },
   newest: { eyebrow: "In the directory", title: "Places near you", link: { label: "See all", href: "/businesses" } },
   featuredSection: { eyebrow: "Featured", title: "Featured places", body: "These places pay to be shown first, which keeps the directory free for everyone." },
   ownerBand: {
@@ -364,11 +395,11 @@ const en: Content = {
     contacts: "calls and directions, last 30 days",
     reviews: "reviews from visitors",
     views: "page views, last 30 days",
-    ownerContacts: "In the last 30 days, people called a business or asked for directions {n} times through Bulbula.",
+    ownerContacts: "In the last 30 days, people called a business or asked for directions {n} times through Addis Ababa Directory.",
     ownerClaimed: "{n} businesses already manage their own listing.",
   },
   appBand: {
-    title: "Bulbula in your pocket",
+    title: "Addis Ababa Directory in your pocket",
     body: "Find what's open now, call or get directions in one tap, and keep working without internet. Free for Android.",
     button: "Get the Android app",
     note: "Free · Android",
@@ -472,7 +503,7 @@ const en: Content = {
   aboutPage: {
     eyebrow: "About",
     title: "A directory for Addis Ababa neighbourhoods",
-    intro: "Bulbula Directory helps people find the businesses and services around them — and helps local businesses be found.",
+    intro: "Addis Ababa Directory helps people find the businesses and services around them — and helps local businesses be found.",
     sections: [
       {
         title: "Where the listings come from",
@@ -532,10 +563,10 @@ const en: Content = {
 const am: Content = {
   locale: "am",
   meta: {
-    title: "ቡልቡላ ማውጫ — በአዲስ አበባ ያሉ የአካባቢ ንግዶች",
+    title: "የአዲስ አበባ ማውጫ — በአዲስ አበባ ያሉ የአካባቢ ንግዶች",
     description: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ካፌዎች፣ ሱቆች፣ ፋርማሲዎች፣ ባንኮች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች — ከስልክ፣ ሰዓት፣ ድረ ገጽና ካርታ ጋር።",
     businesses: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ካፌዎች፣ ዳቦ ቤቶች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች፦ በስም ወይም በዘርፍ ይፈልጉ፣ ክፍት የሆኑትን ይመልከቱ፣ ይደውሉ ወይም አቅጣጫ ያግኙ።",
-    about: "ቡልቡላ ማውጫ ከቦሌ ቡልቡላና ከቱሉ ዲምቱ የጀመረ የአዲስ አበባ አካባቢዎች ነፃ መመሪያ ነው፦ ማን እንደሚያስተዳድረው፣ ዝርዝሮቹ ከየት እንደመጡ፣ እንዲሁም ቦታ እንዴት እንደሚጨምሩ ወይም እንደሚያርሙ።",
+    about: "የአዲስ አበባ ማውጫ ከቦሌ ቡልቡላና ከቱሉ ዲምቱ የጀመረ የአዲስ አበባ አካባቢዎች ነፃ መመሪያ ነው፦ ማን እንደሚያስተዳድረው፣ ዝርዝሮቹ ከየት እንደመጡ፣ እንዲሁም ቦታ እንዴት እንደሚጨምሩ ወይም እንደሚያርሙ።",
     add: "በአዲስ አበባ ያለ ንግድዎን በነፃ ያስመዝግቡ፣ ወይም ዝርዝርዎን ተረክበው ፎቶ፣ ሰዓት፣ መግለጫና ድረ ገጽ ያክሉ። ከመታተሙ በፊት ይገመገማል።",
   },
   ui: {
@@ -637,24 +668,49 @@ const am: Content = {
     sortAZ: "ሀ–ፐ",
     clearFilters: "ማጣሪያዎችን አጽዳ",
     addIt: "ቦታ ያክሉ",
-    source: { osm: "ምንጭ፦ OpenStreetMap", owner: "በንግዱ የተጨመረ", admin: "በቡልቡላ ማውጫ የተጨመረ" },
+    source: { osm: "ምንጭ፦ OpenStreetMap", owner: "በንግዱ የተጨመረ", admin: "በአዲስ አበባ ማውጫ የተጨመረ" },
     suggestEdit: "እርማት ይጠቁሙ",
     days: ["ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ", "እሑድ"],
   },
   nav: [
     { label: "መነሻ", href: "/" },
+    { label: "አካባቢዎች", href: "/areas" },
     { label: "ንግዶች", href: "/businesses" },
     { label: "ስለ እኛ", href: "/about" },
   ],
   cta: { label: "ንግድዎን ያክሉ", href: "/add" },
   hero: {
-    eyebrow: "ቦሌ ቡልቡላ · ቱሉ ዲምቱ · አዲስ አበባ",
+    eyebrow: "አዲስ አበባ · በየአካባቢው",
     title: "የአካባቢዎ ሁሉ ነገር፣ በአንድ ቦታ።",
-    body: "በቦሌ ቡልቡላና በቱሉ ዲምቱ ያሉ ካፌዎች፣ ዳቦ ቤቶች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች — ከስልክ ቁጥር፣ የስራ ሰዓት፣ ድረ ገጽና አቅጣጫ ጋር።",
+    body: "አካባቢዎን ይምረጡ — ቦሌ ቡልቡላ፣ ቱሉ ዲምቱ እና ሌሎችም በቅርቡ — ከዚያም ካፌዎችን፣ ፋርማሲዎችን፣ ባንኮችን፣ ሱቆችንና አገልግሎቶችን ከስልክ ቁጥር፣ የስራ ሰዓትና አቅጣጫ ጋር ያግኙ።",
     stats: { businesses: "የተመዘገቡ ቦታዎች", categories: "ዘርፎች" },
   },
   categoriesSection: { eyebrow: "ያስሱ", title: "ምን እየፈለጉ ነው?" },
   mapSection: { eyebrow: "በካርታ ላይ", title: "አካባቢዎ በጨረፍታ", body: "ቦታው የሚታወቅ እያንዳንዱ ዝርዝር። ለዝርዝር ምልክቱን ይንኩ።" },
+  areasSection: {
+    eyebrow: "አካባቢዎች",
+    title: "አካባቢዎን ይምረጡ",
+    body: "እያንዳንዱ አካባቢ የራሱ ካርታ፣ ዘርፎችና ቦታዎች አሉት።",
+    places: "{n} ቦታዎች",
+    one: "1 ቦታ",
+    explore: "ያስሱ",
+    soon: { title: "ተጨማሪ አካባቢዎች በቅርቡ", body: "በአዲስ አበባ ዙሪያ አካባቢዎችን እየጨመርን ነው። የእርስዎ ቀጣዩ እንዲሆን ይፈልጋሉ? ይንገሩን።", link: "አካባቢ ይጠቁሙ" },
+  },
+  areasPage: {
+    title: "የአዲስ አበባ አካባቢዎች",
+    intro: "ቦታዎቹን፣ ዘርፎቹንና ካርታውን ለማየት አካባቢ ይምረጡ።",
+    description: "በማውጫው ላይ ያሉ የአዲስ አበባ አካባቢዎች፣ እያንዳንዳቸው ከካፌዎቻቸው፣ ሱቆቻቸው፣ ፋርማሲዎቻቸው፣ ባንኮቻቸውና አገልግሎቶቻቸው ጋር።",
+  },
+  areaPage: {
+    eyebrow: "{s} · አዲስ አበባ",
+    description: "በ{a}፣ አዲስ አበባ ያሉ {n} ቦታዎች፦ ካፌዎች፣ ሱቆች፣ ፋርማሲዎች፣ ባንኮችና አገልግሎቶች ከስልክ ቁጥር፣ የስራ ሰዓትና አቅጣጫ ጋር።",
+    intro: "በ{a} {n} ቦታዎች።",
+    categories: "በ{a} ምን አለ",
+    map: "{a} በካርታ ላይ",
+    places: "በ{a} ያሉ ቦታዎች",
+    all: "በ{a} ያሉ {n} ቦታዎችን በሙሉ ይመልከቱ",
+    other: "ሌሎች አካባቢዎች",
+  },
   newest: { eyebrow: "በማውጫው", title: "በአቅራቢያዎ ያሉ ቦታዎች", link: { label: "ሁሉንም ይመልከቱ", href: "/businesses" } },
   featuredSection: { eyebrow: "ተለይተው የቀረቡ", title: "ተለይተው የቀረቡ ቦታዎች", body: "እነዚህ ቦታዎች ቀድመው እንዲታዩ ይከፍላሉ፤ ይህም ማውጫውን ለሁሉም ነጻ ያደርገዋል።" },
   ownerBand: {
@@ -672,11 +728,11 @@ const am: Content = {
     contacts: "ጥሪዎችና የአቅጣጫ ጥያቄዎች፣ ባለፉት 30 ቀናት",
     reviews: "የጎብኚዎች ግምገማዎች",
     views: "የገጽ እይታዎች፣ ባለፉት 30 ቀናት",
-    ownerContacts: "ባለፉት 30 ቀናት ሰዎች በቡልቡላ በኩል {n} ጊዜ ለንግዶች ደውለዋል ወይም አቅጣጫ ጠይቀዋል።",
+    ownerContacts: "ባለፉት 30 ቀናት ሰዎች በአዲስ አበባ ማውጫ በኩል {n} ጊዜ ለንግዶች ደውለዋል ወይም አቅጣጫ ጠይቀዋል።",
     ownerClaimed: "{n} ንግዶች ዝርዝራቸውን ራሳቸው ያስተዳድራሉ።",
   },
   appBand: {
-    title: "ቡልቡላ በኪስዎ",
+    title: "የአዲስ አበባ ማውጫ በኪስዎ",
     body: "አሁን ክፍት የሆኑ ቦታዎችን ያግኙ፣ በአንድ ንክኪ ይደውሉ ወይም አቅጣጫ ያግኙ፣ ያለ ኢንተርኔትም ይሰራል። ለአንድሮይድ ነፃ።",
     button: "የአንድሮይድ መተግበሪያውን ያግኙ",
     note: "ነፃ · አንድሮይድ",
@@ -780,7 +836,7 @@ const am: Content = {
   aboutPage: {
     eyebrow: "ስለ እኛ",
     title: "ለአዲስ አበባ አካባቢዎች የተዘጋጀ ማውጫ",
-    intro: "ቡልቡላ ማውጫ ሰዎች በአካባቢያቸው ያሉ ንግዶችንና አገልግሎቶችን እንዲያገኙ፣ የአካባቢው ንግዶችም እንዲገኙ ይረዳል።",
+    intro: "የአዲስ አበባ ማውጫ ሰዎች በአካባቢያቸው ያሉ ንግዶችንና አገልግሎቶችን እንዲያገኙ፣ የአካባቢው ንግዶችም እንዲገኙ ይረዳል።",
     sections: [
       {
         title: "ዝርዝሮቹ ከየት ይመጣሉ",

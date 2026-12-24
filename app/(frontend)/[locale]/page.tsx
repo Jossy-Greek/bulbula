@@ -17,6 +17,7 @@ import { localeHref } from "@/lib/href";
 import { getLatestReviews } from "@/lib/reviews";
 import { getProof, shown } from "@/lib/proof";
 import OwnerProof from "@/components/OwnerProof";
+import AreaCards from "@/components/AreaCards";
 
 // Admin edits refresh this at once (lib/revalidate.ts); the daily refresh is only a fallback,
 // kept long so the database (billed while awake) can sleep between edits.
@@ -128,7 +129,16 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </section>
 
       <main>
+        {/* Areas first: pick a neighbourhood, then its places in detail (/areas/[slug]). */}
         <section className="py-14 sm:py-20">
+          <div className="container-x">
+            <SectionHeader eyebrow={c.areasSection.eyebrow} title={c.areasSection.title} locale={locale} />
+            <p className="-mt-4 mb-6 text-muted">{c.areasSection.body}</p>
+            <AreaCards areas={areas} listings={listings} c={c} locale={locale} />
+          </div>
+        </section>
+
+        <section className="border-t border-border py-14 sm:py-20">
           <div className="container-x">
             <SectionHeader eyebrow={c.categoriesSection.eyebrow} title={c.categoriesSection.title} locale={locale} />
             {(["business", "community"] as const).map((group) => {
@@ -168,7 +178,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <ul className="mb-5 flex flex-wrap gap-2" aria-label={c.ui.area}>
                 {areas.map((a) => (
                   <li key={a.slug}>
-                    <Link href={`${localeHref(locale, "/businesses")}?a=${a.slug}`} prefetch={false} className="chip">
+                    <Link href={localeHref(locale, `/areas/${a.slug}`)} prefetch={false} className="chip">
                       {a.name}
                       {a.subCity ? <span className="text-xs text-muted">{a.subCity}</span> : null}
                       <span className="text-xs text-muted">{a.count}</span>
