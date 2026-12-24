@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import DirectoryBrowser from "@/components/DirectoryBrowser";
 import BusinessCard from "@/components/BusinessCard";
 import CategoryLinks from "@/components/CategoryLinks";
-import { alternates } from "@/lib/seo";
+import { alternates, ogImages } from "@/lib/seo";
 import { getContent, isLocale } from "@/data/content";
 import { getAreas, getCategories, getListings, toCard } from "@/lib/directory";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/business
     title: c.listPage.title,
     description: c.meta.businesses,
     alternates: alternates(locale, "/businesses"),
-    openGraph: { title: c.listPage.title, description: c.meta.businesses },
+    openGraph: { images: ogImages(locale), title: c.listPage.title, description: c.meta.businesses },
   };
 }
 
@@ -39,7 +39,7 @@ export default async function BusinessesPage({ params }: PageProps<"/[locale]/bu
     <>
       <Nav c={c} />
       <PageHero eyebrow={c.listPage.eyebrow} title={c.listPage.title} intro={c.listPage.intro} />
-      <main className="py-10 sm:py-14">
+      <main id="main" tabIndex={-1} className="py-10 sm:py-14">
         <div className="container-x">
           {/* The browser reads ?q= and ?c= from the URL, which needs a Suspense boundary on a static page. */}
           {/* Until the browser takes over, the first places are plain HTML: search engines and slow phones see them. */}

@@ -18,6 +18,11 @@ export function alternates(locale: Locale, path: string): Metadata["alternates"]
   };
 }
 
+/** The site's share card, for pages that set their own Open Graph title (and so lose the inherited one). */
+export function ogImages(locale: Locale) {
+  return [{ url: `/${locale}/og.png`, width: 1200, height: 630, alt: brand(locale) }];
+}
+
 /**
  * Where a place is, without saying the area twice: landmarks often already end in the area's
  * name ("93 Mazoria, Bole Bulbula").

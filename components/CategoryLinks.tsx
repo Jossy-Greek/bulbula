@@ -5,7 +5,7 @@ import type { CategoryInfo } from "@/lib/directory";
 import { localeHref } from "@/lib/href";
 
 /** Links to every category page, rendered on the server so search engines find them. */
-export default function CategoryLinks({ locale, categories, title, current }: { locale: Locale; categories: CategoryInfo[]; title: string; current?: string }) {
+export default function CategoryLinks({ locale, categories, title, current, base = "/businesses" }: { locale: Locale; categories: CategoryInfo[]; title: string; current?: string; base?: string }) {
   const shown = categories.filter((x) => x.count > 0);
   if (!shown.length) return null;
   return (
@@ -15,7 +15,7 @@ export default function CategoryLinks({ locale, categories, title, current }: { 
         {shown.map((x) => (
           <li key={x.slug}>
             <Link
-              href={localeHref(locale, `/businesses/${x.slug}`)}
+              href={localeHref(locale, `${base}/${x.slug}`)}
               aria-current={x.slug === current ? "page" : undefined}
               className="chip"
             >

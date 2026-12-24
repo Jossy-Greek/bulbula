@@ -19,6 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...areas.flatMap((a) =>
       locales.map((l) => ({ url: `${site}/${l}/areas/${a.slug}`, changeFrequency: "daily" as const, priority: 0.9, alternates: alternates(`/areas/${a.slug}`) })),
     ),
+    // "Pharmacies in Tulu Dimtu": each area's categories that have places.
+    ...areas.flatMap((a) =>
+      [...new Set(listings.filter((b) => b.area?.slug === a.slug).map((b) => b.category.slug))].flatMap((cat) =>
+        locales.map((l) => ({ url: `${site}/${l}/areas/${a.slug}/${cat}`, changeFrequency: "daily" as const, priority: 0.8, alternates: alternates(`/areas/${a.slug}/${cat}`) })),
+      ),
+    ),
     ...categories.flatMap((x) =>
       locales.map((l) => ({ url: `${site}/${l}/businesses/${x.slug}`, changeFrequency: "daily" as const, priority: 0.8, alternates: alternates(`/businesses/${x.slug}`) })),
     ),

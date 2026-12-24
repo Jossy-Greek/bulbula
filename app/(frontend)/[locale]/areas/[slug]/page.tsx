@@ -6,9 +6,10 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import BusinessCard from "@/components/BusinessCard";
+import CategoryLinks from "@/components/CategoryLinks";
 import DirectoryBrowser from "@/components/DirectoryBrowser";
 import RememberArea from "@/components/RememberArea";
-import { SITE_URL, alternates } from "@/lib/seo";
+import { SITE_URL, alternates, ogImages } from "@/lib/seo";
 import { localeHref } from "@/lib/href";
 import { getContent, isLocale, locales } from "@/data/content";
 import { getAreas, getCategories, getListings, toCard } from "@/lib/directory";
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/areas/[s
   if (!d) return {};
   const t = getContent(d.locale).areaPage;
   const description = fill(t.description, d.area, d.places.length);
-  return { title: d.area.name, description, alternates: alternates(d.locale, `/areas/${d.area.slug}`), openGraph: { title: d.area.name, description } };
+  return { title: d.area.name, description, alternates: alternates(d.locale, `/areas/${d.area.slug}`), openGraph: { images: ogImages(d.locale), title: d.area.name, description } };
 }
 
 export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[slug]">) {
@@ -80,7 +81,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[s
       <Nav c={c} />
       <RememberArea slug={area.slug} />
       <PageHero eyebrow={f(t.eyebrow)} title={area.name} intro={[f(t.intro), hint(area.landmarkHint, locale)].filter(Boolean).join(" ")} />
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* The businesses first, with category, open-now and near-me filters and the map, all inside this area. */}
         <section className="py-10 sm:py-14">
           <div className="container-x">
@@ -95,6 +96,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[s
             >
               <DirectoryBrowser listings={cards} categories={categories} areas={areas} c={{ locale, ui: c.ui }} fixedArea={area.slug} />
             </Suspense>
+            <CategoryLinks locale={locale} categories={categories} title={f(t.browse)} base={`/areas/${area.slug}`} />
           </div>
         </section>
 
