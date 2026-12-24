@@ -52,7 +52,7 @@ export default buildConfig({
     user: Users.slug,
     theme: "light",
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: " · Bulbula Directory admin", icons: [{ rel: "icon", url: "/favicon.svg" }] },
+    meta: { titleSuffix: " · Addis Ababa Directory admin", icons: [{ rel: "icon", url: "/favicon.svg" }] },
     components: {
       graphics: { Logo: "/components/admin/Logo", Icon: "/components/admin/Icon" },
       beforeDashboard: ["/components/admin/DirectoryDashboard"],

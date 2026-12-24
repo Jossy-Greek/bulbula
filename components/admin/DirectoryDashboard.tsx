@@ -212,7 +212,7 @@ export default async function DirectoryDashboard({ payload, user }: { payload: P
   return (
     <div className="bb-dash">
       <header className="bb-head">
-        <span className="bb-eyebrow">Bulbula Directory · Admin</span>
+        <span className="bb-eyebrow">Addis Ababa Directory · Admin</span>
         <h1 className="bb-head__title">Dashboard</h1>
         <div className="bb-head__row">
           <p className="bb-head__summary">{summary}</p>

@@ -15,13 +15,13 @@ const email = site.operator.email;
 
 const en: Terms = {
   title: "Terms of use",
-  intro: "The rules for using Bulbula Directory (the website and the Android app), writing reviews, and adding or claiming a place.",
+  intro: "The rules for using Addis Ababa Directory (the website and the Android app), writing reviews, and adding or claiming a place.",
   updated: "Last updated",
   sections: [
     {
       title: "Who we are",
       body: [
-        `Bulbula Directory is a free guide to businesses and places in Bole Bulbula, Addis Ababa, run by ${site.operator.name} in Addis Ababa, Ethiopia. By using the website or the app you agree to these terms. If you don't agree, please don't use them. Questions: ${email}.`,
+        `Addis Ababa Directory is a free guide to businesses and places in neighbourhoods of Addis Ababa, run by ${site.operator.name} in Addis Ababa, Ethiopia. By using the website or the app you agree to these terms. If you don't agree, please don't use them. Questions: ${email}.`,
       ],
     },
     {
@@ -66,7 +66,7 @@ const en: Terms = {
     {
       title: "Our content and others'",
       body: [
-        "The directory's design, text and the way the listings are put together belong to Bulbula Directory. Business names, logos and photos belong to their owners. Map data is © OpenStreetMap contributors, under the Open Database License.",
+        "The directory's design, text and the way the listings are put together belong to Addis Ababa Directory. Business names, logos and photos belong to their owners. Map data is © OpenStreetMap contributors, under the Open Database License.",
       ],
     },
     {
@@ -93,13 +93,13 @@ const en: Terms = {
 
 const am: Terms = {
   title: "የአጠቃቀም ደንቦች",
-  intro: "ቡልቡላ ማውጫን (ድረ ገጹንና የአንድሮይድ መተግበሪያውን) ለመጠቀም፣ ግምገማ ለመጻፍ እና ቦታ ለማከል ወይም ለመረከብ የሚያገለግሉ ደንቦች።",
+  intro: "የአዲስ አበባ ማውጫን (ድረ ገጹንና የአንድሮይድ መተግበሪያውን) ለመጠቀም፣ ግምገማ ለመጻፍ እና ቦታ ለማከል ወይም ለመረከብ የሚያገለግሉ ደንቦች።",
   updated: "ለመጨረሻ ጊዜ የተሻሻለው",
   sections: [
     {
       title: "እኛ ማን ነን",
       body: [
-        `ቡልቡላ ማውጫ በቦሌ ቡልቡላ፣ አዲስ አበባ ያሉ ንግዶችንና ቦታዎችን የሚያሳይ ነፃ መመሪያ ሲሆን በአዲስ አበባ፣ ኢትዮጵያ በ${site.operator.name} ይመራል። ድረ ገጹን ወይም መተግበሪያውን ሲጠቀሙ በእነዚህ ደንቦች ይስማማሉ። ካልተስማሙ እባክዎ አይጠቀሙባቸው። ጥያቄ ካለዎት፦ ${email}።`,
+        `የአዲስ አበባ ማውጫ በአዲስ አበባ አካባቢዎች ያሉ ንግዶችንና ቦታዎችን የሚያሳይ ነፃ መመሪያ ሲሆን በአዲስ አበባ፣ ኢትዮጵያ በ${site.operator.name} ይመራል። ድረ ገጹን ወይም መተግበሪያውን ሲጠቀሙ በእነዚህ ደንቦች ይስማማሉ። ካልተስማሙ እባክዎ አይጠቀሙባቸው። ጥያቄ ካለዎት፦ ${email}።`,
       ],
     },
     {
@@ -144,7 +144,7 @@ const am: Terms = {
     {
       title: "የእኛና የሌሎች ይዘት",
       body: [
-        "የማውጫው ዲዛይን፣ ጽሑፍና ዝርዝሮቹ የተደራጁበት መንገድ የቡልቡላ ማውጫ ነው። የንግዶች ስሞች፣ አርማዎችና ፎቶዎች የባለቤቶቻቸው ናቸው። የካርታ መረጃው © OpenStreetMap አበርካቾች፣ በOpen Database License ስር ነው።",
+        "የማውጫው ዲዛይን፣ ጽሑፍና ዝርዝሮቹ የተደራጁበት መንገድ የአዲስ አበባ ማውጫ ነው። የንግዶች ስሞች፣ አርማዎችና ፎቶዎች የባለቤቶቻቸው ናቸው። የካርታ መረጃው © OpenStreetMap አበርካቾች፣ በOpen Database License ስር ነው።",
       ],
     },
     {

@@ -4,7 +4,7 @@ import { OG_SIZE, ogCard } from "@/lib/og";
 import { brand } from "@/lib/seo";
 
 /** The card shown when the site (or any page without its own card) is shared. */
-export const alt = "Bulbula Directory: local businesses in Addis Ababa";
+export const alt = "Addis Ababa Directory: local businesses in Addis Ababa";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 export const revalidate = 86400;

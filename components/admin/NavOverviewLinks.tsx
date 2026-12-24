@@ -17,7 +17,7 @@ export default function NavOverviewLinks({ waiting }: { waiting: number }) {
       <Link href="/admin" className="bb-nav__brand">
         <img src="/favicon.svg" alt="" width={36} height={36} />
         <span>
-          <strong>Bulbula Directory</strong>
+          <strong>Addis Ababa Directory</strong>
           <small>Admin · Addis Ababa</small>
         </span>
       </Link>

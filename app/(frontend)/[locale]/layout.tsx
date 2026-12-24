@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const c = getContent(locale);
   return {
     metadataBase: new URL(SITE_URL),
-    // Pages set their own title; the template adds the name, e.g. "Banks · Bulbula Directory".
+    // Pages set their own title; the template adds the name, e.g. "Banks · Addis Ababa Directory".
     title: { default: c.meta.title, template: `%s · ${brand(locale)}` },
     description: c.meta.description,
     applicationName: brand(locale),

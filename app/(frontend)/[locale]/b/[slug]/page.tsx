@@ -44,8 +44,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/b/[slug]
     l.description && !l.generated
       ? l.description
       : locale === "am"
-        ? `${l.name} (${l.category.name})፣ ${placeLine(where, locale, l.area?.name)}።${l.phone ? ` ስልክ ${l.phone}።` : ""}${l.hours ? ` ${l.hours}።` : ""} አቅጣጫና ግምገማዎች በቡልቡላ ማውጫ።`
-        : `${l.name} (${l.category.name}), ${placeLine(where, locale, l.area?.name)}.${l.phone ? ` Call ${l.phone}.` : ""}${l.hours ? ` ${l.hours}.` : ""} Directions and reviews on Bulbula Directory.`,
+        ? `${l.name} (${l.category.name})፣ ${placeLine(where, locale, l.area?.name)}።${l.phone ? ` ስልክ ${l.phone}።` : ""}${l.hours ? ` ${l.hours}።` : ""} አቅጣጫና ግምገማዎች በአዲስ አበባ ማውጫ።`
+        : `${l.name} (${l.category.name}), ${placeLine(where, locale, l.area?.name)}.${l.phone ? ` Call ${l.phone}.` : ""}${l.hours ? ` ${l.hours}.` : ""} Directions and reviews on Addis Ababa Directory.`,
   );
   const title = `${l.name} — ${l.category.name}`;
   return { title, description, alternates: alternates(locale, `/b/${l.slug}`), openGraph: { title, description, type: "website" } };

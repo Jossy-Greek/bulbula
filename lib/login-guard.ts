@@ -32,7 +32,7 @@ export const limitLogins: CollectionBeforeOperationHook = async ({ args, operati
   if (t.count > MAX_TRIES) {
     if (!t.told) {
       t.told = true;
-      await notifyAdmin(`⚠️ Bulbula admin: ${t.count} sign-in attempts from one address in 15 minutes. It is blocked for now. If this wasn't you, check the staff accounts and their passwords.`);
+      await notifyAdmin(`⚠️ Addis Ababa Directory admin: ${t.count} sign-in attempts from one address in 15 minutes. It is blocked for now. If this wasn't you, check the staff accounts and their passwords.`);
     }
     throw new APIError("Too many sign-in attempts. Try again in 15 minutes.", 429, null, true);
   }

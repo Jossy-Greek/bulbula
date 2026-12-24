@@ -1,7 +1,10 @@
 /** Facts about the directory itself (not about listed businesses — those live in the CMS). */
 export const site = {
-  nameEn: "Bulbula Directory",
-  nameAm: "ቡልቡላ ማውጫ",
+  nameEn: "Addis Ababa Directory",
+  nameAm: "የአዲስ አበባ ማውጫ",
+  /** Under the name in the header (the name itself now says Addis Ababa). */
+  taglineEn: "Area by area",
+  taglineAm: "በየአካባቢው",
   areaEn: "Addis Ababa",
   areaAm: "አዲስ አበባ",
   /** Map view when no area is chosen: between Bole Bulbula and Tulu Dimtu. Each area has its own (admin → Areas). */
