@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Bulbula Directory",
     short_name: "Bulbula",
-    description: "Businesses, services and community places in Bole Bulbula, Addis Ababa.",
+    description: "Businesses, services and community places in Bole Bulbula, Tulu Dimtu and more of Addis Ababa.",
     start_url: "/en",
     scope: "/",
     display: "standalone",

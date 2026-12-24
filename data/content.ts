@@ -21,6 +21,9 @@ export type Content = {
     searchButton: string;
     searchShort: string;
     all: string;
+    /** Neighbourhood filter: label and the "every area" choice. */
+    area: string;
+    allAreas: string;
     /** "{n}" is replaced with the count. */
     results: string;
     resultOne: string;
@@ -124,6 +127,8 @@ export type Content = {
   notFound: { title: string; body: string; search: string; searchButton: string; home: string; browse: string };
   listPage: { eyebrow: string; title: string; intro: string };
   addPage: {
+    areaLabel: string;
+    chooseArea: string;
     eyebrow: string;
     title: string;
     intro: string;
@@ -219,11 +224,11 @@ export type Content = {
 const en: Content = {
   locale: "en",
   meta: {
-    title: "Bulbula Directory — businesses in Bole Bulbula, Addis Ababa",
-    description: "Find cafés, shops, pharmacies, banks, services and community places in Bole Bulbula, Addis Ababa — with contacts, hours, websites and map.",
-    businesses: "Every café, bakery, pharmacy, bank, shop and service in Bole Bulbula, Addis Ababa: search by name or category, see who's open now, call or get directions.",
-    about: "Bulbula Directory is a free local guide to Bole Bulbula, Addis Ababa: who runs it, where the listings come from, and how to add or correct a place.",
-    add: "List your business in Bole Bulbula for free, or claim your listing to add photos, hours, a description and your website. Reviewed before it goes live.",
+    title: "Bulbula Directory — local businesses in Addis Ababa",
+    description: "Find cafés, shops, pharmacies, banks, services and community places in Bole Bulbula, Tulu Dimtu and more of Addis Ababa — with contacts, hours, websites and map.",
+    businesses: "Cafés, bakeries, pharmacies, banks, shops and services in Bole Bulbula, Tulu Dimtu and more of Addis Ababa: search by name or category, see who's open now, call or get directions.",
+    about: "Bulbula Directory is a free local guide to neighbourhoods of Addis Ababa, starting with Bole Bulbula and Tulu Dimtu: who runs it, where the listings come from, and how to add or correct a place.",
+    add: "List your business in Addis Ababa for free, or claim your listing to add photos, hours, a description and your website. Reviewed before it goes live.",
   },
   ui: {
     openMenu: "Open menu",
@@ -233,6 +238,8 @@ const en: Content = {
     searchButton: "Search",
     searchShort: "Bakery, bank, Tukiya…",
     all: "All",
+    area: "Area",
+    allAreas: "All areas",
     results: "{n} places",
     resultOne: "1 place",
     noResults: "Nothing matches yet. Know a place that should be here? Add it.",
@@ -333,17 +340,17 @@ const en: Content = {
   ],
   cta: { label: "Add your business", href: "/add" },
   hero: {
-    eyebrow: "Bole Bulbula · Addis Ababa",
-    title: "Everything in Bulbula, in one place.",
-    body: "Cafés, bakeries, pharmacies, banks, shops and services in Bole Bulbula — with phone numbers, hours, websites and directions.",
+    eyebrow: "Bole Bulbula · Tulu Dimtu · Addis Ababa",
+    title: "Everything in your neighbourhood, in one place.",
+    body: "Cafés, bakeries, pharmacies, banks, shops and services in Bole Bulbula and Tulu Dimtu — with phone numbers, hours, websites and directions.",
     stats: { businesses: "places listed", categories: "categories" },
   },
   categoriesSection: { eyebrow: "Browse", title: "What are you looking for?" },
-  mapSection: { eyebrow: "On the map", title: "Bulbula at a glance", body: "Every listing with a known location. Tap a pin for details." },
-  newest: { eyebrow: "In the directory", title: "Places in Bulbula", link: { label: "See all", href: "/businesses" } },
-  featuredSection: { eyebrow: "Featured", title: "Featured in Bulbula", body: "These places pay to be shown first, which keeps the directory free for everyone." },
+  mapSection: { eyebrow: "On the map", title: "Your area at a glance", body: "Every listing with a known location. Tap a pin for details." },
+  newest: { eyebrow: "In the directory", title: "Places near you", link: { label: "See all", href: "/businesses" } },
+  featuredSection: { eyebrow: "Featured", title: "Featured places", body: "These places pay to be shown first, which keeps the directory free for everyone." },
   ownerBand: {
-    title: "Own a business in Bulbula?",
+    title: "Own a business here?",
     body: "Help customers find you. Add your business for free, or claim it if it's already listed. We check every submission before it goes live.",
     points: [
       "Your own page, free: photos, hours, menu and map pin, in English and Amharic",
@@ -376,8 +383,8 @@ const en: Content = {
     error: "Please write at least a few words.",
   },
   categoryPage: {
-    title: "{c} in Bole Bulbula",
-    description: "{c} in Bole Bulbula, Addis Ababa: {n} places with phone numbers, opening hours, directions and reviews.",
+    title: "{c} in Addis Ababa",
+    description: "{c} in Bole Bulbula, Tulu Dimtu and more of Addis Ababa: {n} places with phone numbers, opening hours, directions and reviews.",
     intro: "{n} places. Call, check who's open now, or get directions.",
     browse: "Browse by category",
     all: "All businesses",
@@ -390,8 +397,10 @@ const en: Content = {
     home: "Home",
     browse: "All businesses",
   },
-  listPage: { eyebrow: "Directory", title: "Businesses in Bole Bulbula", intro: "Search by name or filter by category." },
+  listPage: { eyebrow: "Directory", title: "Businesses in Addis Ababa", intro: "Search by name, or filter by area and category." },
   addPage: {
+    areaLabel: "Area",
+    chooseArea: "Choose the area",
     eyebrow: "Free listing",
     title: "Add your business",
     intro: "Tell us about your business. We check every submission and publish it within a few days.",
@@ -402,8 +411,8 @@ const en: Content = {
       nameAm: "Business name (Amharic, optional)",
       category: "Category",
       chooseCategory: "Choose a category",
-      landmark: "Where in Bulbula?",
-      landmarkHint: "A landmark people know, e.g. “near 93 Mazoriya” or “opposite St George church”.",
+      landmark: "Where is it?",
+      landmarkHint: "A landmark people know, e.g. “near 93 Mazoriya” or “near Tulu Dimtu roundabout”.",
       mapsLink: "Google Maps link (optional)",
       mapsLinkHint: "Open your place in Google Maps → Share → Copy link.",
       pin: {
@@ -462,7 +471,7 @@ const en: Content = {
   },
   aboutPage: {
     eyebrow: "About",
-    title: "A directory for Bole Bulbula",
+    title: "A directory for Addis Ababa neighbourhoods",
     intro: "Bulbula Directory helps people find the businesses and services around them — and helps local businesses be found.",
     sections: [
       {
@@ -475,14 +484,14 @@ const en: Content = {
       },
       {
         title: "Which area",
-        body: "The directory covers Bole Bulbula, east of the Bulbula river — around Bole 17/19/20, 93 Mazoriya, the Bulbula condominiums and the road to Bole Michael.",
+        body: "The directory started in Bole Bulbula, east of the Bulbula river (Bole 17/19/20, 93 Mazoriya, the Bulbula condominiums, the road to Bole Michael), and now also covers Tulu Dimtu in Akaki Kaliti (the roundabout, Arsema Square, the condominiums and the expressway toll gate). More areas of Addis Ababa will follow.",
       },
     ],
     contactTitle: "Questions or corrections",
     privacy: "We count visits to improve the directory, anonymously: no cookies and no IP addresses stored. Details are in the privacy policy.",
   },
   footer: {
-    blurb: "Businesses, services and community places in Bole Bulbula, Addis Ababa.",
+    blurb: "Businesses, services and community places in Bole Bulbula, Tulu Dimtu and more of Addis Ababa.",
     explore: "Explore",
     contact: "Contact",
     rights: "Map data © OpenStreetMap contributors.",
@@ -523,11 +532,11 @@ const en: Content = {
 const am: Content = {
   locale: "am",
   meta: {
-    title: "ቡልቡላ ማውጫ — በቦሌ ቡልቡላ ያሉ ንግዶች",
-    description: "በቦሌ ቡልቡላ ያሉ ካፌዎች፣ ሱቆች፣ ፋርማሲዎች፣ ባንኮች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች — ከስልክ፣ ሰዓት፣ ድረ ገጽና ካርታ ጋር።",
-    businesses: "በቦሌ ቡልቡላ፣ አዲስ አበባ ያሉ ካፌዎች፣ ዳቦ ቤቶች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች፦ በስም ወይም በዘርፍ ይፈልጉ፣ ክፍት የሆኑትን ይመልከቱ፣ ይደውሉ ወይም አቅጣጫ ያግኙ።",
-    about: "ቡልቡላ ማውጫ የቦሌ ቡልቡላ ነፃ የአካባቢ መመሪያ ነው፦ ማን እንደሚያስተዳድረው፣ ዝርዝሮቹ ከየት እንደመጡ፣ እንዲሁም ቦታ እንዴት እንደሚጨምሩ ወይም እንደሚያርሙ።",
-    add: "በቦሌ ቡልቡላ ያለ ንግድዎን በነፃ ያስመዝግቡ፣ ወይም ዝርዝርዎን ተረክበው ፎቶ፣ ሰዓት፣ መግለጫና ድረ ገጽ ያክሉ። ከመታተሙ በፊት ይገመገማል።",
+    title: "ቡልቡላ ማውጫ — በአዲስ አበባ ያሉ የአካባቢ ንግዶች",
+    description: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ካፌዎች፣ ሱቆች፣ ፋርማሲዎች፣ ባንኮች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች — ከስልክ፣ ሰዓት፣ ድረ ገጽና ካርታ ጋር።",
+    businesses: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ካፌዎች፣ ዳቦ ቤቶች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች፦ በስም ወይም በዘርፍ ይፈልጉ፣ ክፍት የሆኑትን ይመልከቱ፣ ይደውሉ ወይም አቅጣጫ ያግኙ።",
+    about: "ቡልቡላ ማውጫ ከቦሌ ቡልቡላና ከቱሉ ዲምቱ የጀመረ የአዲስ አበባ አካባቢዎች ነፃ መመሪያ ነው፦ ማን እንደሚያስተዳድረው፣ ዝርዝሮቹ ከየት እንደመጡ፣ እንዲሁም ቦታ እንዴት እንደሚጨምሩ ወይም እንደሚያርሙ።",
+    add: "በአዲስ አበባ ያለ ንግድዎን በነፃ ያስመዝግቡ፣ ወይም ዝርዝርዎን ተረክበው ፎቶ፣ ሰዓት፣ መግለጫና ድረ ገጽ ያክሉ። ከመታተሙ በፊት ይገመገማል።",
   },
   ui: {
     openMenu: "ማውጫ ክፈት",
@@ -537,6 +546,8 @@ const am: Content = {
     searchButton: "ፈልግ",
     searchShort: "ዳቦ ቤት፣ ባንክ፣ ቱኪያ…",
     all: "ሁሉም",
+    area: "አካባቢ",
+    allAreas: "ሁሉም አካባቢዎች",
     results: "{n} ቦታዎች",
     resultOne: "1 ቦታ",
     noResults: "እስካሁን የሚመሳሰል የለም። እዚህ መኖር ያለበት ቦታ ያውቃሉ? ያክሉት።",
@@ -637,17 +648,17 @@ const am: Content = {
   ],
   cta: { label: "ንግድዎን ያክሉ", href: "/add" },
   hero: {
-    eyebrow: "ቦሌ ቡልቡላ · አዲስ አበባ",
-    title: "የቡልቡላ ሁሉ ነገር፣ በአንድ ቦታ።",
-    body: "በቦሌ ቡልቡላ ያሉ ካፌዎች፣ ዳቦ ቤቶች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች — ከስልክ ቁጥር፣ የስራ ሰዓት፣ ድረ ገጽና አቅጣጫ ጋር።",
+    eyebrow: "ቦሌ ቡልቡላ · ቱሉ ዲምቱ · አዲስ አበባ",
+    title: "የአካባቢዎ ሁሉ ነገር፣ በአንድ ቦታ።",
+    body: "በቦሌ ቡልቡላና በቱሉ ዲምቱ ያሉ ካፌዎች፣ ዳቦ ቤቶች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች — ከስልክ ቁጥር፣ የስራ ሰዓት፣ ድረ ገጽና አቅጣጫ ጋር።",
     stats: { businesses: "የተመዘገቡ ቦታዎች", categories: "ዘርፎች" },
   },
   categoriesSection: { eyebrow: "ያስሱ", title: "ምን እየፈለጉ ነው?" },
-  mapSection: { eyebrow: "በካርታ ላይ", title: "ቡልቡላ በጨረፍታ", body: "ቦታው የሚታወቅ እያንዳንዱ ዝርዝር። ለዝርዝር ምልክቱን ይንኩ።" },
-  newest: { eyebrow: "በማውጫው", title: "በቡልቡላ ያሉ ቦታዎች", link: { label: "ሁሉንም ይመልከቱ", href: "/businesses" } },
-  featuredSection: { eyebrow: "ተለይተው የቀረቡ", title: "በቡልቡላ ተለይተው የቀረቡ", body: "እነዚህ ቦታዎች ቀድመው እንዲታዩ ይከፍላሉ፤ ይህም ማውጫውን ለሁሉም ነጻ ያደርገዋል።" },
+  mapSection: { eyebrow: "በካርታ ላይ", title: "አካባቢዎ በጨረፍታ", body: "ቦታው የሚታወቅ እያንዳንዱ ዝርዝር። ለዝርዝር ምልክቱን ይንኩ።" },
+  newest: { eyebrow: "በማውጫው", title: "በአቅራቢያዎ ያሉ ቦታዎች", link: { label: "ሁሉንም ይመልከቱ", href: "/businesses" } },
+  featuredSection: { eyebrow: "ተለይተው የቀረቡ", title: "ተለይተው የቀረቡ ቦታዎች", body: "እነዚህ ቦታዎች ቀድመው እንዲታዩ ይከፍላሉ፤ ይህም ማውጫውን ለሁሉም ነጻ ያደርገዋል።" },
   ownerBand: {
-    title: "በቡልቡላ ንግድ አለዎት?",
+    title: "እዚህ ንግድ አለዎት?",
     body: "ደንበኞች እንዲያገኙዎት ያድርጉ። ንግድዎን በነፃ ያክሉ፣ ቀድሞ ከተመዘገበ ደግሞ ይረከቡት። እያንዳንዱን ማመልከቻ ከመታተሙ በፊት እንገመግማለን።",
     points: [
       "የራስዎ ገጽ በነፃ፦ ፎቶ፣ የስራ ሰዓት፣ ሜኑና የካርታ ቦታ፣ በእንግሊዝኛና በአማርኛ",
@@ -680,8 +691,8 @@ const am: Content = {
     error: "እባክዎ ጥቂት ቃላት ይጻፉ።",
   },
   categoryPage: {
-    title: "{c} በቦሌ ቡልቡላ",
-    description: "{c} በቦሌ ቡልቡላ፣ አዲስ አበባ፦ {n} ቦታዎች ከስልክ ቁጥር፣ ከስራ ሰዓት፣ ከአቅጣጫና ከግምገማ ጋር።",
+    title: "{c} በአዲስ አበባ",
+    description: "{c} በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች፦ {n} ቦታዎች ከስልክ ቁጥር፣ ከስራ ሰዓት፣ ከአቅጣጫና ከግምገማ ጋር።",
     intro: "{n} ቦታዎች። ይደውሉ፣ አሁን ክፍት የሆኑትን ይመልከቱ ወይም አቅጣጫ ያግኙ።",
     browse: "በምድብ ይመልከቱ",
     all: "ሁሉም ድርጅቶች",
@@ -694,8 +705,10 @@ const am: Content = {
     home: "መነሻ",
     browse: "ሁሉም ድርጅቶች",
   },
-  listPage: { eyebrow: "ማውጫ", title: "በቦሌ ቡልቡላ ያሉ ንግዶች", intro: "በስም ይፈልጉ ወይም በዘርፍ ይምረጡ።" },
+  listPage: { eyebrow: "ማውጫ", title: "በአዲስ አበባ ያሉ ንግዶች", intro: "በስም ይፈልጉ፣ ወይም በአካባቢና በዘርፍ ይምረጡ።" },
   addPage: {
+    areaLabel: "አካባቢ",
+    chooseArea: "አካባቢውን ይምረጡ",
     eyebrow: "ነፃ ምዝገባ",
     title: "ንግድዎን ያክሉ",
     intro: "ስለ ንግድዎ ይንገሩን። እያንዳንዱን ማመልከቻ አጣርተን በጥቂት ቀናት ውስጥ እናትማለን።",
@@ -706,8 +719,8 @@ const am: Content = {
       nameAm: "የንግዱ ስም (በአማርኛ፣ አማራጭ)",
       category: "ዘርፍ",
       chooseCategory: "ዘርፍ ይምረጡ",
-      landmark: "በቡልቡላ የት?",
-      landmarkHint: "ሰዎች የሚያውቁት ምልክት፣ ለምሳሌ “93 ማዞሪያ አጠገብ”።",
+      landmark: "የት ነው?",
+      landmarkHint: "ሰዎች የሚያውቁት ምልክት፣ ለምሳሌ “93 ማዞሪያ አጠገብ” ወይም “ቱሉ ዲምቱ አደባባይ አጠገብ”።",
       mapsLink: "የGoogle ካርታ ሊንክ (አማራጭ)",
       mapsLinkHint: "ቦታዎን በGoogle ካርታ ይክፈቱ → Share → Copy link።",
       pin: {
@@ -766,7 +779,7 @@ const am: Content = {
   },
   aboutPage: {
     eyebrow: "ስለ እኛ",
-    title: "ለቦሌ ቡልቡላ የተዘጋጀ ማውጫ",
+    title: "ለአዲስ አበባ አካባቢዎች የተዘጋጀ ማውጫ",
     intro: "ቡልቡላ ማውጫ ሰዎች በአካባቢያቸው ያሉ ንግዶችንና አገልግሎቶችን እንዲያገኙ፣ የአካባቢው ንግዶችም እንዲገኙ ይረዳል።",
     sections: [
       {
@@ -779,14 +792,14 @@ const am: Content = {
       },
       {
         title: "የትኛው አካባቢ",
-        body: "ማውጫው ከቡልቡላ ወንዝ በስተምሥራቅ ያለውን ቦሌ ቡልቡላን ይሸፍናል — ቦሌ 17/19/20፣ 93 ማዞሪያ፣ የቡልቡላ ኮንዶሚኒየሞችና ወደ ቦሌ ሚካኤል የሚወስደው መንገድ አካባቢ።",
+        body: "ማውጫው የጀመረው ከቡልቡላ ወንዝ በስተምሥራቅ ባለው ቦሌ ቡልቡላ ነው (ቦሌ 17/19/20፣ 93 ማዞሪያ፣ የቡልቡላ ኮንዶሚኒየሞች፣ ወደ ቦሌ ሚካኤል የሚወስደው መንገድ)፤ አሁን ደግሞ በአቃቂ ቃሊቲ የሚገኘውን ቱሉ ዲምቱን ይሸፍናል (አደባባዩ፣ አርሴማ አደባባይ፣ ኮንዶሚኒየሞቹና የፍጥነት መንገዱ የክፍያ ጣቢያ)። ሌሎች የአዲስ አበባ አካባቢዎችም ይጨመራሉ።",
       },
     ],
     contactTitle: "ጥያቄ ወይም እርማት",
     privacy: "ማውጫውን ለማሻሻል ጉብኝቶችን ስማቸው ሳይታወቅ እንቆጥራለን፤ ኩኪ ወይም የIP አድራሻ አናስቀምጥም። ዝርዝሩ በግላዊነት ፖሊሲው ውስጥ አለ።",
   },
   footer: {
-    blurb: "በቦሌ ቡልቡላ፣ አዲስ አበባ ያሉ ንግዶች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች።",
+    blurb: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ንግዶች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች።",
     explore: "ያስሱ",
     contact: "ያግኙን",
     rights: "የካርታ መረጃ © OpenStreetMap አበርካቾች።",

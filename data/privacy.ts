@@ -20,7 +20,7 @@ const en: Privacy = {
     {
       title: "Who we are",
       body: [
-        `Bulbula Directory is a free guide to businesses and places in Bole Bulbula, Addis Ababa, run by ${site.operator.name} in Addis Ababa, Ethiopia. For anything about your data, write to ${email}.`,
+        `Bulbula Directory is a free guide to businesses and places in neighbourhoods of Addis Ababa, run by ${site.operator.name} in Addis Ababa, Ethiopia. For anything about your data, write to ${email}.`,
       ],
     },
     {
@@ -106,7 +106,7 @@ const am: Privacy = {
     {
       title: "እኛ ማን ነን",
       body: [
-        `ቡልቡላ ማውጫ በቦሌ ቡልቡላ፣ አዲስ አበባ ያሉ ንግዶችንና ቦታዎችን የሚያሳይ ነፃ መመሪያ ሲሆን በአዲስ አበባ፣ ኢትዮጵያ በ${site.operator.name} ይመራል። ስለ መረጃዎ ለማንኛውም ጥያቄ ወደ ${email} ይጻፉ።`,
+        `ቡልቡላ ማውጫ በአዲስ አበባ አካባቢዎች ያሉ ንግዶችንና ቦታዎችን የሚያሳይ ነፃ መመሪያ ሲሆን በአዲስ አበባ፣ ኢትዮጵያ በ${site.operator.name} ይመራል። ስለ መረጃዎ ለማንኛውም ጥያቄ ወደ ${email} ይጻፉ።`,
       ],
     },
     {
