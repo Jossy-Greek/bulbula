@@ -32,6 +32,20 @@ class DirectoryTest {
         assertTrue(directory.listings.matching("", "clinics").all { it.category.slug == "clinics" })
     }
 
+    @Test fun `areas are read when present and filter the list`() {
+        assertTrue(directory.areas.isEmpty()) // the sample predates areas: older feeds still decode
+        val two = json.decodeFromString<Directory>(
+            """{"categories":[],"areas":[{"slug":"bole-bulbula","name":"Bole Bulbula","count":1},{"slug":"tulu-dimtu","name":"Tulu Dimtu","subCity":"Akaki Kaliti","count":1}],
+               "listings":[
+                 {"id":1,"slug":"a","name":"Aster Pharmacy","category":{"slug":"pharmacies","name":"Pharmacies"},"area":{"slug":"bole-bulbula","name":"Bole Bulbula"},"mapsUrl":"https://x"},
+                 {"id":2,"slug":"b","name":"Enku Pharmacy","category":{"slug":"pharmacies","name":"Pharmacies"},"area":{"slug":"tulu-dimtu","name":"Tulu Dimtu"},"mapsUrl":"https://x"}]}""",
+        )
+        assertEquals(listOf("bole-bulbula", "tulu-dimtu"), two.areas.map { it.slug })
+        assertEquals("Enku Pharmacy", two.listings.matching("", "pharmacies", "tulu-dimtu").single().name)
+        assertEquals(2, two.listings.matching("pharmacy", null).size)
+        assertEquals("Enku Pharmacy", two.listings.matching("tulu", null).single().name) // the area name is searchable
+    }
+
     @Test fun `phones dial with the country code`() {
         assertEquals("tel:+251956464748", telUri("0956 464 748"))
         assertEquals("tel:+251935017555", telUri("+251 93 501 7555"))

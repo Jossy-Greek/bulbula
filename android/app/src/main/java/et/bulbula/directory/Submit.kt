@@ -40,6 +40,8 @@ class NewPlace(
     val relationship: String,
     /** A JPEG as base64 ([PlacePhoto.base64]), or null. */
     val photo: String? = null,
+    /** The area's slug; null puts it in the first area. */
+    val area: String? = null,
 )
 
 /** [player] is the recovery code when cloud backup is on, so the points come on approval. */
@@ -49,5 +51,5 @@ suspend fun sendPlace(p: NewPlace, player: String? = null): String? =
         JSONObject()
             .put("nameEn", p.name).put("category", p.category).put("phone", p.phone).put("landmark", p.landmark)
             .put("hours", p.hours).put("descriptionEn", p.description).put("yourName", p.yourName).put("yourPhone", p.yourPhone)
-            .put("relationship", p.relationship).put("consent", true).put("player", player).put("photo", p.photo),
+            .put("relationship", p.relationship).put("consent", true).put("player", player).put("photo", p.photo).put("area", p.area),
     )

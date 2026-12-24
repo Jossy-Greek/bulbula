@@ -72,6 +72,9 @@ fun DirectoryScreen(
     onQuery: (String) -> Unit,
     category: String?,
     onCategory: (String?) -> Unit,
+    /** The chosen area (slug), or null for all; the chips show only when there are two or more. */
+    area: String? = null,
+    onArea: (String?) -> Unit = {},
     listState: LazyListState,
     chipState: LazyListState,
     onRefresh: () -> Unit,
@@ -86,7 +89,12 @@ fun DirectoryScreen(
     bottomSpace: androidx.compose.ui.unit.Dp = 24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
 ) {
     val directory = state.directory
-    val places = remember(directory, query, category) { directory?.listings.orEmpty().matching(query, category) }
+    val places = remember(directory, query, category, area) { directory?.listings.orEmpty().matching(query, category, area) }
+    val areas = directory?.areas.orEmpty().filter { it.count > 0 }
+    // Category chips for the chosen area only.
+    val categories = remember(directory, area) {
+        directory?.categories.orEmpty().filter { c -> area == null || directory?.listings.orEmpty().any { it.category.slug == c.slug && it.area?.slug == area } }
+    }
     // A newer APK than this one, unless closed for this session.
     var updateClosed by rememberSaveable { mutableStateOf(false) }
     val update = directory?.app?.android?.takeIf { showUpdate && it.versionCode > BuildConfig.VERSION_CODE && !updateClosed }
@@ -132,7 +140,8 @@ fun DirectoryScreen(
                 stickyHeader {
                     Column(Modifier.fillMaxWidth().background(colors.background).padding(top = 8.dp)) {
                         SearchField(query, onQuery)
-                        if (directory != null) Categories(directory.categories, category, onCategory, chipState)
+                        if (areas.size > 1) Areas(areas, area, onArea)
+                        if (directory != null) Categories(categories, category, onCategory, chipState)
                     }
                 }
                 when {
@@ -140,7 +149,7 @@ fun DirectoryScreen(
                     directory == null -> item { Box(Modifier.fillMaxWidth().padding(top = 120.dp), Alignment.Center) { CircularProgressIndicator() } }
                     places.isEmpty() -> item { Muted(stringResource(R.string.none), Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp)) }
                     else -> itemsIndexed(places, key = { _, p -> p.slug }) { i, place ->
-                        PlaceRow(place, showCategory = category == null, now = now, first = i == 0, last = i == places.lastIndex) { onOpen(place) }
+                        PlaceRow(place, showCategory = category == null, areaName = place.area?.name.takeIf { area == null && areas.size > 1 }, now = now, first = i == 0, last = i == places.lastIndex) { onOpen(place) }
                     }
                 }
             }
@@ -148,12 +157,13 @@ fun DirectoryScreen(
     }
 }
 
-/** Name first, then category and landmark; a name that starts with the query ranks first. */
-fun List<Place>.matching(query: String, category: String?): List<Place> {
+/** Name first, then category, area and landmark; a name that starts with the query ranks first. */
+fun List<Place>.matching(query: String, category: String?, area: String? = null): List<Place> {
     val q = query.trim().lowercase()
     return filter { p ->
         (category == null || p.category.slug == category) &&
-            (q.isEmpty() || listOfNotNull(p.name, p.category.name, p.landmark).any { it.lowercase().contains(q) })
+            (area == null || p.area?.slug == area) &&
+            (q.isEmpty() || listOfNotNull(p.name, p.category.name, p.area?.name, p.landmark).any { it.lowercase().contains(q) })
     }.sortedBy { if (q.isNotEmpty() && it.name.lowercase().startsWith(q)) 0 else 1 }
 }
 
@@ -209,6 +219,15 @@ private fun Categories(categories: List<Category>, selected: String?, onSelect: 
     }
 }
 
+/** "All areas", then each area; tapping the chosen one again goes back to all. */
+@Composable
+private fun Areas(areas: List<Area>, selected: String?, onSelect: (String?) -> Unit) {
+    LazyRow(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        item { Chip(stringResource(R.string.all_areas), selected == null) { onSelect(null) } }
+        items(areas, key = { it.slug }) { a -> Chip(a.name, selected == a.slug) { onSelect(if (selected == a.slug) null else a.slug) } }
+    }
+}
+
 @Composable
 private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
@@ -228,7 +247,7 @@ private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
 
 /** One place in the list card; [first] and [last] round the card's corners. */
 @Composable
-private fun PlaceRow(place: Place, showCategory: Boolean, now: Pair<Int, Int>, first: Boolean, last: Boolean, onClick: () -> Unit) {
+private fun PlaceRow(place: Place, showCategory: Boolean, areaName: String? = null, now: Pair<Int, Int>, first: Boolean, last: Boolean, onClick: () -> Unit) {
     val status = openLine(place.hoursSpec, now, short = true)
     val shape = RoundedCornerShape(topStart = if (first) 18.dp else 0.dp, topEnd = if (first) 18.dp else 0.dp, bottomStart = if (last) 18.dp else 0.dp, bottomEnd = if (last) 18.dp else 0.dp)
     Column(Modifier.padding(horizontal = 16.dp).clip(shape).background(MaterialTheme.colorScheme.surface)) {
@@ -237,7 +256,8 @@ private fun PlaceRow(place: Place, showCategory: Boolean, now: Pair<Int, Int>, f
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(place.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                val category = place.category.name.takeIf { showCategory }
+                // With every area shown, the area follows the category: "Pharmacies · Tulu Dimtu".
+                val category = listOfNotNull(place.category.name.takeIf { showCategory }, areaName).joinToString(" · ").ifEmpty { null }
                 if (category != null || status != null) {
                     Spacer(Modifier.height(2.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {

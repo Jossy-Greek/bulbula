@@ -3,6 +3,8 @@
     <string name="app_name">ቡልቡላ</string>
     <string name="search">ፈልግ</string>
     <string name="all">ሁሉም</string>
+    <string name="all_areas">ሁሉም አካባቢዎች</string>
+    <string name="area">አካባቢ</string>
     <string name="open_now">አሁን ክፍት</string>
     <string name="open_24">24 ሰዓት ክፍት</string>
     <string name="closed">ዝግ</string>
@@ -51,7 +53,7 @@
     <string name="phone">ስልክ</string>
     <string name="phone2">ሁለተኛ ስልክ</string>
     <string name="hours">የስራ ሰዓት</string>
-    <string name="landmark">በቡልቡላ የት?</string>
+    <string name="landmark">የት ነው?</string>
     <string name="use_location">አካባቢዬን ተጠቀም</string>
     <string name="reviews">አስተያየቶች</string>
     <string name="analytics">ትንታኔ</string>
@@ -77,12 +79,12 @@
     <string name="skip">ዝለል</string>
     <string name="not_now">አሁን አይደለም</string>
     <string name="welcome_title">ወደ ቡልቡላ እንኳን ደህና መጡ</string>
-    <string name="welcome_body">በቦሌ ቡልቡላ ያሉ ካፌዎች፣ ፋርማሲዎች፣ ሱቆችና አገልግሎቶች በሙሉ በኪስዎ። እኔ ቡልቢ ነኝ፣ መሪዎ።</string>
+    <string name="welcome_body">በቦሌ ቡልቡላና በቱሉ ዲምቱ ያሉ ካፌዎች፣ ፋርማሲዎች፣ ሱቆችና አገልግሎቶች በሙሉ በኪስዎ። እኔ ቡልቢ ነኝ፣ መሪዎ።</string>
     <string name="why_question">ወደ ቡልቡላ ምን አመጣዎት?</string>
-    <string name="why_neighbour">በቡልቡላ አካባቢ ነው የምኖረው</string>
+    <string name="why_neighbour">በአቅራቢያ ነው የምኖረው</string>
     <string name="why_neighbour_hint">በአጠገቤ ክፍት የሆነውን ላግኝ</string>
     <string name="why_neighbour_reply">በጣም ጥሩ! በአጠገብዎ ክፍት የሆነውን አሳይዎታለሁ።</string>
-    <string name="why_newcomer">ለቡልቡላ አዲስ ነኝ</string>
+    <string name="why_newcomer">ለአካባቢው አዲስ ነኝ</string>
     <string name="why_newcomer_hint">አካባቢውን ላውቀው</string>
     <string name="why_newcomer_reply">እንኳን ደህና መጡ! አዲስ ተወዳጅ ቦታዎችዎን እንፈልግ።</string>
     <string name="why_owner">እዚህ ንግድ አለኝ</string>
@@ -178,7 +180,7 @@
     <string name="section_you">ስለ እርስዎ</string>
     <string name="place_name">ስም</string>
     <string name="category">ዘርፍ</string>
-    <string name="landmark_hint">ለምሳሌ 93 ማዞሪያ አጠገብ</string>
+    <string name="landmark_hint">ለምሳሌ 93 ማዞሪያ ወይም ቱሉ ዲምቱ አደባባይ አጠገብ</string>
     <string name="hours_optional">የስራ ሰዓት (አማራጭ)</string>
     <string name="hours_hint">ለምሳሌ ሰኞ–ቅዳሜ 2:00–2:00</string>
     <string name="about_optional">ይግለጹት (አማራጭ)</string>

@@ -4,6 +4,8 @@
     <string name="app_name">Bulbula</string>
     <string name="search">Search</string>
     <string name="all">All</string>
+    <string name="all_areas">All areas</string>
+    <string name="area">Area</string>
     <string name="open_now">Open now</string>
     <string name="open_24">Open 24 hours</string>
     <string name="closed">Closed</string>
@@ -57,7 +59,7 @@
     <string name="phone">Phone</string>
     <string name="phone2">Second phone</string>
     <string name="hours">Hours</string>
-    <string name="landmark">Where in Bulbula?</string>
+    <string name="landmark">Where is it?</string>
     <string name="use_location">Use my location</string>
     <string name="reviews">Reviews</string>
     <string name="analytics">Analytics</string>
@@ -83,12 +85,12 @@
     <string name="skip">Skip</string>
     <string name="not_now">Not now</string>
     <string name="welcome_title">Welcome to Bulbula</string>
-    <string name="welcome_body">Every café, pharmacy, shop and service in Bole Bulbula, in your pocket. I\'m Bulbie, your guide.</string>
+    <string name="welcome_body">Every café, pharmacy, shop and service in Bole Bulbula and Tulu Dimtu, in your pocket. I\'m Bulbie, your guide.</string>
     <string name="why_question">What brings you to Bulbula?</string>
-    <string name="why_neighbour">I live near Bulbula</string>
+    <string name="why_neighbour">I live nearby</string>
     <string name="why_neighbour_hint">Find what\'s open around me</string>
     <string name="why_neighbour_reply">Great! I\'ll show you what\'s open nearby.</string>
-    <string name="why_newcomer">I\'m new to Bulbula</string>
+    <string name="why_newcomer">I\'m new to the area</string>
     <string name="why_newcomer_hint">Get to know the area</string>
     <string name="why_newcomer_reply">Welcome! Let\'s find your new favourite places.</string>
     <string name="why_owner">I have a business here</string>
@@ -184,7 +186,7 @@
     <string name="section_you">About you</string>
     <string name="place_name">Name</string>
     <string name="category">Category</string>
-    <string name="landmark_hint">e.g. near 93 Mazoriya</string>
+    <string name="landmark_hint">e.g. near 93 Mazoriya or Tulu Dimtu roundabout</string>
     <string name="hours_optional">Opening hours (optional)</string>
     <string name="hours_hint">e.g. Mon–Sat 8:00–20:00</string>
     <string name="about_optional">Describe it (optional)</string>

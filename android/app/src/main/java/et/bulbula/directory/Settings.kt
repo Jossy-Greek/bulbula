@@ -26,6 +26,11 @@ class Settings(context: Context) {
         get() = prefs.getString("appearance", null)?.let { runCatching { Appearance.valueOf(it) }.getOrNull() } ?: Appearance.System
         set(value) = prefs.edit { putString("appearance", value.name) }
 
+    /** The area the Search tab shows (an area slug), or null for every area. */
+    var area: String?
+        get() = prefs.getString("area", null)
+        set(value) = prefs.edit { putString("area", value) }
+
     val language: Language
         get() {
             val tag = if (Build.VERSION.SDK_INT >= 33) localeManager!!.applicationLocales.get(0)?.language else prefs.getString("language", null)
