@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Search } from "lucide-react";
-import Nav from "@/components/Nav";
+import NavClient from "@/components/NavClient";
+import { navText } from "@/components/nav-text";
 import { getContent, isLocale } from "@/data/content";
 import { localeHref } from "@/lib/href";
 
@@ -18,7 +19,7 @@ export default function NotFound() {
   const t = c.notFound;
   return (
     <>
-      <Nav c={c} />
+      <NavClient c={navText(c)} />
       <main className="container-x flex flex-1 flex-col items-center justify-center py-32 text-center">
         <p className="font-display text-6xl font-extrabold text-teal">404</p>
         <h1 className="font-display mt-4 text-3xl font-extrabold text-river">{t.title}</h1>
