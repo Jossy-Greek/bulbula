@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -189,6 +190,13 @@ fun App(
         val allowed = listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
             .any { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
         if (progress.onboarded && allowed && here == null) here = roughLocation(context)
+    }
+
+    // Site settings → "Oldest version allowed": too old a copy can only update (the last saved feed counts too, offline).
+    val required = directory?.app?.android?.takeIf { (it.minVersionCode ?: 0) > BuildConfig.VERSION_CODE }
+    if (required != null) {
+        UpdateRequired(required) { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, required.url.toUri())) } }
+        return
     }
 
     Box(Modifier.fillMaxSize()) {

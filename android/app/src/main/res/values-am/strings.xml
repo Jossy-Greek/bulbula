@@ -263,4 +263,6 @@
         <item quantity="one">%1$d ቦታ</item>
         <item quantity="other">%1$d ቦታዎች</item>
     </plurals>
+    <string name="update_required_title">ማዘመን ያስፈልጋል</string>
+    <string name="update_required_body">ይህ የአዲስ ማውጫ ስሪት አርጅቷል። አዲሱን ያውርዱ፤ አንድ ደቂቃ ብቻ ይወስዳል።</string>
 </resources>

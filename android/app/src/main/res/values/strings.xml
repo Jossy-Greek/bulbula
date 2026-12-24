@@ -269,4 +269,6 @@
         <item quantity="one">%1$d place</item>
         <item quantity="other">%1$d places</item>
     </plurals>
+    <string name="update_required_title">Time to update</string>
+    <string name="update_required_body">This version of Addis Directory is too old to keep working. Get the new one: it only takes a minute.</string>
 </resources>
