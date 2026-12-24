@@ -25,8 +25,8 @@ android {
         applicationId = "et.bulbula.directory"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 5
+        versionName = "1.4"
         buildConfigField("String", "SITE_URL", "\"$siteUrl\"")
         buildConfigField("boolean", "STAFF_SIGN_IN", (!playBuild).toString())
         buildConfigField("boolean", "GOOGLE_SIGN_IN", googleSignIn.toString())
