@@ -56,7 +56,7 @@ const TUKIYA_LINKS: Record<string, string> = {
 };
 
 const STOP = new Set(
-  "the and bole bulbula bulbulla bank branch bakery pastry pharmacy pharma coffee cafe restaurant bar salon beauty spa center centre clinic dental dentist speciality specialty medium shop supermarket market mart school academy health gym fitness addis ababa ethiopia mazoria mazoriya mazorya mariam medhanialem condominium tulu dimtu tuludimtu tullu akaki kaliti house home juice church chapel catholic orthodox evangelical mosque masjid monastery".split(" "),
+  "the and bole bulbula bulbulla bank branch bakery pastry pharmacy pharma coffee cafe restaurant bar salon beauty spa center centre clinic dental dentist speciality specialty medium shop supermarket market mart school academy health gym fitness addis ababa ethiopia mazoria mazoriya mazorya mariam medhanialem condominium tulu dimtu tuludimtu tullu akaki kaliti house home juice church chapel catholic orthodox evangelical mosque masjid monastery summit sumit semit fiyel pepsi safari noc meter goro cmc".split(" "),
 );
 const words = (s: string) =>
   new Set(
@@ -105,6 +105,22 @@ for (const b of existing) {
   }
 }
 
+/**
+ * Names typed all in capitals or all in lower case ("FANA RESTAURANT AND BAR", "lele coffee")
+ * read as shouting or sloppy; give them normal capitals. Mixed-case names are left as typed.
+ */
+const SMALL = new Set(["and", "of", "the", "for", "in", "at", "by", "&"]);
+function tidyName(name: string) {
+  const letters = name.replace(/[^A-Za-z]/g, "");
+  if (letters.length < 4 || (letters !== letters.toUpperCase() && letters !== letters.toLowerCase())) return name;
+  return name
+    .toLowerCase()
+    .split(/(\s+)/)
+    .map((w, i) => (i > 0 && SMALL.has(w) ? w : w.replace(/^[a-z]/, (c) => c.toUpperCase())))
+    .join("")
+    .replace(/\b(Plc|Kg|Atm|Noc|Cmc|Cbe)\b/g, (m) => m.toUpperCase());
+}
+
 let added = 0;
 let matched = 0;
 for (const l of leads) {
@@ -143,7 +159,7 @@ for (const l of leads) {
     collection: "businesses",
     locale: "en",
     data: {
-      name: l.en,
+      name: tidyName(l.en),
       category: category!,
       lat: l.lat ?? undefined,
       lng: l.lng ?? undefined,
