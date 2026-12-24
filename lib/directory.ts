@@ -4,7 +4,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Locale } from "@/data/content";
 import type { Service } from "@/data/services";
-import type { Business, Category, Media } from "@/payload-types";
+import type { Area, Business, Category, Media } from "@/payload-types";
 import { activeUntil } from "./featured";
 
 /** What the public pages need about a listing — serialisable, so client components can take it. */
@@ -13,6 +13,8 @@ export type Listing = {
   slug: string;
   name: string;
   category: { slug: string; name: string; group: "business" | "community"; icon: string };
+  /** The neighbourhood (Bole Bulbula, Tulu Dimtu, …). */
+  area: { slug: string; name: string } | null;
   description: string | null;
   /** True when `description` was built from the listing's own fields, not written by the owner. */
   generated: boolean;
@@ -59,7 +61,7 @@ export type Listing = {
  */
 export type CardListing = Pick<
   Listing,
-  "id" | "slug" | "name" | "category" | "description" | "generated" | "landmark" | "address" | "lat" | "lng" | "phone" | "mapsUrl" | "hoursSpec" | "hours" | "photo" | "claimed" | "unconfirmed" | "featured" | "offer"
+  "id" | "slug" | "name" | "category" | "area" | "description" | "generated" | "landmark" | "address" | "lat" | "lng" | "phone" | "mapsUrl" | "hoursSpec" | "hours" | "photo" | "claimed" | "unconfirmed" | "featured" | "offer"
 >;
 
 /** A card's share of a listing. Auto-written descriptions are dropped (cards hide them anyway). */
@@ -70,6 +72,7 @@ export function toCard(l: Listing): CardListing {
     slug: l.slug,
     name: l.name,
     category: l.category,
+    area: l.area,
     description,
     generated: l.generated,
     landmark: l.landmark,
@@ -88,6 +91,9 @@ export function toCard(l: Listing): CardListing {
     offer: l.offer,
   };
 }
+
+/** A neighbourhood the directory covers, with its map view and how many places it has. */
+export type AreaInfo = { id: number; slug: string; name: string; subCity: string | null; lat: number; lng: number; zoom: number; landmarkHint: string | null; count: number };
 
 export type CategoryInfo = { id: number; slug: string; name: string; group: "business" | "community"; icon: string; count: number };
 
@@ -111,18 +117,19 @@ export function readableHours(raw: string | null | undefined, locale: Locale): s
 }
 
 /** A one-line summary from facts we hold — never invented. */
-function factSummary(b: { categoryName: string; landmark: string | null; hours: string | null }, locale: Locale) {
+function factSummary(b: { categoryName: string; landmark: string | null; hours: string | null; area: string | null }, locale: Locale) {
   // Landmarks that already name the area ("Bole Bulbula, 93 Mazoriya") are not suffixed again.
-  const named = b.landmark && /bulbula|ቡልቡላ/i.test(b.landmark);
+  const area = b.area ?? (locale === "am" ? "አዲስ አበባ" : "Addis Ababa");
+  const named = b.landmark && b.area && b.landmark.toLowerCase().includes(b.area.toLowerCase().split(" ").pop()!);
   const where = b.landmark
     ? named
       ? b.landmark
       : locale === "am"
-        ? `${b.landmark}፣ ቦሌ ቡልቡላ`
-        : `${b.landmark}, Bole Bulbula`
+        ? `${b.landmark}፣ ${area}`
+        : `${b.landmark}, ${area}`
     : locale === "am"
-      ? "በቦሌ ቡልቡላ"
-      : "in Bole Bulbula";
+      ? `በ${area}`
+      : `in ${area}`;
   const first = locale === "am" ? `${b.categoryName} — ${where}።` : `${b.categoryName} ${b.landmark ? "—" : ""} ${where}.`.replace(/\s+/g, " ");
   const hours = b.hours ? (locale === "am" ? ` የስራ ሰዓት፦ ${b.hours}።` : /^open/i.test(b.hours) ? ` ${b.hours}.` : ` Open ${b.hours}.`) : "";
   return (first + hours).trim();
@@ -133,12 +140,15 @@ function toListing(b: Business, locale: Locale): Listing {
   const media = b.photo && typeof b.photo === "object" ? (b.photo as Media) : null;
   const hours = readableHours(b.hours, locale);
   const own = b.description?.trim() || null;
+  const ar = b.area && typeof b.area === "object" ? (b.area as Area) : null;
+  const area = ar ? { slug: ar.slug, name: ar.name } : null;
   return {
     id: b.id,
     slug: b.slug ?? String(b.id),
     name: b.name,
     category: { slug: cat?.slug ?? "other", name: cat?.name ?? "", group: (cat?.group as "business" | "community") ?? "business", icon: cat?.icon ?? "store" },
-    description: own ?? factSummary({ categoryName: cat?.name ?? "", landmark: b.landmark ?? null, hours }, locale),
+    area,
+    description: own ?? factSummary({ categoryName: cat?.name ?? "", landmark: b.landmark ?? null, hours, area: area?.name ?? null }, locale),
     generated: !own,
     landmark: b.landmark ?? null,
     address: b.address ?? null,
@@ -149,7 +159,7 @@ function toListing(b: Business, locale: Locale): Listing {
     website: b.website ?? null,
     mapsLink: b.mapsLink ?? null,
     googlePlaceId: b.mapsLink?.match(/[?&]query_place_id=([A-Za-z0-9_-]+)/)?.[1] ?? null,
-    mapsUrl: googleMapsUrl({ lat: b.lat ?? null, lng: b.lng ?? null, name: b.name, mapsLink: b.mapsLink ?? null }),
+    mapsUrl: googleMapsUrl({ lat: b.lat ?? null, lng: b.lng ?? null, name: b.name, mapsLink: b.mapsLink ?? null, area }),
     hoursSpec: b.hours ?? null,
     facebook: b.facebook ?? null,
     instagram: b.instagram ?? null,
@@ -239,6 +249,29 @@ const readCategoryDocs = cached("categories", async (locale: Locale) => {
   return res.docs as Category[];
 });
 
+const readAreaDocs = cached("areas", async (locale: Locale) => {
+  const payload = await getPayload({ config });
+  const res = await payload.find({ collection: "areas", locale, sort: "order", limit: 100, depth: 0 });
+  return res.docs as Area[];
+});
+
+/** The neighbourhoods, in the admin's order, with their place counts. */
+export async function getAreas(locale: Locale, listings?: Listing[]): Promise<AreaInfo[]> {
+  const docs = await readAreaDocs(locale);
+  const all = listings ?? (await getListings(locale));
+  return docs.map((a) => ({
+    id: a.id,
+    slug: a.slug,
+    name: a.name,
+    subCity: a.subCity ?? null,
+    lat: a.lat,
+    lng: a.lng,
+    zoom: a.zoom,
+    landmarkHint: a.landmarkHint ?? null,
+    count: all.filter((l) => l.area?.slug === a.slug).length,
+  }));
+}
+
 export async function getCategories(locale: Locale, listings?: Listing[]): Promise<CategoryInfo[]> {
   const docs = await readCategoryDocs(locale);
   const all = listings ?? (await getListings(locale));
@@ -259,15 +292,19 @@ export { externalUrl, telHref } from "./links";
  * their listing, with reviews and photos), otherwise a pin at the coordinates,
  * otherwise a search by name.
  */
-export function googleMapsUrl(l: Pick<Listing, "lat" | "lng" | "name" | "mapsLink">) {
+/** A name search for a place without a pin: "<name> <area> Addis Ababa". */
+const nameQuery = (l: { name: string; area?: { name: string } | null }) =>
+  encodeURIComponent(`${l.name} ${l.area?.name ?? ""} Addis Ababa`.replace(/\s+/g, " "));
+
+export function googleMapsUrl(l: Pick<Listing, "lat" | "lng" | "name" | "mapsLink"> & { area?: { name: string } | null }) {
   if (l.mapsLink && /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps)/i.test(l.mapsLink)) return l.mapsLink;
   return l.lat != null && l.lng != null
     ? `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`
-    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.name} Bole Bulbula Addis Ababa`)}`;
+    : `https://www.google.com/maps/search/?api=1&query=${nameQuery(l)}`;
 }
 
-export function directionsUrl(l: Pick<Listing, "lat" | "lng" | "name">) {
+export function directionsUrl(l: Pick<Listing, "lat" | "lng" | "name"> & { area?: { name: string } | null }) {
   return l.lat != null && l.lng != null
     ? `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`
-    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.name} Bole Bulbula Addis Ababa`)}`;
+    : `https://www.google.com/maps/search/?api=1&query=${nameQuery(l)}`;
 }

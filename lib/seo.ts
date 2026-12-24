@@ -19,13 +19,16 @@ export function alternates(locale: Locale, path: string): Metadata["alternates"]
 }
 
 /**
- * Where a place is, without saying the area twice: listings' landmarks often already end in
- * "Bole Bulbula" ("93 Mazoria, Bole Bulbula").
+ * Where a place is, without saying the area twice: landmarks often already end in the area's
+ * name ("93 Mazoria, Bole Bulbula").
  */
-export function placeLine(where: string | null | undefined, locale: Locale) {
-  const area = locale === "am" ? site.areaAm : site.areaEn;
+export function placeLine(where: string | null | undefined, locale: Locale, areaName?: string | null) {
+  const city = locale === "am" ? "አዲስ አበባ" : "Addis Ababa";
+  const sep = locale === "am" ? "፣ " : ", ";
+  const area = areaName ? `${areaName}${sep}${city}` : city;
   if (!where) return area;
-  return /bulbula|ቡልቡላ/i.test(where) ? `${where}${locale === "am" ? "፣ አዲስ አበባ" : ", Addis Ababa"}` : `${where}, ${area}`;
+  const named = areaName && where.toLowerCase().includes(areaName.toLowerCase().split(" ").pop()!);
+  return named ? `${where}${sep}${city}` : `${where}${sep}${area}`;
 }
 
 /** Search-result and link-preview text, trimmed to what Google shows (~160 characters). */
