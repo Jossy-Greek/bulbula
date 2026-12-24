@@ -395,6 +395,8 @@ export interface Area {
 export interface Media {
   id: number;
   alt?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -896,6 +898,8 @@ export interface AreasSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1036,6 +1040,10 @@ export interface SiteSetting {
      */
     latestVersionCode?: number | null;
     /**
+     * Optional. Phones on an older version code can't use the app until they update (a full screen with the download button). Leave empty to only suggest updates.
+     */
+    minVersionCode?: number | null;
+    /**
      * What people see, e.g. 1.1.
      */
     latestVersionName?: string | null;
@@ -1057,6 +1065,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         latestVersionCode?: T;
+        minVersionCode?: T;
         latestVersionName?: T;
         downloadUrl?: T;
       };

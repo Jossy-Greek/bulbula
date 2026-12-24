@@ -18,6 +18,7 @@ import * as migration_20261126_111306_owner_stats_key from './20261126_111306_ow
 import * as migration_20261126_114241_featured_tools from './20261126_114241_featured_tools';
 import * as migration_20261224_094536_areas from './20261224_094536_areas';
 import * as migration_20261224_160000_summit_area from './20261224_160000_summit_area';
+import * as migration_20261224_200000_android_min_version from './20261224_200000_android_min_version';
 
 export const migrations = [
   {
@@ -119,5 +120,10 @@ export const migrations = [
     up: migration_20261224_160000_summit_area.up,
     down: migration_20261224_160000_summit_area.down,
     name: '20261224_160000_summit_area',
+  },
+  {
+    up: migration_20261224_200000_android_min_version.up,
+    down: migration_20261224_200000_android_min_version.down,
+    name: '20261224_200000_android_min_version',
   },
 ];
