@@ -1,17 +1,17 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { ArrowRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
-import SectionHeader from "@/components/SectionHeader";
 import BusinessCard from "@/components/BusinessCard";
-import CategoryIcon from "@/components/CategoryIcon";
-import MapLoader from "@/components/MapLoader";
+import DirectoryBrowser from "@/components/DirectoryBrowser";
+import RememberArea from "@/components/RememberArea";
 import { SITE_URL, alternates } from "@/lib/seo";
 import { localeHref } from "@/lib/href";
 import { getContent, isLocale, locales } from "@/data/content";
-import { getAreas, getCategories, getListings, googleMapsUrl, toCard } from "@/lib/directory";
+import { getAreas, getCategories, getListings, toCard } from "@/lib/directory";
 
 // Admin edits refresh this at once (lib/revalidate.ts); the daily refresh is only a fallback.
 export const revalidate = 86400;
@@ -64,17 +64,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[s
   const c = getContent(locale);
   const t = c.areaPage;
   const f = (s: string) => fill(s, area, places.length);
-  const listHref = `${localeHref(locale, "/businesses")}?a=${area.slug}`;
-  const points = places
-    .filter((l) => l.lat != null && l.lng != null)
-    .map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, group: l.category.group, claimed: l.claimed, lat: l.lat!, lng: l.lng!, mapsUrl: googleMapsUrl(l), area: l.area?.slug }));
-  // A first look: places with a photo, a phone or hours first, one per category where possible.
-  const score = (l: (typeof places)[number]) => (l.photo ? 0 : 2) + (l.phone || l.hours ? 0 : 1);
-  const pool = [...places].sort((a, b) => score(a) - score(b));
-  const showcase: typeof places = [];
-  const seen = new Set<string>();
-  for (const l of pool) if (showcase.length < 6 && !seen.has(l.category.slug)) { showcase.push(l); seen.add(l.category.slug); }
-  for (const l of pool) if (showcase.length < 6 && !showcase.includes(l)) showcase.push(l);
+  const cards = places.map(toCard);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Place",
@@ -88,54 +78,25 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Nav c={c} />
-      <PageHero eyebrow={f(t.eyebrow)} title={area.name} intro={[f(t.intro), hint(area.landmarkHint, locale)].filter(Boolean).join(" ")}>
-        <div className="rise rise-4 mt-7 flex flex-wrap gap-3">
-          <Link href={listHref} prefetch={false} className="btn btn-marigold">
-            {f(t.all)} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </PageHero>
+      <RememberArea slug={area.slug} />
+      <PageHero eyebrow={f(t.eyebrow)} title={area.name} intro={[f(t.intro), hint(area.landmarkHint, locale)].filter(Boolean).join(" ")} />
       <main>
-        <section className="py-14 sm:py-20">
+        {/* The businesses first, with category, open-now and near-me filters and the map, all inside this area. */}
+        <section className="py-10 sm:py-14">
           <div className="container-x">
-            <SectionHeader eyebrow={c.categoriesSection.eyebrow} title={f(t.categories)} locale={locale} />
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {categories.map((x) => (
-                <li key={x.slug}>
-                  <Link href={`${listHref}&c=${x.slug}`} prefetch={false} className="tile group flex h-full flex-col gap-3 p-4">
-                    <span className={`icon-badge transition-[transform,background-color] group-hover:-rotate-6 group-hover:scale-110 ${x.group === "community" ? "bg-river text-white" : "bg-tint text-teal-text group-hover:bg-marigold group-hover:text-ink"}`}>
-                      <CategoryIcon name={x.icon} />
-                    </span>
-                    <span className="font-display text-[15px] font-extrabold leading-snug text-river">{x.name}</span>
-                    <span className="mt-auto text-xs text-muted">{x.count === 1 ? c.ui.resultOne : c.ui.results.replace("{n}", String(x.count))}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Suspense
+              fallback={
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {cards.slice(0, 24).map((l) => (
+                    <BusinessCard key={l.slug} l={l} c={{ locale, ui: c.ui }} />
+                  ))}
+                </ul>
+              }
+            >
+              <DirectoryBrowser listings={cards} categories={categories} areas={areas} c={{ locale, ui: c.ui }} fixedArea={area.slug} />
+            </Suspense>
           </div>
         </section>
-
-
-        <section className="py-14 sm:py-20">
-          <div className="container-x">
-            <SectionHeader eyebrow={c.newest.eyebrow} title={f(t.places)} link={{ label: f(t.all), href: `/businesses?a=${area.slug}` }} locale={locale} />
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {showcase.map((l) => (
-                <BusinessCard key={l.id} l={toCard(l)} c={{ locale, ui: c.ui }} />
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {points.length ? (
-          <section className="border-y border-border bg-raised py-14 sm:py-20">
-            <div className="container-x">
-              <SectionHeader eyebrow={c.mapSection.eyebrow} title={f(t.map)} locale={locale} />
-              <MapLoader points={points} locale={locale} detailsLabel={c.ui.details} mapsLabel={c.ui.openInMaps} fit />
-              <p className="mt-2 text-xs text-muted">{c.ui.osmCredit}</p>
-            </div>
-          </section>
-        ) : null}
 
         {areas.length > 1 ? (
           <section className="border-t border-border py-12">

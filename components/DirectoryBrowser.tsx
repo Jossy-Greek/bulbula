@@ -9,6 +9,8 @@ import MapLoader from "./MapLoader";
 import { isOpen, useMinute } from "./OpenBadge";
 import type { Content } from "@/data/content";
 import type { AreaInfo, CardListing, CategoryInfo } from "@/lib/directory";
+import { byName } from "@/lib/sort";
+import { readArea, saveArea } from "@/lib/area-pref";
 import { track } from "@/lib/track";
 import { matchesQuery } from "@/lib/search";
 import { metres } from "@/lib/geo";
@@ -30,12 +32,25 @@ const chip = (on: boolean) =>
  * a Map/List switch on phones. Query, area, category and "open now" live in the URL
  * (?q=&a=&c=&open=1) so a filtered view can be shared.
  */
-export default function DirectoryBrowser({ listings, categories, areas = [], c }: { listings: CardListing[]; categories: CategoryInfo[]; areas?: AreaInfo[]; c: Pick<Content, "locale" | "ui"> }) {
+export default function DirectoryBrowser({
+  listings,
+  categories,
+  areas = [],
+  c,
+  fixedArea,
+}: {
+  listings: CardListing[];
+  categories: CategoryInfo[];
+  areas?: AreaInfo[];
+  c: Pick<Content, "locale" | "ui">;
+  /** On an area's own page: always that area, and no area chips. */
+  fixedArea?: string;
+}) {
   const router = useRouter();
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const [cat, setCat] = useState(params.get("c") ?? "");
-  const [area, setArea] = useState(params.get("a") ?? "");
+  const [area, setArea] = useState(fixedArea ?? params.get("a") ?? "");
   const [openOnly, setOpenOnly] = useState(params.get("open") === "1");
   const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = useState<"idle" | "busy" | "failed">("idle");
@@ -50,7 +65,7 @@ export default function DirectoryBrowser({ listings, categories, areas = [], c }
     const v = { q, a: area, c: cat, open: openOnly, ...next };
     const sp = new URLSearchParams();
     if (v.q) sp.set("q", v.q);
-    if (v.a) sp.set("a", v.a);
+    if (v.a && !fixedArea) sp.set("a", v.a);
     if (v.c) sp.set("c", v.c);
     if (v.open) sp.set("open", "1");
     router.replace(`?${sp.toString()}`, { scroll: false });
@@ -75,7 +90,7 @@ export default function DirectoryBrowser({ listings, categories, areas = [], c }
       .filter((l) => (!area || l.area?.slug === area) && (!cat || l.category.slug === cat) && (!q.trim() || matches(l, q)) && (!openOnly || (minute !== null && isOpen(l.hoursSpec))))
       .map((l) => ({ l, d: me && l.lat != null && l.lng != null ? metres(me, { lat: l.lat, lng: l.lng }) : null }));
     if (me) list.sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity));
-    else if (sort === "az") list.sort((a, b) => a.l.name.localeCompare(b.l.name));
+    else if (sort === "az") list.sort((a, b) => byName(a.l.name, b.l.name));
     return list;
   }, [listings, q, area, cat, openOnly, me, minute, sort]);
 
@@ -100,6 +115,17 @@ export default function DirectoryBrowser({ listings, categories, areas = [], c }
   useEffect(() => {
     if (area) track({ type: "filter", query: `area:${area}` });
   }, [area]);
+  // The whole-city list opens on the visitor's remembered area, unless the link already says which.
+  useEffect(() => {
+    if (fixedArea || params.get("a") !== null) return;
+    const saved = readArea();
+    if (saved && saved !== "all" && areas.some((x) => x.slug === saved && x.count > 0)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
+      setArea(saved);
+      sync({ a: saved });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
+  }, []);
 
   const points = shown
     .filter(({ l }) => l.lat != null && l.lng != null)
@@ -111,10 +137,10 @@ export default function DirectoryBrowser({ listings, categories, areas = [], c }
     .filter((x) => x.count > 0);
   const shownAreas = areas.filter((x) => x.count > 0);
   const chosenArea = areas.find((x) => x.slug === area);
-  const filtered = Boolean(area || cat || q || openOnly || me);
+  const filtered = Boolean((area && !fixedArea) || cat || q || openOnly || me);
   const clearAll = () => {
     setQ("");
-    setArea("");
+    if (!fixedArea) setArea("");
     setCat("");
     setOpenOnly(false);
     setMe(null);
@@ -167,13 +193,14 @@ export default function DirectoryBrowser({ listings, categories, areas = [], c }
         ) : null}
       </div>
 
-      {shownAreas.length > 1 ? (
+      {shownAreas.length > 1 && !fixedArea ? (
         <ul className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" aria-label={c.ui.area}>
           <li>
             <button
               type="button"
               onClick={() => {
                 setArea("");
+                saveArea("all");
                 sync({ a: "" });
               }}
               aria-pressed={!area}
@@ -189,6 +216,7 @@ export default function DirectoryBrowser({ listings, categories, areas = [], c }
                 onClick={() => {
                   const next = area === x.slug ? "" : x.slug;
                   setArea(next);
+                  saveArea(next || "all");
                   // A category with no places in the new area would leave an empty list.
                   const keepCat = !cat || listings.some((l) => l.category.slug === cat && (!next || l.area?.slug === next));
                   if (!keepCat) setCat("");
