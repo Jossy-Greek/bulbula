@@ -42,6 +42,20 @@ struct DirectoryTests {
         #expect(directory.listings.matching("", category: "clinics").allSatisfy { $0.category.slug == "clinics" })
     }
 
+    @Test func areasAreReadAndFilterTheList() throws {
+        #expect(directory.areas == nil) // the sample predates areas: older feeds still decode
+        let json = """
+        {"categories":[],"areas":[{"slug":"bole-bulbula","name":"Bole Bulbula","count":1},{"slug":"tulu-dimtu","name":"Tulu Dimtu","subCity":"Akaki Kaliti","count":1}],
+         "listings":[
+          {"id":1,"slug":"a","name":"Aster Pharmacy","category":{"slug":"pharmacies","name":"Pharmacies"},"area":{"slug":"bole-bulbula","name":"Bole Bulbula"},"mapsUrl":"https://x"},
+          {"id":2,"slug":"b","name":"Enku Pharmacy","category":{"slug":"pharmacies","name":"Pharmacies"},"area":{"slug":"tulu-dimtu","name":"Tulu Dimtu"},"mapsUrl":"https://x"}]}
+        """
+        let two = try JSONDecoder().decode(Directory.self, from: Data(json.utf8))
+        #expect(two.areas?.map(\.slug) == ["bole-bulbula", "tulu-dimtu"])
+        #expect(two.listings.matching("", category: "pharmacies", area: "tulu-dimtu").map(\.name) == ["Enku Pharmacy"])
+        #expect(two.listings.matching("tulu", category: nil).map(\.name) == ["Enku Pharmacy"])
+    }
+
     @Test func phonesDialWithCountryCode() {
         #expect(telURL("0956 464 748")?.absoluteString == "tel:+251956464748")
         #expect(telURL("+251 93 501 7555")?.absoluteString == "tel:+251935017555")

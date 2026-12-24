@@ -191,7 +191,7 @@ struct EditPlaceView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .foregroundStyle(hoursOK ? Color.primary : Color.closed)
-                TextField("Where in Bulbula?", text: $landmark)
+                TextField("Where is it?", text: $landmark)
             }
             Section {
                 Button {

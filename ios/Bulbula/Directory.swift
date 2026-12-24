@@ -17,6 +17,22 @@ nonisolated struct Directory: Codable {
     let services: [String: String]?
     /// Already in the website's order: featured, owner-run, confirmed, with a phone, then by name.
     let listings: [Place]
+    /// Neighbourhoods (Bole Bulbula, Tulu Dimtu, …), in the admin's order; absent from older sites.
+    let areas: [Area]?
+}
+
+/// A neighbourhood the directory covers, with its place count.
+nonisolated struct Area: Codable, Hashable {
+    let slug: String
+    let name: String
+    let subCity: String?
+    let count: Int?
+}
+
+/// The area a place is in.
+nonisolated struct AreaRef: Codable, Hashable {
+    let slug: String
+    let name: String
 }
 
 nonisolated struct Category: Codable, Hashable {
@@ -33,6 +49,7 @@ nonisolated struct Place: Codable, Identifiable, Hashable {
     let slug: String
     let name: String
     let category: Category
+    let area: AreaRef?
     let description: String?
     /// True when `description` was written by us from the category, not by the place.
     let generated: Bool?
@@ -69,12 +86,13 @@ nonisolated struct MenuItem: Codable, Hashable {
 }
 
 extension [Place] {
-    /// Name first, then category and landmark; a name that starts with the query ranks first.
-    func matching(_ query: String, category: String?) -> [Place] {
+    /// Name first, then category, area and landmark; a name that starts with the query ranks first.
+    func matching(_ query: String, category: String?, area: String? = nil) -> [Place] {
         let q = query.trimmingCharacters(in: .whitespaces).lowercased()
         let found = filter { p in
             (category == nil || p.category.slug == category)
-                && (q.isEmpty || [p.name, p.category.name, p.landmark ?? ""].contains { $0.lowercased().contains(q) })
+                && (area == nil || p.area?.slug == area)
+                && (q.isEmpty || [p.name, p.category.name, p.area?.name ?? "", p.landmark ?? ""].contains { $0.lowercased().contains(q) })
         }
         guard !q.isEmpty else { return found }
         return found.filter { $0.name.lowercased().hasPrefix(q) } + found.filter { !$0.name.lowercased().hasPrefix(q) }
