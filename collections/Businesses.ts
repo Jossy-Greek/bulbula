@@ -27,7 +27,7 @@ export const Businesses: CollectionConfig = {
   admin: {
     useAsTitle: "name",
     group: "Directory",
-    defaultColumns: ["name", "category", "status", "source", "claimed", "updatedAt"],
+    defaultColumns: ["name", "category", "area", "status", "source", "claimed", "updatedAt"],
     listSearchableFields: ["name", "slug", "phone"],
   },
   defaultSort: "-updatedAt",
@@ -47,6 +47,13 @@ export const Businesses: CollectionConfig = {
         if (!data.slug && !originalDoc?.slug && typeof data.name === "string" && data.name) {
           data.slug = `${slugify(data.name) || "place"}-${Math.random().toString(36).slice(2, 6)}`;
         }
+        return data;
+      },
+      // Every place has an area: default to the first one (Bole Bulbula) when none is given.
+      async ({ data, originalDoc, req }) => {
+        if (!data || data.area || originalDoc?.area) return data;
+        const first = await req.payload.find({ collection: "areas", sort: "order", limit: 1, depth: 0, req });
+        if (first.docs[0]) data.area = first.docs[0].id;
         return data;
       },
     ],
@@ -78,6 +85,13 @@ export const Businesses: CollectionConfig = {
       type: "collapsible",
       label: "Where",
       fields: [
+        {
+          name: "area",
+          type: "relationship",
+          relationTo: "areas",
+          index: true,
+          admin: { description: "Neighbourhood. Empty means the first area (Bole Bulbula)." },
+        },
         {
           name: "landmark",
           type: "text",

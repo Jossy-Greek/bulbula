@@ -73,6 +73,7 @@ export interface Config {
     payments: Payment;
     players: Player;
     categories: Category;
+    areas: Area;
     media: Media;
     users: User;
     'analytics-events': AnalyticsEvent;
@@ -89,6 +90,7 @@ export interface Config {
     payments: PaymentsSelect<false> | PaymentsSelect<true>;
     players: PlayersSelect<false> | PlayersSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    areas: AreasSelect<false> | AreasSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'analytics-events': AnalyticsEventsSelect<false> | AnalyticsEventsSelect<true>;
@@ -147,6 +149,10 @@ export interface Business {
    * The owner's own words. Leave empty to show a summary built from the details below.
    */
   description?: string | null;
+  /**
+   * Neighbourhood. Empty means the first area (Bole Bulbula).
+   */
+  area?: (number | null) | Area;
   /**
    * How locals describe it, e.g. “near 93 Mazoriya”.
    */
@@ -346,6 +352,38 @@ export interface Category {
     | 'store'
     | 'stethoscope'
     | 'dumbbell';
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "areas".
+ */
+export interface Area {
+  id: number;
+  /**
+   * e.g. Bole Bulbula / ቦሌ ቡልቡላ
+   */
+  name: string;
+  /**
+   * Used in links: ?area=tulu-dimtu
+   */
+  slug: string;
+  /**
+   * Sub-city, e.g. Bole or Akaki Kaliti. Shown after the area name.
+   */
+  subCity?: string | null;
+  /**
+   * Map centre
+   */
+  lat: number;
+  lng: number;
+  zoom: number;
+  /**
+   * Example shown in the Add a place form, e.g. “near Tulu Dimtu roundabout”.
+   */
+  landmarkHint?: string | null;
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -631,6 +669,10 @@ export interface PayloadLockedDocument {
         value: number | Category;
       } | null)
     | ({
+        relationTo: 'areas';
+        value: number | Area;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -692,6 +734,7 @@ export interface BusinessesSelect<T extends boolean = true> {
   name?: T;
   category?: T;
   description?: T;
+  area?: T;
   landmark?: T;
   address?: T;
   lat?: T;
@@ -827,6 +870,22 @@ export interface CategoriesSelect<T extends boolean = true> {
   slug?: T;
   group?: T;
   icon?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "areas_select".
+ */
+export interface AreasSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  subCity?: T;
+  lat?: T;
+  lng?: T;
+  zoom?: T;
+  landmarkHint?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
