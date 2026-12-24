@@ -31,6 +31,8 @@ export type Content = {
     unclaimed: string;
     unclaimedHint: string;
     unconfirmed: string;
+    /** On a card with no phone or hours: invites the owner to fill it in. */
+    addPhone: string;
     unconfirmedHint: string;
     verified: string;
     /** Label on a paid (featured) place: paid placement is always marked. */
@@ -116,11 +118,11 @@ export type Content = {
   categoriesSection: { eyebrow: string; title: string };
   mapSection: { eyebrow: string; title: string; body: string };
   /** Home: the areas come first; each card opens that area's page. {n} is a count. */
-  areasSection: { eyebrow: string; title: string; body: string; places: string; one: string; explore: string; soon: { title: string; body: string; link: string } };
+  areasSection: { eyebrow: string; title: string; body: string; places: string; one: string; explore: string; soon: { title: string; body: string; link: string }; yourArea: string; useLocation: string; searchIn: string; everywhere: string; choose: string };
   /** /areas: every area. */
   areasPage: { title: string; intro: string; description: string };
   /** /areas/[slug]: {a} area name, {s} sub-city, {n} number of places. */
-  areaPage: { eyebrow: string; description: string; intro: string; categories: string; map: string; places: string; all: string; other: string };
+  areaPage: { eyebrow: string; description: string; intro: string; other: string };
   newest: { eyebrow: string; title: string; link: Link };
   featuredSection: { eyebrow: string; title: string; body: string };
   /** What an owner gets: only things the site really does today. */
@@ -252,6 +254,7 @@ const en: Content = {
     unclaimed: "Unclaimed",
     unclaimedHint: "From public map data — not yet confirmed by the business.",
     unconfirmed: "Not yet confirmed",
+    addPhone: "Your business? Add your phone",
     unconfirmedHint: "Found on Google Maps and not checked yet — call ahead or open it in Google Maps for details. Is this your business? Claim it to add your phone and hours.",
     verified: "Confirmed by owner",
     featured: "Featured",
@@ -349,7 +352,7 @@ const en: Content = {
   hero: {
     eyebrow: "Addis Ababa · area by area",
     title: "Everything in your neighbourhood, in one place.",
-    body: "Pick your area — Bole Bulbula, Tulu Dimtu and more to come — and find cafés, pharmacies, banks, shops and services with phone numbers, hours and directions.",
+    body: "Cafés, pharmacies, banks, shops and services — with phone numbers, hours and directions.",
     stats: { businesses: "places listed", categories: "categories" },
   },
   categoriesSection: { eyebrow: "Browse", title: "What are you looking for?" },
@@ -362,6 +365,11 @@ const en: Content = {
     one: "1 place",
     explore: "Explore",
     soon: { title: "More areas coming", body: "We're adding neighbourhoods across Addis Ababa. Want yours next? Tell us.", link: "Suggest an area" },
+    yourArea: "Your area",
+    useLocation: "Use my location",
+    searchIn: "Searching in {a}",
+    everywhere: "All areas",
+    choose: "Choose area",
   },
   areasPage: {
     title: "Areas of Addis Ababa",
@@ -372,10 +380,6 @@ const en: Content = {
     eyebrow: "{s} · Addis Ababa",
     description: "{n} places in {a}, Addis Ababa: cafés, shops, pharmacies, banks and services, with phone numbers, hours and directions.",
     intro: "{n} places in {a}.",
-    categories: "What's in {a}",
-    map: "{a} on the map",
-    places: "Places in {a}",
-    all: "See all {n} places in {a}",
     other: "Other areas",
   },
   newest: { eyebrow: "In the directory", title: "Places near you", link: { label: "See all", href: "/businesses" } },
@@ -585,6 +589,7 @@ const am: Content = {
     unclaimed: "ያልተረጋገጠ",
     unclaimedHint: "ከሕዝባዊ የካርታ መረጃ የተወሰደ — ንግዱ እስካሁን አላረጋገጠውም።",
     unconfirmed: "ገና ያልተረጋገጠ",
+    addPhone: "የእርስዎ ንግድ ነው? ስልክዎን ያክሉ",
     unconfirmedHint: "ከGoogle ካርታ የተገኘ እና ገና ያልተረጋገጠ — ከመሄድዎ በፊት ይደውሉ ወይም በGoogle ካርታ ይክፈቱ። የእርስዎ ንግድ ነው? ስልክና የሥራ ሰዓት ለመጨመር ይረከቡት።",
     verified: "በባለቤቱ የተረጋገጠ",
     featured: "ተለይቶ የቀረበ",
@@ -682,7 +687,7 @@ const am: Content = {
   hero: {
     eyebrow: "አዲስ አበባ · በየአካባቢው",
     title: "የአካባቢዎ ሁሉ ነገር፣ በአንድ ቦታ።",
-    body: "አካባቢዎን ይምረጡ — ቦሌ ቡልቡላ፣ ቱሉ ዲምቱ እና ሌሎችም በቅርቡ — ከዚያም ካፌዎችን፣ ፋርማሲዎችን፣ ባንኮችን፣ ሱቆችንና አገልግሎቶችን ከስልክ ቁጥር፣ የስራ ሰዓትና አቅጣጫ ጋር ያግኙ።",
+    body: "ካፌዎች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች — ከስልክ ቁጥር፣ የስራ ሰዓትና አቅጣጫ ጋር።",
     stats: { businesses: "የተመዘገቡ ቦታዎች", categories: "ዘርፎች" },
   },
   categoriesSection: { eyebrow: "ያስሱ", title: "ምን እየፈለጉ ነው?" },
@@ -695,6 +700,11 @@ const am: Content = {
     one: "1 ቦታ",
     explore: "ያስሱ",
     soon: { title: "ተጨማሪ አካባቢዎች በቅርቡ", body: "በአዲስ አበባ ዙሪያ አካባቢዎችን እየጨመርን ነው። የእርስዎ ቀጣዩ እንዲሆን ይፈልጋሉ? ይንገሩን።", link: "አካባቢ ይጠቁሙ" },
+    yourArea: "የእርስዎ አካባቢ",
+    useLocation: "ያለሁበትን ተጠቀም",
+    searchIn: "በ{a} ውስጥ እየፈለጉ ነው",
+    everywhere: "ሁሉም አካባቢዎች",
+    choose: "አካባቢ ይምረጡ",
   },
   areasPage: {
     title: "የአዲስ አበባ አካባቢዎች",
@@ -705,10 +715,6 @@ const am: Content = {
     eyebrow: "{s} · አዲስ አበባ",
     description: "በ{a}፣ አዲስ አበባ ያሉ {n} ቦታዎች፦ ካፌዎች፣ ሱቆች፣ ፋርማሲዎች፣ ባንኮችና አገልግሎቶች ከስልክ ቁጥር፣ የስራ ሰዓትና አቅጣጫ ጋር።",
     intro: "በ{a} {n} ቦታዎች።",
-    categories: "በ{a} ምን አለ",
-    map: "{a} በካርታ ላይ",
-    places: "በ{a} ያሉ ቦታዎች",
-    all: "በ{a} ያሉ {n} ቦታዎችን በሙሉ ይመልከቱ",
     other: "ሌሎች አካባቢዎች",
   },
   newest: { eyebrow: "በማውጫው", title: "በአቅራቢያዎ ያሉ ቦታዎች", link: { label: "ሁሉንም ይመልከቱ", href: "/businesses" } },
