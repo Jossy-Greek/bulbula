@@ -238,9 +238,9 @@ const en: Content = {
   locale: "en",
   meta: {
     title: "Addis Ababa Directory — local businesses in Addis Ababa",
-    description: "Find cafés, shops, pharmacies, banks, services and community places in Bole Bulbula, Tulu Dimtu and more of Addis Ababa — with contacts, hours, websites and map.",
-    businesses: "Cafés, bakeries, pharmacies, banks, shops and services in Bole Bulbula, Tulu Dimtu and more of Addis Ababa: search by name or category, see who's open now, call or get directions.",
-    about: "Addis Ababa Directory is a free local guide to neighbourhoods of Addis Ababa, starting with Bole Bulbula and Tulu Dimtu: who runs it, where the listings come from, and how to add or correct a place.",
+    description: "Find cafés, shops, pharmacies, banks, services and community places in Bole Bulbula, Tulu Dimtu, Summit and more of Addis Ababa — with contacts, hours, websites and map.",
+    businesses: "Cafés, bakeries, pharmacies, banks, shops and services in Bole Bulbula, Tulu Dimtu, Summit and more of Addis Ababa: search by name or category, see who's open now, call or get directions.",
+    about: "Addis Ababa Directory is a free local guide to neighbourhoods of Addis Ababa, starting with Bole Bulbula, Tulu Dimtu and Summit: who runs it, where the listings come from, and how to add or correct a place.",
     add: "List your business in Addis Ababa for free, or claim your listing to add photos, hours, a description and your website. Reviewed before it goes live.",
   },
   ui: {
@@ -436,7 +436,7 @@ const en: Content = {
   },
   categoryPage: {
     title: "{c} in Addis Ababa",
-    description: "{c} in Bole Bulbula, Tulu Dimtu and more of Addis Ababa: {n} places with phone numbers, opening hours, directions and reviews.",
+    description: "{c} in Bole Bulbula, Tulu Dimtu, Summit and more of Addis Ababa: {n} places with phone numbers, opening hours, directions and reviews.",
     intro: "{n} places. Call, check who's open now, or get directions.",
     browse: "Browse by category",
     all: "All businesses",
@@ -544,14 +544,14 @@ const en: Content = {
       },
       {
         title: "Which area",
-        body: "The directory started in Bole Bulbula, east of the Bulbula river (Bole 17/19/20, 93 Mazoriya, the Bulbula condominiums, the road to Bole Michael), and now also covers Tulu Dimtu in Akaki Kaliti (the roundabout, Arsema Square, the condominiums and the expressway toll gate). More areas of Addis Ababa will follow.",
+        body: "The directory started in Bole Bulbula, east of the Bulbula river (Bole 17/19/20, 93 Mazoriya, the Bulbula condominiums, the road to Bole Michael), and now also covers Tulu Dimtu in Akaki Kaliti (the roundabout, Arsema Square, the condominiums and the expressway toll gate) and Summit in Bole (the Summit roundabout, the Summit condominiums, Fiyel Bet and the road to Salite Mihret). More areas of Addis Ababa will follow.",
       },
     ],
     contactTitle: "Questions or corrections",
     privacy: "We count visits to improve the directory, anonymously: no cookies and no IP addresses stored. Details are in the privacy policy.",
   },
   footer: {
-    blurb: "Businesses, services and community places in Bole Bulbula, Tulu Dimtu and more of Addis Ababa.",
+    blurb: "Businesses, services and community places in Bole Bulbula, Tulu Dimtu, Summit and more of Addis Ababa.",
     explore: "Explore",
     contact: "Contact",
     rights: "Map data © OpenStreetMap contributors.",
@@ -593,9 +593,9 @@ const am: Content = {
   locale: "am",
   meta: {
     title: "የአዲስ አበባ ማውጫ — በአዲስ አበባ ያሉ የአካባቢ ንግዶች",
-    description: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ካፌዎች፣ ሱቆች፣ ፋርማሲዎች፣ ባንኮች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች — ከስልክ፣ ሰዓት፣ ድረ ገጽና ካርታ ጋር።",
-    businesses: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ካፌዎች፣ ዳቦ ቤቶች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች፦ በስም ወይም በዘርፍ ይፈልጉ፣ ክፍት የሆኑትን ይመልከቱ፣ ይደውሉ ወይም አቅጣጫ ያግኙ።",
-    about: "የአዲስ አበባ ማውጫ ከቦሌ ቡልቡላና ከቱሉ ዲምቱ የጀመረ የአዲስ አበባ አካባቢዎች ነፃ መመሪያ ነው፦ ማን እንደሚያስተዳድረው፣ ዝርዝሮቹ ከየት እንደመጡ፣ እንዲሁም ቦታ እንዴት እንደሚጨምሩ ወይም እንደሚያርሙ።",
+    description: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱ፣ በሰሚትና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ካፌዎች፣ ሱቆች፣ ፋርማሲዎች፣ ባንኮች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች — ከስልክ፣ ሰዓት፣ ድረ ገጽና ካርታ ጋር።",
+    businesses: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱ፣ በሰሚትና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ካፌዎች፣ ዳቦ ቤቶች፣ ፋርማሲዎች፣ ባንኮች፣ ሱቆችና አገልግሎቶች፦ በስም ወይም በዘርፍ ይፈልጉ፣ ክፍት የሆኑትን ይመልከቱ፣ ይደውሉ ወይም አቅጣጫ ያግኙ።",
+    about: "የአዲስ አበባ ማውጫ ከቦሌ ቡልቡላ፣ ከቱሉ ዲምቱና ከሰሚት የጀመረ የአዲስ አበባ አካባቢዎች ነፃ መመሪያ ነው፦ ማን እንደሚያስተዳድረው፣ ዝርዝሮቹ ከየት እንደመጡ፣ እንዲሁም ቦታ እንዴት እንደሚጨምሩ ወይም እንደሚያርሙ።",
     add: "በአዲስ አበባ ያለ ንግድዎን በነፃ ያስመዝግቡ፣ ወይም ዝርዝርዎን ተረክበው ፎቶ፣ ሰዓት፣ መግለጫና ድረ ገጽ ያክሉ። ከመታተሙ በፊት ይገመገማል።",
   },
   ui: {
@@ -791,7 +791,7 @@ const am: Content = {
   },
   categoryPage: {
     title: "{c} በአዲስ አበባ",
-    description: "{c} በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች፦ {n} ቦታዎች ከስልክ ቁጥር፣ ከስራ ሰዓት፣ ከአቅጣጫና ከግምገማ ጋር።",
+    description: "{c} በቦሌ ቡልቡላ፣ በቱሉ ዲምቱ፣ በሰሚትና በሌሎች የአዲስ አበባ አካባቢዎች፦ {n} ቦታዎች ከስልክ ቁጥር፣ ከስራ ሰዓት፣ ከአቅጣጫና ከግምገማ ጋር።",
     intro: "{n} ቦታዎች። ይደውሉ፣ አሁን ክፍት የሆኑትን ይመልከቱ ወይም አቅጣጫ ያግኙ።",
     browse: "በምድብ ይመልከቱ",
     all: "ሁሉም ድርጅቶች",
@@ -899,14 +899,14 @@ const am: Content = {
       },
       {
         title: "የትኛው አካባቢ",
-        body: "ማውጫው የጀመረው ከቡልቡላ ወንዝ በስተምሥራቅ ባለው ቦሌ ቡልቡላ ነው (ቦሌ 17/19/20፣ 93 ማዞሪያ፣ የቡልቡላ ኮንዶሚኒየሞች፣ ወደ ቦሌ ሚካኤል የሚወስደው መንገድ)፤ አሁን ደግሞ በአቃቂ ቃሊቲ የሚገኘውን ቱሉ ዲምቱን ይሸፍናል (አደባባዩ፣ አርሴማ አደባባይ፣ ኮንዶሚኒየሞቹና የፍጥነት መንገዱ የክፍያ ጣቢያ)። ሌሎች የአዲስ አበባ አካባቢዎችም ይጨመራሉ።",
+        body: "ማውጫው የጀመረው ከቡልቡላ ወንዝ በስተምሥራቅ ባለው ቦሌ ቡልቡላ ነው (ቦሌ 17/19/20፣ 93 ማዞሪያ፣ የቡልቡላ ኮንዶሚኒየሞች፣ ወደ ቦሌ ሚካኤል የሚወስደው መንገድ)፤ አሁን ደግሞ በአቃቂ ቃሊቲ የሚገኘውን ቱሉ ዲምቱን (አደባባዩ፣ አርሴማ አደባባይ፣ ኮንዶሚኒየሞቹና የፍጥነት መንገዱ የክፍያ ጣቢያ) እና በቦሌ የሚገኘውን ሰሚትን (ሰሚት አደባባይ፣ የሰሚት ኮንዶሚኒየሞች፣ ፍየል ቤትና ወደ ሳሊተ ምሕረት የሚወስደው መንገድ) ይሸፍናል። ሌሎች የአዲስ አበባ አካባቢዎችም ይጨመራሉ።",
       },
     ],
     contactTitle: "ጥያቄ ወይም እርማት",
     privacy: "ማውጫውን ለማሻሻል ጉብኝቶችን ስማቸው ሳይታወቅ እንቆጥራለን፤ ኩኪ ወይም የIP አድራሻ አናስቀምጥም። ዝርዝሩ በግላዊነት ፖሊሲው ውስጥ አለ።",
   },
   footer: {
-    blurb: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ንግዶች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች።",
+    blurb: "በቦሌ ቡልቡላ፣ በቱሉ ዲምቱ፣ በሰሚትና በሌሎች የአዲስ አበባ አካባቢዎች ያሉ ንግዶች፣ አገልግሎቶችና የማህበረሰብ ቦታዎች።",
     explore: "ያስሱ",
     contact: "ያግኙን",
     rights: "የካርታ መረጃ © OpenStreetMap አበርካቾች።",

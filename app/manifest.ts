@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Addis Ababa Directory",
     short_name: "Addis Directory",
-    description: "Businesses, services and community places in Bole Bulbula, Tulu Dimtu and more of Addis Ababa.",
+    description: "Businesses, services and community places in Bole Bulbula, Tulu Dimtu, Summit and more of Addis Ababa.",
     start_url: "/en",
     scope: "/",
     display: "standalone",
