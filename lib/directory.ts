@@ -1,5 +1,6 @@
 import "server-only";
 import { byName } from "@/lib/sort";
+import { cleanAddress, formatPhone } from "@/lib/format";
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -149,14 +150,14 @@ function toListing(b: Business, locale: Locale): Listing {
     name: b.name,
     category: { slug: cat?.slug ?? "other", name: cat?.name ?? "", group: (cat?.group as "business" | "community") ?? "business", icon: cat?.icon ?? "store" },
     area,
-    description: own ?? factSummary({ categoryName: cat?.name ?? "", landmark: b.landmark ?? null, hours, area: area?.name ?? null }, locale),
+    description: own ?? factSummary({ categoryName: cat?.name ?? "", landmark: cleanAddress(b.landmark), hours, area: area?.name ?? null }, locale),
     generated: !own,
-    landmark: b.landmark ?? null,
-    address: b.address ?? null,
+    landmark: cleanAddress(b.landmark),
+    address: cleanAddress(b.address),
     lat: b.lat ?? null,
     lng: b.lng ?? null,
-    phone: b.phone ?? null,
-    phone2: b.phone2 ?? null,
+    phone: formatPhone(b.phone),
+    phone2: formatPhone(b.phone2),
     website: b.website ?? null,
     mapsLink: b.mapsLink ?? null,
     googlePlaceId: b.mapsLink?.match(/[?&]query_place_id=([A-Za-z0-9_-]+)/)?.[1] ?? null,
