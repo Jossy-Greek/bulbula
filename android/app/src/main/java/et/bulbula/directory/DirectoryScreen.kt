@@ -157,14 +157,15 @@ fun DirectoryScreen(
     }
 }
 
-/** Name first, then category, area and landmark; a name that starts with the query ranks first. */
+/** Name, category, area and landmark, forgiving typos and synonyms ([Search]); a name that starts with the query ranks first. */
 fun List<Place>.matching(query: String, category: String?, area: String? = null): List<Place> {
-    val q = query.trim().lowercase()
+    val q = query.trim()
+    val start = Search.normalize(q)
     return filter { p ->
         (category == null || p.category.slug == category) &&
             (area == null || p.area?.slug == area) &&
-            (q.isEmpty() || listOfNotNull(p.name, p.category.name, p.area?.name, p.landmark).any { it.lowercase().contains(q) })
-    }.sortedBy { if (q.isNotEmpty() && it.name.lowercase().startsWith(q)) 0 else 1 }
+            (q.isEmpty() || Search.matches(listOfNotNull(p.name, p.category.name, p.area?.name, p.landmark).joinToString(" "), q))
+    }.sortedBy { if (q.isNotEmpty() && Search.normalize(it.name).startsWith(start)) 0 else 1 }
 }
 
 @Composable
