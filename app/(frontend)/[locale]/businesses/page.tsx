@@ -8,7 +8,7 @@ import BusinessCard from "@/components/BusinessCard";
 import CategoryLinks from "@/components/CategoryLinks";
 import { alternates } from "@/lib/seo";
 import { getContent, isLocale } from "@/data/content";
-import { getCategories, getListings, toCard } from "@/lib/directory";
+import { getAreas, getCategories, getListings, toCard } from "@/lib/directory";
 
 // Admin edits refresh this at once (lib/revalidate.ts); the daily refresh is only a fallback,
 // kept long so the database (billed while awake) can sleep between edits.
@@ -32,6 +32,7 @@ export default async function BusinessesPage({ params }: PageProps<"/[locale]/bu
   const c = getContent(locale);
   const listings = await getListings(locale);
   const categories = await getCategories(locale, listings);
+  const areas = await getAreas(locale, listings);
   // Every place goes to the browser for search, filters and the map: only what a card needs.
   const cards = listings.map(toCard);
   return (
@@ -51,7 +52,7 @@ export default async function BusinessesPage({ params }: PageProps<"/[locale]/bu
               </ul>
             }
           >
-            <DirectoryBrowser listings={cards} categories={categories} c={{ locale, ui: c.ui }} />
+            <DirectoryBrowser listings={cards} categories={categories} areas={areas} c={{ locale, ui: c.ui }} />
           </Suspense>
           <CategoryLinks locale={locale} categories={categories} title={c.categoryPage.browse} />
         </div>

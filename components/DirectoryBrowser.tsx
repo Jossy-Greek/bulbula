@@ -8,7 +8,7 @@ import CategoryIcon from "./CategoryIcon";
 import MapLoader from "./MapLoader";
 import { isOpen, useMinute } from "./OpenBadge";
 import type { Content } from "@/data/content";
-import type { CardListing, CategoryInfo } from "@/lib/directory";
+import type { AreaInfo, CardListing, CategoryInfo } from "@/lib/directory";
 import { track } from "@/lib/track";
 import { matchesQuery } from "@/lib/search";
 import { metres } from "@/lib/geo";
@@ -16,7 +16,7 @@ import { localeHref } from "@/lib/href";
 import Link from "next/link";
 
 function matches(l: CardListing, q: string) {
-  return matchesQuery(`${l.name} ${l.category.name} ${l.landmark ?? ""} ${l.address ?? ""} ${l.description ?? ""}`, q);
+  return matchesQuery(`${l.name} ${l.category.name} ${l.area?.name ?? ""} ${l.landmark ?? ""} ${l.address ?? ""} ${l.description ?? ""}`, q);
 }
 
 
@@ -27,14 +27,15 @@ const chip = (on: boolean) =>
  * Search, filters and the list + map view. Patterns from Google Maps, Yelp and
  * Airbnb: an "Open now" filter, "Near me" sorting, a sticky map beside the list
  * that shows exactly the filtered places (hovering a card lights its pin), and
- * a Map/List switch on phones. Query, category and "open now" live in the URL
- * (?q=&c=&open=1) so a filtered view can be shared.
+ * a Map/List switch on phones. Query, area, category and "open now" live in the URL
+ * (?q=&a=&c=&open=1) so a filtered view can be shared.
  */
-export default function DirectoryBrowser({ listings, categories, c }: { listings: CardListing[]; categories: CategoryInfo[]; c: Pick<Content, "locale" | "ui"> }) {
+export default function DirectoryBrowser({ listings, categories, areas = [], c }: { listings: CardListing[]; categories: CategoryInfo[]; areas?: AreaInfo[]; c: Pick<Content, "locale" | "ui"> }) {
   const router = useRouter();
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const [cat, setCat] = useState(params.get("c") ?? "");
+  const [area, setArea] = useState(params.get("a") ?? "");
   const [openOnly, setOpenOnly] = useState(params.get("open") === "1");
   const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = useState<"idle" | "busy" | "failed">("idle");
@@ -45,10 +46,11 @@ export default function DirectoryBrowser({ listings, categories, c }: { listings
   const minute = useMinute(); // re-filter "open now" as the clock moves
   const mapBox = useRef<HTMLDivElement>(null);
 
-  const sync = (next: { q?: string; c?: string; open?: boolean }) => {
-    const v = { q, c: cat, open: openOnly, ...next };
+  const sync = (next: { q?: string; a?: string; c?: string; open?: boolean }) => {
+    const v = { q, a: area, c: cat, open: openOnly, ...next };
     const sp = new URLSearchParams();
     if (v.q) sp.set("q", v.q);
+    if (v.a) sp.set("a", v.a);
     if (v.c) sp.set("c", v.c);
     if (v.open) sp.set("open", "1");
     router.replace(`?${sp.toString()}`, { scroll: false });
@@ -70,15 +72,15 @@ export default function DirectoryBrowser({ listings, categories, c }: { listings
 
   const shown = useMemo(() => {
     const list = listings
-      .filter((l) => (!cat || l.category.slug === cat) && (!q.trim() || matches(l, q)) && (!openOnly || (minute !== null && isOpen(l.hoursSpec))))
+      .filter((l) => (!area || l.area?.slug === area) && (!cat || l.category.slug === cat) && (!q.trim() || matches(l, q)) && (!openOnly || (minute !== null && isOpen(l.hoursSpec))))
       .map((l) => ({ l, d: me && l.lat != null && l.lng != null ? metres(me, { lat: l.lat, lng: l.lng }) : null }));
     if (me) list.sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity));
     else if (sort === "az") list.sort((a, b) => a.l.name.localeCompare(b.l.name));
     return list;
-  }, [listings, q, cat, openOnly, me, minute, sort]);
+  }, [listings, q, area, cat, openOnly, me, minute, sort]);
 
   // Show the first page; any change of filters starts again from one page.
-  const filterKey = `${q}|${cat}|${openOnly}|${Boolean(me)}|${sort}`;
+  const filterKey = `${q}|${area}|${cat}|${openOnly}|${Boolean(me)}|${sort}`;
   const [page, setPage] = useState({ key: filterKey, n: PAGE });
   const limit = page.key === filterKey ? page.n : PAGE;
   const visible = shown.slice(0, limit);
@@ -95,12 +97,29 @@ export default function DirectoryBrowser({ listings, categories, c }: { listings
   useEffect(() => {
     if (cat) track({ type: "filter", query: cat });
   }, [cat]);
+  useEffect(() => {
+    if (area) track({ type: "filter", query: `area:${area}` });
+  }, [area]);
 
   const points = shown
     .filter(({ l }) => l.lat != null && l.lng != null)
-    .map(({ l }) => ({ slug: l.slug, name: l.name, category: l.category.name, group: l.category.group, claimed: l.claimed, lat: l.lat!, lng: l.lng!, mapsUrl: l.mapsUrl }));
-  const used = categories.filter((x) => x.count > 0);
-  const filtered = Boolean(cat || q || openOnly || me);
+    .map(({ l }) => ({ slug: l.slug, name: l.name, category: l.category.name, group: l.category.group, claimed: l.claimed, lat: l.lat!, lng: l.lng!, mapsUrl: l.mapsUrl, area: l.area?.slug }));
+  // Category counts follow the chosen area.
+  const inArea = area ? listings.filter((l) => l.area?.slug === area) : listings;
+  const used = categories
+    .map((x) => ({ ...x, count: area ? inArea.filter((l) => l.category.slug === x.slug).length : x.count }))
+    .filter((x) => x.count > 0);
+  const shownAreas = areas.filter((x) => x.count > 0);
+  const chosenArea = areas.find((x) => x.slug === area);
+  const filtered = Boolean(area || cat || q || openOnly || me);
+  const clearAll = () => {
+    setQ("");
+    setArea("");
+    setCat("");
+    setOpenOnly(false);
+    setMe(null);
+    sync({ q: "", a: "", c: "", open: false });
+  };
 
   return (
     <div>
@@ -148,6 +167,44 @@ export default function DirectoryBrowser({ listings, categories, c }: { listings
         ) : null}
       </div>
 
+      {shownAreas.length > 1 ? (
+        <ul className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" aria-label={c.ui.area}>
+          <li>
+            <button
+              type="button"
+              onClick={() => {
+                setArea("");
+                sync({ a: "" });
+              }}
+              aria-pressed={!area}
+              className={chip(!area)}
+            >
+              {c.ui.allAreas}
+            </button>
+          </li>
+          {shownAreas.map((x) => (
+            <li key={x.slug}>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = area === x.slug ? "" : x.slug;
+                  setArea(next);
+                  // A category with no places in the new area would leave an empty list.
+                  const keepCat = !cat || listings.some((l) => l.category.slug === cat && (!next || l.area?.slug === next));
+                  if (!keepCat) setCat("");
+                  sync({ a: next, ...(keepCat ? {} : { c: "" }) });
+                }}
+                aria-pressed={area === x.slug}
+                className={chip(area === x.slug)}
+              >
+                {x.name}
+                <span className={`text-xs ${area === x.slug ? "text-white/70" : "text-muted"}`}>{x.count}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
       <ul className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Categories">
         <li>
           <button
@@ -184,13 +241,7 @@ export default function DirectoryBrowser({ listings, categories, c }: { listings
             <button
               type="button"
               aria-label="Clear filters"
-              onClick={() => {
-                setQ("");
-                setCat("");
-                setOpenOnly(false);
-                setMe(null);
-                sync({ q: "", c: "", open: false });
-              }}
+              onClick={clearAll}
               className="flex h-11 w-11 flex-none items-center justify-center rounded-full text-muted ring-1 ring-border hover:text-river"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -243,13 +294,7 @@ export default function DirectoryBrowser({ listings, categories, c }: { listings
                 <button
                   type="button"
                   className="btn btn-outline"
-                  onClick={() => {
-                    setQ("");
-                    setCat("");
-                    setOpenOnly(false);
-                    setMe(null);
-                    sync({ q: "", c: "", open: false });
-                  }}
+                  onClick={clearAll}
                 >
                   {c.ui.clearFilters}
                 </button>
@@ -269,6 +314,8 @@ export default function DirectoryBrowser({ listings, categories, c }: { listings
               mapsLabel={c.ui.openInMaps}
               activeSlug={active}
               fit
+              center={chosenArea ? { lat: chosenArea.lat, lng: chosenArea.lng } : undefined}
+              zoom={chosenArea?.zoom}
               height="calc(100svh - 120px)"
             />
             <p className="mt-2 text-xs text-muted">{c.ui.osmCredit}</p>

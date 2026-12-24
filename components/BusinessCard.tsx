@@ -81,9 +81,9 @@ export default function BusinessCard({
         {/* An auto-written line ("Banks — Bulbula.") only repeats the card; show the place's own words only. */}
         {l.description && !l.generated ? <p className="mt-3 line-clamp-2 text-[14px] leading-relaxed text-ink/85">{l.description}</p> : null}
         <ul className="mt-auto space-y-1.5 pt-4 text-[13px] text-muted">
-          {l.landmark ? (
+          {l.landmark || l.area ? (
             <li className="flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 flex-none text-teal" aria-hidden="true" /> <span className="truncate">{l.landmark}</span>
+              <MapPin className="h-3.5 w-3.5 flex-none text-teal" aria-hidden="true" /> <span className="truncate">{whereLine(l.landmark, l.area?.name)}</span>
             </li>
           ) : null}
           {l.hours ? (
@@ -121,4 +121,11 @@ export default function BusinessCard({
       </div>
     </li>
   );
+}
+
+/** "Near 93 Mazoriya · Bole Bulbula", without repeating an area the landmark already names. */
+function whereLine(landmark: string | null, area: string | null | undefined) {
+  if (!area) return landmark ?? "";
+  if (!landmark) return area;
+  return landmark.toLowerCase().includes(area.toLowerCase().split(" ").pop()!) ? landmark : `${landmark} · ${area}`;
 }

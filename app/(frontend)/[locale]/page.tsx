@@ -10,7 +10,7 @@ import MapLoader from "@/components/MapLoader";
 import HeroSearch from "@/components/HeroSearch";
 import LatestReviews from "@/components/LatestReviews";
 import { getContent, isLocale } from "@/data/content";
-import { getCategories, getListings, getSiteSettings, googleMapsUrl, toCard } from "@/lib/directory";
+import { getAreas, getCategories, getListings, getSiteSettings, googleMapsUrl, toCard } from "@/lib/directory";
 import { SITE_URL, brand } from "@/lib/seo";
 import { site } from "@/data/site";
 import { localeHref } from "@/lib/href";
@@ -28,6 +28,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const c = getContent(locale);
   const listings = await getListings(locale);
   const categories = await getCategories(locale, listings);
+  const areas = (await getAreas(locale, listings)).filter((a) => a.count > 0);
   const latestReviews = await getLatestReviews(locale);
   const { android } = await getSiteSettings();
   const proof = await getProof();
@@ -41,7 +42,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const withCount = categories.filter((x) => x.count > 0);
   const points = listings
     .filter((l) => l.lat != null && l.lng != null)
-    .map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, group: l.category.group, claimed: l.claimed, lat: l.lat!, lng: l.lng!, mapsUrl: googleMapsUrl(l) }));
+    .map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, group: l.category.group, claimed: l.claimed, lat: l.lat!, lng: l.lng!, mapsUrl: googleMapsUrl(l), area: l.area?.slug }));
   // Paid places get their own labelled row (up to six), and aren't repeated below it.
   const featured = listings.filter((l) => l.featured).slice(0, 6);
   const showcase = pickShowcase(listings.filter((l) => !featured.includes(l)));
@@ -65,7 +66,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         alternateName: site.nameAm,
         url: SITE_URL,
         logo: `${SITE_URL}/icon-512.png`,
-        areaServed: site.areaEn,
+        areaServed: areas.map((a) => ({ "@type": "Place", name: `${a.name}, Addis Ababa` })),
         sameAs: [site.operator.telegram],
       },
     ],
@@ -163,7 +164,20 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           <div className="container-x">
             <SectionHeader eyebrow={c.mapSection.eyebrow} title={c.mapSection.title} locale={locale} />
             <p className="-mt-4 mb-6 text-muted">{c.mapSection.body}</p>
-            <MapLoader points={points} locale={locale} detailsLabel={c.ui.details} mapsLabel={c.ui.openInMaps} />
+            {areas.length > 1 ? (
+              <ul className="mb-5 flex flex-wrap gap-2" aria-label={c.ui.area}>
+                {areas.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`${localeHref(locale, "/businesses")}?a=${a.slug}`} prefetch={false} className="chip">
+                      {a.name}
+                      {a.subCity ? <span className="text-xs text-muted">{a.subCity}</span> : null}
+                      <span className="text-xs text-muted">{a.count}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <MapLoader points={points} locale={locale} detailsLabel={c.ui.details} mapsLabel={c.ui.openInMaps} fit />
             <p className="mt-2 text-xs text-muted">{c.ui.osmCredit}</p>
           </div>
         </section>

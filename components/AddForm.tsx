@@ -4,7 +4,7 @@ import { startTransition, useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, ImagePlus, Send } from "lucide-react";
 import type { Content } from "@/data/content";
-import type { CategoryInfo } from "@/lib/directory";
+import type { AreaInfo, CategoryInfo } from "@/lib/directory";
 import { submitBusiness, type AddState } from "@/app/(frontend)/[locale]/add/actions";
 import TermsNote from "./TermsNote";
 import { localeHref } from "@/lib/href";
@@ -15,7 +15,8 @@ type Props = {
   t: Content["addPage"];
   locale: Content["locale"];
   categories: CategoryInfo[];
-  claim?: { slug: string; name: string; categoryId?: number };
+  areas?: AreaInfo[];
+  claim?: { slug: string; name: string; categoryId?: number; areaId?: number };
 };
 
 /** The longest side of a sent photo, as in the app: a camera photo goes up as a few hundred KB. */
@@ -47,7 +48,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
   );
 }
 
-export default function AddForm({ t, locale, categories, claim }: Props) {
+export default function AddForm({ t, locale, categories, areas = [], claim }: Props) {
   const [state, action, pending] = useActionState<AddState, FormData>(submitBusiness, { ok: false });
   const f = t.fields;
   // Customers may leave their phone out; owners and staff are called to confirm.
@@ -130,6 +131,21 @@ export default function AddForm({ t, locale, categories, claim }: Props) {
               ))}
             </select>
           </Field>
+          {areas.length > 1 ? (
+            <Field label={t.areaLabel}>
+              <select name="area" required defaultValue={claim?.areaId ?? ""} className="field">
+                <option value="" disabled>
+                  {t.chooseArea}
+                </option>
+                {areas.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.name}
+                    {x.subCity ? ` (${x.subCity})` : ""}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          ) : null}
           <Field label={f.landmark} hint={f.landmarkHint}>
             <input name="landmark" maxLength={200} className="field" />
           </Field>
