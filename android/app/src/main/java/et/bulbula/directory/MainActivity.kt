@@ -256,6 +256,15 @@ fun App(
                             onSeeAll = { category = null; tab = if (here != null) Tab.Nearby else Tab.Search },
                             onAdd = { push("add") },
                             onRefresh = { vm.refresh(); admin.reload() },
+                            area = area,
+                            onArea = {
+                                area = it
+                                settings.area = it
+                                category = null
+                                query = ""
+                                tab = Tab.Search
+                                Track.filter(locale, "area:$it")
+                            },
                         )
                         Tab.Search -> DirectoryScreen(
                             state = vm.state,
