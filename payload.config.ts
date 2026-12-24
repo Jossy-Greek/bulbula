@@ -5,7 +5,6 @@ import { postgresAdapter } from "@payloadcms/db-postgres";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
-import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import sharp from "sharp";
 import { buildConfig } from "payload";
 
@@ -31,10 +30,11 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 const localDb = process.env.BULBULA_LOCAL_DB === "1";
 
 /**
- * Photos live in Cloudflare R2 when its settings are present (free egress, served from
- * R2_PUBLIC_URL straight to browsers and the apps, not through Vercel). Otherwise they
- * fall back to Vercel Blob, where the first uploads went. R2_PUBLIC_URL is the bucket's
- * public address: its r2.dev URL or a custom domain, without a trailing slash.
+ * Photos live in Cloudflare R2 only (free egress, served from R2_PUBLIC_URL straight to
+ * browsers and the apps, not through Vercel). R2_PUBLIC_URL is the bucket's public address:
+ * its r2.dev URL or a custom domain, without a trailing slash. The local test copy
+ * (BULBULA_LOCAL_DB=1) never writes to the bucket; it shows the live photos read-only
+ * (lib/directory.ts → photoUrl).
  */
 const r2 = {
   accountId: process.env.R2_ACCOUNT_ID,
@@ -44,6 +44,10 @@ const r2 = {
   publicUrl: process.env.R2_PUBLIC_URL?.replace(/\/+$/, ""),
 };
 const useR2 = !localDb && Object.values(r2).every(Boolean);
+if (!localDb && !useR2) {
+  // Without R2, uploads would land on the server's disk, which Vercel throws away.
+  console.error("R2 storage settings are missing (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL): photo uploads will not be kept.");
+}
 
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || "",
@@ -106,12 +110,6 @@ export default buildConfig({
           generateFileURL: ({ filename, prefix }) => [r2.publicUrl, prefix, filename].filter(Boolean).join("/"),
         },
       },
-    }),
-    vercelBlobStorage({
-      enabled: !useR2 && Boolean(process.env.BLOB_READ_WRITE_TOKEN) && !localDb,
-      clientUploads: true,
-      collections: { media: { disablePayloadAccessControl: true } },
-      token: process.env.BLOB_READ_WRITE_TOKEN,
     }),
   ],
   sharp,

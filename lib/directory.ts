@@ -137,6 +137,18 @@ function factSummary(b: { categoryName: string; landmark: string | null; hours: 
   return (first + hours).trim();
 }
 
+/**
+ * Photos are in Cloudflare R2. The local test copy (BULBULA_LOCAL_DB=1) has no storage of its
+ * own, so its "/api/media/file/x.jpg" addresses would fail; point them at the live bucket
+ * instead (read-only).
+ */
+function photoUrl(url: string) {
+  const bucket = process.env.R2_PUBLIC_URL?.replace(/\/+$/, "");
+  if (process.env.BULBULA_LOCAL_DB !== "1" || !bucket) return url;
+  const file = url.match(/^\/api\/media\/file\/([^?]+)/)?.[1];
+  return file ? `${bucket}/media/${file}` : url;
+}
+
 function toListing(b: Business, locale: Locale): Listing {
   const cat = b.category as Category;
   const media = b.photo && typeof b.photo === "object" ? (b.photo as Media) : null;
@@ -167,10 +179,10 @@ function toListing(b: Business, locale: Locale): Listing {
     instagram: b.instagram ?? null,
     telegram: b.telegram ?? null,
     hours,
-    photo: media?.url ? { url: media.sizes?.card?.url || media.url, alt: media.alt || b.name } : null,
+    photo: media?.url ? { url: photoUrl(media.sizes?.card?.url || media.url), alt: media.alt || b.name } : null,
     gallery: (b.gallery ?? [])
       .filter((m): m is Media => typeof m === "object" && m !== null && Boolean(m.url))
-      .map((m) => ({ url: m.sizes?.card?.url || m.url!, alt: m.alt || b.name })),
+      .map((m) => ({ url: photoUrl(m.sizes?.card?.url || m.url!), alt: m.alt || b.name })),
     claimed: Boolean(b.claimed),
     unconfirmed: Boolean(b.unconfirmed),
     source: (b.source as Listing["source"]) ?? "admin",
