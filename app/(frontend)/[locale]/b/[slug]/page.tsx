@@ -155,9 +155,6 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
                 <Globe className="h-4 w-4" aria-hidden="true" /> {c.ui.website}
               </a>
             ) : null}
-            <a href={maps} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-              <MapIcon className="h-4 w-4" aria-hidden="true" /> {c.ui.openInMaps}
-            </a>
             <a href={directionsUrl(l)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
               <Navigation className="h-4 w-4" aria-hidden="true" /> {c.ui.directions}
             </a>
@@ -165,7 +162,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
         </div>
       </section>
 
-      <main className="py-10 sm:py-14">
+      <main id="main" tabIndex={-1} className="py-10 sm:py-14">
         <div className="container-x grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             {l.photo ? (
@@ -315,10 +312,10 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
                     </dd>
                   ) : null}
                   {socials.length ? (
-                    <dd className="mt-2 flex gap-2">
+                    <dd className="mt-2 flex flex-wrap gap-2">
                       {socials.map(([p, u]) => (
-                        <a key={p} href={externalUrl(u)} target="_blank" rel="noopener noreferrer" aria-label={p} className="chip h-11 w-11 justify-center rounded-2xl px-0">
-                          <SocialIcon platform={p} className="h-4 w-4" />
+                        <a key={p} href={externalUrl(u)} target="_blank" rel="noopener noreferrer" className="chip h-11 rounded-2xl">
+                          <SocialIcon platform={p} className="h-4 w-4" /> {p}
                         </a>
                       ))}
                     </dd>

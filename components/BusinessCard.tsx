@@ -104,8 +104,8 @@ export default function BusinessCard({
           ) : null}
         </ul>
         {/* Few details yet (most research leads): ask the owner, instead of leaving the card bare. */}
-        {!l.claimed && !l.phone && !l.hours ? (
-          <Link href={`${localeHref(c.locale, "/add")}?claim=${l.slug}`} className="relative z-10 mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-marigold-soft/70 px-3 py-1.5 text-[13px] font-semibold text-river transition-colors hover:bg-marigold">
+        {!l.claimed && !l.phone && !l.hours && l.category.group === "business" ? (
+          <Link href={`${localeHref(c.locale, "/add")}?claim=${l.slug}`} className="relative z-10 mt-4 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full bg-marigold-soft/70 px-3.5 text-[13px] font-semibold text-river transition-colors hover:bg-marigold">
             <Plus className="h-3.5 w-3.5" aria-hidden="true" /> {c.ui.addPhone}
           </Link>
         ) : null}

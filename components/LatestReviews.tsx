@@ -8,7 +8,8 @@ import Stars from "./Stars";
 
 /** Home page: the newest approved reviews, each linking to its place. Hidden until there are some. */
 export default function LatestReviews({ reviews, c }: { reviews: Review[]; c: Content }) {
-  if (!reviews.length) return null;
+  // One or two reviews look emptier than none: show the section from three.
+  if (reviews.length < 3) return null;
   const t = c.reviews;
   return (
     <section className="border-t border-border bg-raised py-14 sm:py-20">

@@ -300,6 +300,7 @@ export default function DirectoryBrowser({
                   </div>
                 ) : null}
               </div>
+              {sort === "recommended" && !me ? <p className="-mt-1 mb-3 text-xs text-muted">{c.ui.sortHint}</p> : null}
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {visible.map(({ l, d }) => (
                   <BusinessCard key={l.id} l={l} c={c} distance={d} active={active === l.slug} onActive={setActive} />

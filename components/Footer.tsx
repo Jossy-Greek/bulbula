@@ -37,7 +37,7 @@ export default async function Footer({ c }: { c: Content }) {
             <ul className="mt-3 space-y-2 text-sm">
               {[...c.nav, c.cta].map((l) => (
                 <li key={l.href}>
-                  <a href={localeHref(c.locale, l.href)} className="text-white/85 hover:text-marigold-soft">
+                  <a href={localeHref(c.locale, l.href)} className="inline-flex min-h-11 items-center text-white/85 hover:text-marigold-soft">
                     {l.label}
                   </a>
                 </li>
@@ -49,15 +49,15 @@ export default async function Footer({ c }: { c: Content }) {
             <ul className="mt-3 space-y-2 text-sm text-white/85">
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-marigold" aria-hidden="true" />
-                <a href={site.operator.phoneHref} className="hover:text-marigold-soft">{site.operator.phone}</a>
+                <a href={site.operator.phoneHref} className="inline-flex min-h-11 items-center hover:text-marigold-soft">{site.operator.phone}</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-marigold" aria-hidden="true" />
-                <a href={`mailto:${site.operator.email}`} className="break-all hover:text-marigold-soft">{site.operator.email}</a>
+                <a href={`mailto:${site.operator.email}`} className="inline-flex min-h-11 items-center break-all hover:text-marigold-soft">{site.operator.email}</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <SocialIcon platform="Telegram" className="h-4 w-4 text-marigold" />
-                <a href={site.operator.telegram} target="_blank" rel="noopener noreferrer" className="hover:text-marigold-soft">{site.operator.telegramHandle}</a>
+                <a href={site.operator.telegram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-marigold-soft">{site.operator.telegramHandle}</a>
               </li>
             </ul>
           </div>
@@ -66,10 +66,10 @@ export default async function Footer({ c }: { c: Content }) {
           <span>
             © {new Date().getFullYear()} {c.locale === "am" ? site.nameAm : site.nameEn}. {c.footer.rights}
           </span>
-          <Link href={localeHref(c.locale, "/privacy")} className="font-semibold text-white/75 hover:text-marigold-soft">
+          <Link href={localeHref(c.locale, "/privacy")} className="inline-flex min-h-11 items-center font-semibold text-white/75 hover:text-marigold-soft">
             {c.footer.privacy}
           </Link>
-          <Link href={localeHref(c.locale, "/terms")} className="font-semibold text-white/75 hover:text-marigold-soft">
+          <Link href={localeHref(c.locale, "/terms")} className="inline-flex min-h-11 items-center font-semibold text-white/75 hover:text-marigold-soft">
             {c.footer.terms}
           </Link>
         </p>

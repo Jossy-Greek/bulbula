@@ -49,7 +49,7 @@ export default function AreaPicker({ areas, locale, t, ui }: { areas: PickerArea
           {ui.noLocation}
         </p>
       ) : null}
-      <ul className="mt-3 grid grid-cols-2 gap-3">
+      <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-1">
         {areas.map((a) => {
           const mine = saved === a.slug;
           return (
