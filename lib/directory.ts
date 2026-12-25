@@ -239,7 +239,8 @@ async function readListings(locale: Locale): Promise<Listing[]> {
 }
 
 /** Site-wide switches from the admin's Site settings. Defaults apply until it is first saved. */
-export type AndroidRelease = { versionCode: number; versionName: string; url: string };
+/** minVersionCode: older apps must update before they can be used (optional). */
+export type AndroidRelease = { versionCode: number; versionName: string; url: string; minVersionCode?: number };
 
 export const getSiteSettings = cached("site-settings", readSiteSettings);
 
@@ -248,7 +249,7 @@ async function readSiteSettings(): Promise<{ showMenus: boolean; android: Androi
   const s = await payload.findGlobal({ slug: "site-settings", depth: 0 }).catch(() => null);
   const a = s?.androidApp;
   // Only a complete entry is published: the app needs both the number and the link.
-  const android = a?.latestVersionCode && a.downloadUrl ? { versionCode: a.latestVersionCode, versionName: a.latestVersionName ?? "", url: a.downloadUrl } : null;
+  const android = a?.latestVersionCode && a.downloadUrl ? { versionCode: a.latestVersionCode, versionName: a.latestVersionName ?? "", url: a.downloadUrl, ...(a.minVersionCode ? { minVersionCode: Math.min(a.minVersionCode, a.latestVersionCode) } : {}) } : null;
   return { showMenus: s?.showMenus !== false, android };
 }
 

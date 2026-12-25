@@ -81,7 +81,8 @@ fun SettingsScreen(
                 }
             }
             // For the site's existing admin accounts; everyone else only sees "Sign in".
-            Card {
+            // Not in the Google Play build (BuildConfig.STAFF_SIGN_IN), unless someone is already signed in.
+            if (BuildConfig.STAFF_SIGN_IN || admin != null) Card {
                 if (admin == null) {
                     CardRow(icon = R.drawable.ic_sign_in, iconTint = colors.primary, last = true, onClick = onSignIn, trailing = { Chevron() }) {
                         Text(stringResource(R.string.sign_in), style = MaterialTheme.typography.bodyLarge)

@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -191,6 +192,13 @@ fun App(
         if (progress.onboarded && allowed && here == null) here = roughLocation(context)
     }
 
+    // Site settings → "Oldest version allowed": too old a copy can only update (the last saved feed counts too, offline).
+    val required = directory?.app?.android?.takeIf { (it.minVersionCode ?: 0) > BuildConfig.VERSION_CODE }
+    if (required != null) {
+        UpdateRequired(required) { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, required.url.toUri())) } }
+        return
+    }
+
     Box(Modifier.fillMaxSize()) {
     AnimatedContent(
         targetState = progress.onboarded,
@@ -256,6 +264,15 @@ fun App(
                             onSeeAll = { category = null; tab = if (here != null) Tab.Nearby else Tab.Search },
                             onAdd = { push("add") },
                             onRefresh = { vm.refresh(); admin.reload() },
+                            area = area,
+                            onArea = {
+                                area = it
+                                settings.area = it
+                                category = null
+                                query = ""
+                                tab = Tab.Search
+                                Track.filter(locale, "area:$it")
+                            },
                         )
                         Tab.Search -> DirectoryScreen(
                             state = vm.state,

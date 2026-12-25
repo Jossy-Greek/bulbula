@@ -182,7 +182,8 @@ fun ProfileScreen(cloud: Cloud, onSettings: () -> Unit) {
         Muted(stringResource(if (progress.cloud) R.string.points_note_cloud else R.string.points_note), Modifier.padding(horizontal = 20.dp, vertical = 10.dp), small = false)
 
         Text(stringResource(R.string.your_progress), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 12.dp))
-        AccountCard(cloud, Modifier.padding(horizontal = 16.dp))
+        // Hidden when the build has Google sign-in off, unless this phone is already signed in (so it can still sign out).
+        if (BuildConfig.GOOGLE_SIGN_IN || progress.cloud) AccountCard(cloud, Modifier.padding(horizontal = 16.dp))
 
         Card(Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) {
             CardRow(icon = R.drawable.ic_settings, onClick = onSettings, trailing = { Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = colors.onSurfaceVariant) }) {

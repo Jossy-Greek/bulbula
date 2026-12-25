@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Same words as the website (data/content.ts). -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Bulbula</string>
+    <string name="app_name">Addis Directory</string>
     <string name="search">Search</string>
     <string name="all">All</string>
     <string name="all_areas">All areas</string>
@@ -17,7 +17,7 @@
     <string name="website">Website</string>
     <string name="menu">Menu</string>
     <string name="retry">Try again</string>
-    <string name="offline">Can\'t reach Bulbula</string>
+    <string name="offline">Can\'t reach Addis Directory</string>
     <string name="back">Back</string>
     <string name="none">No places</string>
     <string name="update_available">Update available</string>
@@ -84,9 +84,9 @@
     <string name="continue_">Continue</string>
     <string name="skip">Skip</string>
     <string name="not_now">Not now</string>
-    <string name="welcome_title">Welcome to Bulbula</string>
+    <string name="welcome_title">Welcome to Addis Directory</string>
     <string name="welcome_body">Every café, pharmacy, shop and service in Bole Bulbula, Tulu Dimtu and Summit, in your pocket. I\'m Bulbie, your guide.</string>
-    <string name="why_question">What brings you to Bulbula?</string>
+    <string name="why_question">What brings you to Addis Directory?</string>
     <string name="why_neighbour">I live nearby</string>
     <string name="why_neighbour_hint">Find what\'s open around me</string>
     <string name="why_neighbour_reply">Great! I\'ll show you what\'s open nearby.</string>
@@ -94,17 +94,17 @@
     <string name="why_newcomer_hint">Get to know the area</string>
     <string name="why_newcomer_reply">Welcome! Let\'s find your new favourite places.</string>
     <string name="why_owner">I have a business here</string>
-    <string name="why_owner_hint">Put it on Bulbula for free</string>
+    <string name="why_owner_hint">Put it on Addis Directory for free</string>
     <string name="why_owner_reply">Nice! Let\'s get your business seen.</string>
     <string name="why_explorer">Just looking around</string>
-    <string name="why_explorer_hint">See what Bulbula has</string>
+    <string name="why_explorer_hint">See what Addis Directory has</string>
     <string name="why_explorer_reply">Have a look around. There\'s a lot here!</string>
     <string name="name_question">What should I call you?</string>
     <string name="name_reply">Nice to meet you, %1$s!</string>
     <string name="your_first_name">Your first name</string>
     <string name="name_note">It stays on this phone, and fills in your reviews.</string>
     <string name="location_question">Want to see what\'s closest to you?</string>
-    <string name="location_note">Bulbula uses your location only on this phone, to sort places by distance.</string>
+    <string name="location_note">Addis Directory uses your location only on this phone, to sort places by distance.</string>
     <string name="allow_location">Allow location</string>
     <string name="ready_title">You\'re all set!</string>
     <string name="ready_title_name">You\'re all set, %1$s!</string>
@@ -121,7 +121,7 @@
     <string name="see_all">See all</string>
     <string name="explore">Explore</string>
     <string name="invite_title">Know a place that\'s missing?</string>
-    <string name="invite_owner_title">Put your business on Bulbula</string>
+    <string name="invite_owner_title">Put your business on Addis Directory</string>
     <string name="invite_body">Add it in a minute. We check it, then neighbours can find it.</string>
     <string name="add_place">Add a place</string>
     <string name="add_place_xp">Add a place · +%1$d XP</string>
@@ -147,18 +147,18 @@
     <string name="level_up">LEVEL UP!</string>
     <string name="new_badge">NEW BADGE!</string>
     <string name="level_n_title">Level %1$d · %2$s</string>
-    <string name="level_up_body">Keep exploring Bulbula.</string>
+    <string name="level_up_body">Keep exploring Addis Directory.</string>
     <string name="and_badge">And a new badge: %1$s</string>
     <string name="level_1">Newcomer</string>
     <string name="level_2">Explorer</string>
     <string name="level_3">Neighbour</string>
     <string name="level_4">Regular</string>
     <string name="level_5">Local guide</string>
-    <string name="level_6">Bulbula insider</string>
-    <string name="level_7">Bulbula legend</string>
+    <string name="level_6">Addis Directory insider</string>
+    <string name="level_7">Addis Directory legend</string>
     <string name="badges">Badges</string>
     <string name="badge_hello">Selam!</string>
-    <string name="badge_hello_d">Joined Bulbula.</string>
+    <string name="badge_hello_d">Joined Addis Directory.</string>
     <string name="badge_curious">Curious</string>
     <string name="badge_curious_d">Opened 5 different places.</string>
     <string name="badge_explorer">Explorer</string>
@@ -166,13 +166,13 @@
     <string name="badge_connector">Connector</string>
     <string name="badge_connector_d">Called or got directions to 5 places.</string>
     <string name="badge_on_fire">On a roll</string>
-    <string name="badge_on_fire_d">Used Bulbula 3 weeks in a row.</string>
+    <string name="badge_on_fire_d">Used Addis Directory 3 weeks in a row.</string>
     <string name="badge_week">Loyal neighbour</string>
-    <string name="badge_week_d">Used Bulbula 8 weeks in a row.</string>
+    <string name="badge_week_d">Used Addis Directory 8 weeks in a row.</string>
     <string name="badge_critic">Critic</string>
     <string name="badge_critic_d">Wrote your first review.</string>
     <string name="badge_builder">Builder</string>
-    <string name="badge_builder_d">Added a place to Bulbula.</string>
+    <string name="badge_builder_d">Added a place to Addis Directory.</string>
     <string name="add_your_name">Add your name</string>
     <string name="stat_streak">Week streak</string>
     <string name="stat_explored">Places explored</string>
@@ -181,7 +181,7 @@
     <string name="how_to_earn">How to earn XP</string>
     <string name="points_note">Your points and badges are kept on this phone.</string>
     <string name="replay_welcome">Show the welcome again</string>
-    <string name="add_intro">Tell me about the place. We check it, then it shows on Bulbula.</string>
+    <string name="add_intro">Tell me about the place. We check it, then it shows on Addis Directory.</string>
     <string name="section_place">The place</string>
     <string name="section_you">About you</string>
     <string name="place_name">Name</string>
@@ -238,7 +238,7 @@
     <string name="points_on_approval">+%1$d XP when we publish it</string>
     <string name="xp_review_approved">Your review was published</string>
     <string name="xp_place_approved">Your place was published</string>
-    <string name="have_code">Already used Bulbula? Sign in with Google</string>
+    <string name="have_code">Already used Addis Directory? Sign in with Google</string>
     <string name="continue_google">Continue with Google</string>
     <string name="google_no_account">No Google account on this phone. Add one in the phone\'s Settings.</string>
     <string name="google_failed">Google sign-in didn\'t work. Please try again.</string>
@@ -263,4 +263,12 @@
     <string name="continue_guest">Continue as guest</string>
     <string name="account_points">Your streak and badges are never lost</string>
     <string name="account_private">We keep your first name and progress, not your email</string>
+    <string name="choose_area">Choose your area</string>
+    <string name="your_area">Your area</string>
+    <plurals name="n_places">
+        <item quantity="one">%1$d place</item>
+        <item quantity="other">%1$d places</item>
+    </plurals>
+    <string name="update_required_title">Time to update</string>
+    <string name="update_required_body">This version of Addis Directory is too old to keep working. Get the new one: it only takes a minute.</string>
 </resources>

@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -57,6 +58,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -157,14 +159,15 @@ fun DirectoryScreen(
     }
 }
 
-/** Name first, then category, area and landmark; a name that starts with the query ranks first. */
+/** Name, category, area and landmark, forgiving typos and synonyms ([Search]); a name that starts with the query ranks first. */
 fun List<Place>.matching(query: String, category: String?, area: String? = null): List<Place> {
-    val q = query.trim().lowercase()
+    val q = query.trim()
+    val start = Search.normalize(q)
     return filter { p ->
         (category == null || p.category.slug == category) &&
             (area == null || p.area?.slug == area) &&
-            (q.isEmpty() || listOfNotNull(p.name, p.category.name, p.area?.name, p.landmark).any { it.lowercase().contains(q) })
-    }.sortedBy { if (q.isNotEmpty() && it.name.lowercase().startsWith(q)) 0 else 1 }
+            (q.isEmpty() || Search.matches(listOfNotNull(p.name, p.category.name, p.area?.name, p.landmark).joinToString(" "), q))
+    }.sortedBy { if (q.isNotEmpty() && Search.normalize(it.name).startsWith(start)) 0 else 1 }
 }
 
 @Composable
@@ -309,5 +312,29 @@ internal fun UpdateBanner(release: Release, onUpdate: () -> Unit, onClose: () ->
         Spacer(Modifier.weight(1f))
         TextButton(onClick = onUpdate) { Text(stringResource(R.string.update), fontWeight = FontWeight.SemiBold) }
         IconButton(onClick = onClose) { Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.close), tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp)) }
+    }
+}
+
+/** Full screen when this copy is older than Site settings → "Oldest version allowed": only Update. */
+@Composable
+internal fun UpdateRequired(release: Release, onUpdate: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxSize().background(colors.background).statusBarsPadding().navigationBarsPadding().padding(28.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Bulbie(size = 120.dp)
+        Spacer(Modifier.height(20.dp))
+        Text(stringResource(R.string.update_required_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.update_required_body), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(24.dp))
+        Button(onClick = onUpdate, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+            Text(
+                if (release.versionName.isNotBlank()) "${stringResource(R.string.update)} · ${release.versionName}" else stringResource(R.string.update),
+                fontWeight = FontWeight.Bold,
+            )
+        }
     }
 }

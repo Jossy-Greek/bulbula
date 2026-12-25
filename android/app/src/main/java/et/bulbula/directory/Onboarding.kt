@@ -109,7 +109,9 @@ fun Onboarding(progress: Progress, onDone: (addPlace: Boolean) -> Unit) {
     var why by rememberSaveable { mutableStateOf(progress.why) }
     var name by rememberSaveable { mutableStateOf(progress.name) }
     val colors = MaterialTheme.colorScheme
-    val locate = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { step = 4 }
+    // Without Google sign-in (BuildConfig.GOOGLE_SIGN_IN) the backup step is skipped.
+    val afterLocation = if (BuildConfig.GOOGLE_SIGN_IN) 4 else 5
+    val locate = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { step = afterLocation }
     BackHandler(enabled = step in 1..4) { step -= 1 }
     // A new phone: sign in with Google to bring back saved progress instead of starting over.
     val cloud = remember { Cloud() }
@@ -171,7 +173,7 @@ fun Onboarding(progress: Progress, onDone: (addPlace: Boolean) -> Unit) {
                     2 -> NameStep(name, onName = { name = it }, onNext = { step = 3 })
                     3 -> LocationStep(
                         onAllow = { locate.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) },
-                        onSkip = { step = 4 },
+                        onSkip = { step = afterLocation },
                     )
                     4 -> AccountStep(cloud, onNext = { step = 5 })
                     else -> Ready(name, why, onGo = { finish(false) }, onAdd = { finish(true) })
@@ -210,8 +212,10 @@ private fun Welcome(onStart: () -> Unit, onSignIn: () -> Unit, signingIn: Boolea
     StepBody(bottom = {
         Column {
             ChunkyButton(stringResource(R.string.get_started), onStart, Modifier.fillMaxWidth())
-            TextButton(onClick = onSignIn, enabled = !signingIn, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                Text(stringResource(R.string.have_code), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (BuildConfig.GOOGLE_SIGN_IN) {
+                TextButton(onClick = onSignIn, enabled = !signingIn, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                    Text(stringResource(R.string.have_code), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }) {

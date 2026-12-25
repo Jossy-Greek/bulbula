@@ -35,7 +35,7 @@ data class Releases(val android: Release? = null)
 
 /** An APK release: shared outside a store, so the app offers the update itself. */
 @Serializable
-data class Release(val versionCode: Int, val versionName: String = "", val url: String)
+data class Release(val versionCode: Int, val versionName: String = "", val url: String, val minVersionCode: Int? = null)
 
 /** A neighbourhood the directory covers, with its place count. */
 @Serializable

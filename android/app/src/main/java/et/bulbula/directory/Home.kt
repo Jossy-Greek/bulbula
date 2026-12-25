@@ -72,6 +72,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -241,6 +242,10 @@ fun HomeScreen(
     onSeeAll: () -> Unit,
     onAdd: () -> Unit,
     onRefresh: () -> Unit,
+    /** The remembered area (Settings.area), or null for every area. */
+    area: String? = null,
+    /** Opens an area: its businesses in Search, remembered for next time. */
+    onArea: (String) -> Unit = {},
 ) {
     val progress = LocalProgress.current
     val colors = MaterialTheme.colorScheme
@@ -248,8 +253,11 @@ fun HomeScreen(
     val context = LocalContext.current
     var updateClosed by rememberSaveable { mutableStateOf(false) }
     val update = directory?.app?.android?.takeIf { it.versionCode > BuildConfig.VERSION_CODE && !updateClosed }
-    val openNow = remember(directory, now, here) {
-        val open = directory?.listings.orEmpty().filter { isOpen(it, now) }
+    // Areas first: the home screen follows the remembered area once one is chosen.
+    val areas = directory?.areas.orEmpty().filter { it.count > 0 }
+    val inArea = remember(directory, area) { directory?.listings.orEmpty().filter { area == null || it.area?.slug == area } }
+    val openNow = remember(inArea, now, here) {
+        val open = inArea.filter { isOpen(it, now) }
         (if (here != null) open.sortedBy { distanceTo(here, it) ?: Double.MAX_VALUE } else open).take(12)
     }
     val level = progress.level
@@ -289,6 +297,14 @@ fun HomeScreen(
                     directory == null && state.failed -> item { Muted(stringResource(R.string.offline), Modifier.padding(20.dp)) }
                     directory == null -> item { Box(Modifier.fillMaxWidth().padding(top = 60.dp), Alignment.Center) { CircularProgressIndicator() } }
                     else -> {
+                        if (areas.size > 1) {
+                            item { SectionTitle(stringResource(R.string.choose_area), null, null, Modifier.enter(2)) }
+                            areas.forEachIndexed { i, a ->
+                                item(key = "area-${a.slug}") {
+                                    AreaCard(a, mine = a.slug == area, modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp).enter(2 + i)) { onArea(a.slug) }
+                                }
+                            }
+                        }
                         if (openNow.isNotEmpty()) {
                             item { SectionTitle(stringResource(if (here != null) R.string.open_near_you else R.string.open_now), stringResource(R.string.see_all), onSeeAll, Modifier.enter(2)) }
                             item {
@@ -306,7 +322,7 @@ fun HomeScreen(
                             item(key = "cat-$i") {
                                 Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp).enter(5 + i), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     row.forEach { c ->
-                                        val count = directory.listings.count { it.category.slug == c.slug }
+                                        val count = inArea.count { it.category.slug == c.slug }
                                         CategoryTile(c, count, Modifier.weight(1f)) { onCategory(c.slug) }
                                     }
                                     repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -421,6 +437,50 @@ fun PlaceCard(place: Place, now: Pair<Int, Int>, here: Pair<Double, Double>?, on
         } else {
             Muted(place.category.name, small = true)
         }
+    }
+}
+
+/** A big, bold area button: pin, name, sub-city and how many places; "Your area" on the remembered one. */
+@Composable
+private fun AreaCard(area: Area, mine: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .pressScale(interaction, 0.97f)
+            .clip(shape)
+            .background(if (mine) Color(0xFF0E3D47) else colors.surface)
+            .border(if (mine) 2.dp else 1.dp, if (mine) Marigold else colors.outlineVariant, shape)
+            .clickable(interaction, indication = null, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(Marigold), Alignment.Center) {
+            Icon(painterResource(R.drawable.ic_map_pin), contentDescription = null, tint = Color(0xFF0E3D47), modifier = Modifier.size(26.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            if (mine) {
+                Text(
+                    stringResource(R.string.your_area).uppercase(),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color(0xFF0E3D47),
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Marigold).padding(horizontal = 8.dp, vertical = 2.dp),
+                )
+                Spacer(Modifier.height(4.dp))
+            }
+            Text(area.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = if (mine) Color.White else colors.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                listOfNotNull(area.subCity, pluralStringResource(R.plurals.n_places, area.count, area.count)).joinToString(" · "),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (mine) Color.White.copy(alpha = 0.75f) else colors.onSurfaceVariant,
+                maxLines = 1,
+            )
+        }
+        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = if (mine) Marigold else colors.primary, modifier = Modifier.size(22.dp))
     }
 }
 
