@@ -8,6 +8,7 @@ import { matchesQuery } from "@/lib/search";
 import { localeHref } from "@/lib/href";
 import type { Content } from "@/data/content";
 import { useSavedArea } from "@/lib/area-pref";
+import { useCards } from "@/lib/cards-client";
 
 type Place = { slug: string; name: string; category: string; icon: string; area?: string };
 type Cat = { slug: string; name: string; icon: string; count: number };
@@ -18,13 +19,17 @@ type Option = { kind: "category" | "place" | "search"; label: string; sub?: stri
  * places, then "search for …". Keyboard: ↑ ↓ to move, Enter to open, Esc to close.
  * Without JavaScript it is still a plain GET form to /businesses?q=.
  * When the visitor has a remembered area, suggestions and results stay in it (one tap widens it).
+ * Place suggestions come from /{locale}/cards.json, fetched on the first focus (not in the page).
  */
-export default function HeroSearch({ locale, ui, places, categories, areas = [], t }: { locale: Content["locale"]; ui: Content["ui"]; places: Place[]; categories: Cat[]; areas?: { slug: string; name: string }[]; t?: Pick<Content["areasSection"], "searchIn" | "everywhere"> }) {
+export default function HeroSearch({ locale, ui, categories, areas = [], t }: { locale: Content["locale"]; ui: Content["ui"]; categories: Cat[]; areas?: { slug: string; name: string }[]; t?: Pick<Content["areasSection"], "searchIn" | "everywhere"> }) {
   const router = useRouter();
   const id = useId();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [wanted, setWanted] = useState(false);
+  const cards = useCards(locale, wanted);
+  const places = useMemo<Place[]>(() => (cards ?? []).map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, icon: l.category.icon, area: l.area?.slug })), [cards]);
   const box = useRef<HTMLFormElement>(null);
   const list = localeHref(locale, "/businesses");
   const saved = useSavedArea();
@@ -36,7 +41,7 @@ export default function HeroSearch({ locale, ui, places, categories, areas = [],
   const options = useMemo<Option[]>(() => {
     const t = q.trim();
     if (t.length < 2) return [];
-    const count = (c: Cat) => (scope ? inScope.filter((p) => p.category === c.name).length : c.count);
+    const count = (c: Cat) => (scope && cards ? inScope.filter((p) => p.category === c.name).length : c.count);
     const cats = categories
       .filter((c) => count(c) > 0 && matchesQuery(c.name, t))
       .slice(0, 3)
@@ -90,7 +95,10 @@ export default function HeroSearch({ locale, ui, places, categories, areas = [],
             setOpen(true);
             setActive(0);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            setOpen(true);
+            setWanted(true);
+          }}
           onKeyDown={(e) => {
             if (!show) return;
             if (e.key === "ArrowDown") {

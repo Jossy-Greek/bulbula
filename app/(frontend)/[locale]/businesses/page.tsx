@@ -33,8 +33,8 @@ export default async function BusinessesPage({ params }: PageProps<"/[locale]/bu
   const listings = await getListings(locale);
   const categories = await getCategories(locale, listings);
   const areas = await getAreas(locale, listings);
-  // Every place goes to the browser for search, filters and the map: only what a card needs.
-  const cards = listings.map(toCard);
+  // The page carries the first cards; the browser loads every place from /{locale}/cards.json.
+  const cards = listings.slice(0, 24).map(toCard);
   return (
     <>
       <Nav c={c} />
@@ -52,7 +52,7 @@ export default async function BusinessesPage({ params }: PageProps<"/[locale]/bu
               </ul>
             }
           >
-            <DirectoryBrowser listings={cards} categories={categories} areas={areas} c={{ locale, ui: c.ui }} />
+            <DirectoryBrowser initial={cards} total={listings.length} categories={categories} areas={areas} c={{ locale, ui: c.ui }} />
           </Suspense>
           <CategoryLinks locale={locale} categories={categories} title={c.categoryPage.browse} />
         </div>
