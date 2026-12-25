@@ -544,7 +544,7 @@ const en: Content = {
       },
       {
         title: "Which area",
-        body: "The directory started in Bole Bulbula, east of the Bulbula river (Bole 17/19/20, 93 Mazoriya, the Bulbula condominiums, the road to Bole Michael), and now also covers Tulu Dimtu in Akaki Kaliti (the roundabout, Arsema Square, the condominiums and the expressway toll gate) and Summit in Bole (the Summit roundabout, the Summit condominiums, Fiyel Bet and the road to Salite Mihret). More areas of Addis Ababa will follow.",
+        body: "The directory started in Bole Bulbula, east of the Bulbula river (Bole 17/19/20, 93 Mazoriya, the Bulbula condominiums, the road to Bole Michael), and now also covers Tulu Dimtu in Akaki Kaliti (the roundabout, Arsema Square, the condominiums and the expressway toll gate) and Summit in Bole (the Summit roundabout, the Summit condominiums, Fiyel Bet and the road to Salite Mihret), and five neighbourhoods of central Bole: Bole Medhanialem, Atlas, Rwanda & Friendship, Bole Michael and Gerji. More areas of Addis Ababa will follow.",
       },
     ],
     contactTitle: "Questions or corrections",
@@ -899,7 +899,7 @@ const am: Content = {
       },
       {
         title: "የትኛው አካባቢ",
-        body: "ማውጫው የጀመረው ከቡልቡላ ወንዝ በስተምሥራቅ ባለው ቦሌ ቡልቡላ ነው (ቦሌ 17/19/20፣ 93 ማዞሪያ፣ የቡልቡላ ኮንዶሚኒየሞች፣ ወደ ቦሌ ሚካኤል የሚወስደው መንገድ)፤ አሁን ደግሞ በአቃቂ ቃሊቲ የሚገኘውን ቱሉ ዲምቱን (አደባባዩ፣ አርሴማ አደባባይ፣ ኮንዶሚኒየሞቹና የፍጥነት መንገዱ የክፍያ ጣቢያ) እና በቦሌ የሚገኘውን ሰሚትን (ሰሚት አደባባይ፣ የሰሚት ኮንዶሚኒየሞች፣ ፍየል ቤትና ወደ ሳሊተ ምሕረት የሚወስደው መንገድ) ይሸፍናል። ሌሎች የአዲስ አበባ አካባቢዎችም ይጨመራሉ።",
+        body: "ማውጫው የጀመረው ከቡልቡላ ወንዝ በስተምሥራቅ ባለው ቦሌ ቡልቡላ ነው (ቦሌ 17/19/20፣ 93 ማዞሪያ፣ የቡልቡላ ኮንዶሚኒየሞች፣ ወደ ቦሌ ሚካኤል የሚወስደው መንገድ)፤ አሁን ደግሞ በአቃቂ ቃሊቲ የሚገኘውን ቱሉ ዲምቱን (አደባባዩ፣ አርሴማ አደባባይ፣ ኮንዶሚኒየሞቹና የፍጥነት መንገዱ የክፍያ ጣቢያ) እና በቦሌ የሚገኘውን ሰሚትን (ሰሚት አደባባይ፣ የሰሚት ኮንዶሚኒየሞች፣ ፍየል ቤትና ወደ ሳሊተ ምሕረት የሚወስደው መንገድ)፣ እንዲሁም የመሃል ቦሌን አምስት ሰፈሮች፦ ቦሌ መድኃኔዓለም፣ አትላስ፣ ሩዋንዳና ፍሬንድሺፕ፣ ቦሌ ሚካኤልና ገርጂን ይሸፍናል። ሌሎች የአዲስ አበባ አካባቢዎችም ይጨመራሉ።",
       },
     ],
     contactTitle: "ጥያቄ ወይም እርማት",
