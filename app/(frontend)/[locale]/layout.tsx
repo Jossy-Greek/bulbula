@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const c = getContent(locale);
   return {
     metadataBase: new URL(SITE_URL),
-    // Pages set their own title; the template adds the name, e.g. "Banks · Bulbula Directory".
+    // Pages set their own title; the template adds the name, e.g. "Banks · Addis Ababa Directory".
     title: { default: c.meta.title, template: `%s · ${brand(locale)}` },
     description: c.meta.description,
     applicationName: brand(locale),
@@ -57,6 +57,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   return (
     <html lang={locale} data-scroll-behavior="smooth" className={`h-full ${fonts}`}>
       <body className="flex min-h-full flex-col">
+        <a href="#main" className="sr-only z-[2000] rounded-xl bg-marigold px-4 py-3 font-semibold text-river focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          {getContent(locale).ui.skip}
+        </a>
         {children}
         <Tracker />
       </body>

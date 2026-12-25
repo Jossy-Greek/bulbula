@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import SocialIcon from "@/components/SocialIcon";
-import { alternates } from "@/lib/seo";
+import { alternates, ogImages } from "@/lib/seo";
 import { getContent, isLocale } from "@/data/content";
 import { site } from "@/data/site";
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
     title: c.aboutPage.title,
     description: c.meta.about,
     alternates: alternates(locale, "/about"),
-    openGraph: { title: c.aboutPage.title, description: c.meta.about },
+    openGraph: { images: ogImages(locale), title: c.aboutPage.title, description: c.meta.about },
   };
 }
 
@@ -29,7 +29,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
     <>
       <Nav c={c} />
       <PageHero eyebrow={a.eyebrow} title={a.title} intro={a.intro} />
-      <main className="py-12 sm:py-16">
+      <main id="main" tabIndex={-1} className="py-12 sm:py-16">
         <div className="container-x grid gap-6 lg:grid-cols-3">
           {a.sections.map((s) => (
             <section key={s.title} className="card p-7">

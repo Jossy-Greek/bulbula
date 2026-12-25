@@ -14,6 +14,11 @@ export async function POST(req: Request) {
   const cat = await payload.find({ collection: "categories", where: { slug: { equals: String(body.category ?? "") } }, limit: 1, depth: 0 });
   const form = new FormData();
   form.set("category", String(cat.docs[0]?.id ?? ""));
+  // App 1.3+ sends the area's slug; older apps send none (the place goes to the first area).
+  if (body.area) {
+    const ar = await payload.find({ collection: "areas", where: { slug: { equals: String(body.area) } }, limit: 1, depth: 0 });
+    if (ar.docs[0]) form.set("area", String(ar.docs[0].id));
+  }
   for (const key of ["nameEn", "nameAm", "phone", "landmark", "hours", "descriptionEn", "yourName", "yourPhone", "relationship", "company", "player"]) {
     if (body[key] != null) form.set(key, String(body[key]));
   }

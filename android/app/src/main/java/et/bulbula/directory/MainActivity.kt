@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -124,6 +125,9 @@ fun App(
     fun pop() { if (stack.size > 1) stack = stack.dropLast(1) }
     var query by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val settings = remember { Settings(context) }
+    var area by rememberSaveable { mutableStateOf(settings.area) }
     val listState = rememberLazyListState()
     val chipState = rememberLazyListState()
     // The data's language is the screen's language.
@@ -160,7 +164,7 @@ fun App(
         val q = query.trim()
         if (q.length < 2) return@LaunchedEffect
         delay(1_500)
-        Track.search(locale, q.lowercase(), directory?.listings.orEmpty().matching(q, category).size)
+        Track.search(locale, q.lowercase(), directory?.listings.orEmpty().matching(q, category, area).size)
     }
     // Pending places and reviews: what's waiting on an admin (unconfirmed places are ongoing work, not a badge).
     val toReview = if (signedIn != null) admin.state.pending.size + admin.state.reviews.size else null
@@ -182,11 +186,17 @@ fun App(
     // Once a week: the streak and the weekly points.
     LaunchedEffect(progress.onboarded) { if (progress.onboarded) progress.appOpened() }
     // Where you are, once allowed, so Home can show what's open nearby.
-    val context = LocalContext.current
     LaunchedEffect(progress.onboarded) {
         val allowed = listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
             .any { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
         if (progress.onboarded && allowed && here == null) here = roughLocation(context)
+    }
+
+    // Site settings → "Oldest version allowed": too old a copy can only update (the last saved feed counts too, offline).
+    val required = directory?.app?.android?.takeIf { (it.minVersionCode ?: 0) > BuildConfig.VERSION_CODE }
+    if (required != null) {
+        UpdateRequired(required) { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, required.url.toUri())) } }
+        return
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -231,7 +241,7 @@ fun App(
                 val known = (admin.state.pending + admin.state.unconfirmed).firstOrNull { it.id == id }
                 EditScreen(id, known, admin, onDone = { pop(); vm.refresh() })
             }
-            "add" -> AddPlaceScreen(directory?.categories.orEmpty(), onBack = ::pop)
+            "add" -> AddPlaceScreen(directory?.categories.orEmpty(), directory?.areas.orEmpty(), defaultArea = area, onBack = ::pop)
             "place" -> {
                 val place = directory?.listings?.firstOrNull { it.slug == arg }
                 if (place == null) LaunchedEffect(Unit) { pop() } else {
@@ -254,6 +264,15 @@ fun App(
                             onSeeAll = { category = null; tab = if (here != null) Tab.Nearby else Tab.Search },
                             onAdd = { push("add") },
                             onRefresh = { vm.refresh(); admin.reload() },
+                            area = area,
+                            onArea = {
+                                area = it
+                                settings.area = it
+                                category = null
+                                query = ""
+                                tab = Tab.Search
+                                Track.filter(locale, "area:$it")
+                            },
                         )
                         Tab.Search -> DirectoryScreen(
                             state = vm.state,
@@ -262,6 +281,14 @@ fun App(
                             onQuery = { query = it },
                             category = category,
                             onCategory = { category = it; if (it != null) Track.filter(locale, it) },
+                            area = area,
+                            onArea = {
+                                area = it
+                                settings.area = it
+                                // A category with nothing in the new area would leave an empty list.
+                                if (category != null && directory?.listings.orEmpty().none { p -> p.category.slug == category && (it == null || p.area?.slug == it) }) category = null
+                                if (it != null) Track.filter(locale, "area:$it")
+                            },
                             listState = listState,
                             chipState = chipState,
                             onRefresh = { vm.refresh(); admin.reload() },

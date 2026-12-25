@@ -5,7 +5,7 @@ import { OG_SIZE, ogCard } from "@/lib/og";
 import { brand, placeLine } from "@/lib/seo";
 
 /** A place's own card: what people see when a listing is shared on Telegram or WhatsApp. */
-export const alt = "A place in Bole Bulbula on Bulbula Directory";
+export const alt = "A place in Addis Ababa on Addis Ababa Directory";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 export const revalidate = 86400;
@@ -20,7 +20,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   return ogCard({
     pill: l.category.name,
     title: l.name,
-    lines: [placeLine(where, locale), ...(l.phone ? [l.phone] : [])],
+    lines: [placeLine(where, locale, l.area?.name), ...(l.phone ? [l.phone] : [])],
     footer: brand(locale),
   });
 }

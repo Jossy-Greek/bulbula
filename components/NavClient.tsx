@@ -5,10 +5,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Menu, Plus, X } from "lucide-react";
 import Wordmark from "./Wordmark";
+import AreaSwitch, { type SwitchText } from "./AreaSwitch";
 import type { Content, Locale } from "@/data/content";
 
 /** The few strings the nav needs: the browser gets these, not the whole dictionary. */
-export type NavText = Pick<Content, "locale" | "cta" | "nav"> & { ui: Pick<Content["ui"], "language" | "openMenu" | "closeMenu"> };
+export type NavText = Pick<Content, "locale" | "cta" | "nav"> & { ui: Pick<Content["ui"], "language" | "openMenu" | "closeMenu"> } & { areaSwitch: SwitchText };
 import { localeHref } from "@/lib/href";
 
 function swapLocale(pathname: string, locale: Locale) {
@@ -36,7 +37,7 @@ function LanguageSwitch({ c, pathname, className = "" }: { c: NavText; pathname:
   );
 }
 
-export default function NavClient({ c }: { c: NavText }) {
+export default function NavClient({ c, areas = [] }: { c: NavText; areas?: { slug: string; name: string }[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   useEffect(() => {
@@ -57,6 +58,9 @@ export default function NavClient({ c }: { c: NavText }) {
         <Link href={`/${c.locale}`} onClick={() => setOpen(false)}>
           <Wordmark locale={c.locale} />
         </Link>
+        <div className="hidden sm:block">
+          <AreaSwitch areas={areas} locale={c.locale} t={c.areaSwitch} />
+        </div>
         <nav className="ml-auto hidden items-center gap-6 md:flex" aria-label="Primary">
           {c.nav.map((l) => (
             <Link
@@ -87,6 +91,9 @@ export default function NavClient({ c }: { c: NavText }) {
       {open ? (
         <nav className="border-t border-border bg-raised md:hidden" aria-label="Menu">
           <div className="container-x grid gap-1 py-5">
+            <div className="mb-2 sm:hidden">
+              <AreaSwitch areas={areas} locale={c.locale} t={c.areaSwitch} onPick={() => setOpen(false)} />
+            </div>
             {c.nav.map((l) => (
               <Link key={l.href} href={localeHref(c.locale, l.href)} onClick={() => setOpen(false)} className="font-display py-2 text-2xl font-bold">
                 {l.label}

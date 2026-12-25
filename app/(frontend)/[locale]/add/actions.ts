@@ -43,6 +43,7 @@ export async function submitBusiness(_prev: AddState, form: FormData): Promise<A
   const nameEn = clean(form.get("nameEn"), 120);
   const nameAm = clean(form.get("nameAm"), 120);
   const category = Number(form.get("category"));
+  const area = Number(form.get("area")) || undefined;
   const yourName = clean(form.get("yourName"), 120);
   const yourPhone = clean(form.get("yourPhone"), 40);
   const phone = clean(form.get("phone"), 40);
@@ -107,6 +108,8 @@ export async function submitBusiness(_prev: AddState, form: FormData): Promise<A
       data: {
         name: nameEn,
         category,
+        // Unknown or missing ids fall back to the first area (Businesses beforeValidate).
+        ...(area ? { area } : {}),
         landmark: clean(form.get("landmark"), 200) || undefined,
         mapsLink: clean(form.get("mapsLink"), 300) || undefined,
         lat: pin?.lat,

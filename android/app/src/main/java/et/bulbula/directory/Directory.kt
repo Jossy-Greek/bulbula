@@ -24,6 +24,8 @@ data class Directory(
     val services: Map<String, String> = emptyMap(),
     /** Already in the website's order: featured, owner-run, confirmed, with a phone, then by name. */
     val listings: List<Place>,
+    /** Neighbourhoods (Bole Bulbula, Tulu Dimtu, …), in the admin's order; empty from sites before 1.4. */
+    val areas: List<Area> = emptyList(),
     /** The latest releases (admin → Site settings); absent until one is set. */
     val app: Releases? = null,
 )
@@ -33,7 +35,15 @@ data class Releases(val android: Release? = null)
 
 /** An APK release: shared outside a store, so the app offers the update itself. */
 @Serializable
-data class Release(val versionCode: Int, val versionName: String = "", val url: String)
+data class Release(val versionCode: Int, val versionName: String = "", val url: String, val minVersionCode: Int? = null)
+
+/** A neighbourhood the directory covers, with its place count. */
+@Serializable
+data class Area(val slug: String, val name: String, val subCity: String? = null, val count: Int = 0)
+
+/** The area a place is in (slug and name only). */
+@Serializable
+data class AreaRef(val slug: String, val name: String)
 
 @Serializable
 data class Category(
@@ -51,6 +61,7 @@ data class Place(
     val slug: String,
     val name: String,
     val category: Category,
+    val area: AreaRef? = null,
     val description: String? = null,
     /** True when [description] was written by us from the category, not by the place. */
     val generated: Boolean = false,

@@ -12,6 +12,12 @@
  * A place that is already in the directory (within 120 m and sharing a
  * distinctive word of its name) is not duplicated: it only gains the Google
  * link, and a pin if it had none. Safe to run again.
+ *
+ * Areas (2026-12-24): a lead may name its area (`"area": "tulu-dimtu"`); without one it goes
+ * to the first area. A lead may have no pin (Google put it on a generic area point) and,
+ * for OpenStreetMap-only places, no Google link (`"source": "osm"`).
+ *
+ *   LEADS_FILE=scripts/data/google-maps-leads-2026-12-24-tulu-dimtu.json DRY_RUN=1 npx payload run scripts/import-google-leads.ts
  */
 import { readFileSync } from "fs";
 import path from "path";
@@ -22,13 +28,15 @@ type Lead = {
   cat: string;
   en: string;
   am: string | null;
-  lat: number;
-  lng: number;
-  placeId: string;
-  mapsLink: string;
+  lat: number | null;
+  lng: number | null;
+  placeId: string | null;
+  mapsLink: string | null;
+  area?: string;
+  source?: "osm" | "admin";
   landmarkEn: string | null;
   landmarkAm: string | null;
-  googleName: string;
+  googleName: string | null;
 };
 
 const DRY = process.env.DRY_RUN === "1";
@@ -48,7 +56,7 @@ const TUKIYA_LINKS: Record<string, string> = {
 };
 
 const STOP = new Set(
-  "the and bole bulbula bulbulla bank branch bakery pastry pharmacy pharma coffee cafe restaurant bar salon beauty spa center centre clinic dental dentist speciality specialty medium shop supermarket market mart school academy health gym fitness addis ababa ethiopia mazoria mazoriya mazorya mariam medhanialem condominium church chapel catholic orthodox evangelical mosque masjid monastery".split(" "),
+  "the and bole bulbula bulbulla bank branch bakery pastry pharmacy pharma coffee cafe restaurant bar salon beauty spa center centre clinic dental dentist speciality specialty medium shop supermarket market mart school academy health gym fitness addis ababa ethiopia mazoria mazoriya mazorya mariam medhanialem condominium tulu dimtu tuludimtu tullu akaki kaliti house home juice church chapel catholic orthodox evangelical mosque masjid monastery summit sumit semit fiyel pepsi safari noc meter goro cmc".split(" "),
 );
 const words = (s: string) =>
   new Set(
@@ -84,6 +92,10 @@ for (const c of NEW_CATEGORIES) {
 
 const existing = (await payload.find({ collection: "businesses", locale: "en", limit: 5000, depth: 0 })).docs;
 
+// Areas by slug (a lead without one goes to the first area via the Businesses hook).
+const areaId = new Map((await payload.find({ collection: "areas", limit: 100, depth: 0 })).docs.map((a) => [a.slug, a.id]));
+for (const l of leads) if (l.area && !areaId.has(l.area)) throw new Error(`No area ${l.area}`);
+
 // Tukiya: the owners' links
 for (const b of existing) {
   const link = TUKIYA_LINKS[b.name];
@@ -93,21 +105,41 @@ for (const b of existing) {
   }
 }
 
+/**
+ * Names typed all in capitals or all in lower case ("FANA RESTAURANT AND BAR", "lele coffee")
+ * read as shouting or sloppy; give them normal capitals. Mixed-case names are left as typed.
+ */
+const SMALL = new Set(["and", "of", "the", "for", "in", "at", "by", "&"]);
+function tidyName(name: string) {
+  const letters = name.replace(/[^A-Za-z]/g, "");
+  if (letters.length < 4 || (letters !== letters.toUpperCase() && letters !== letters.toLowerCase())) return name;
+  return name
+    .toLowerCase()
+    .split(/(\s+)/)
+    .map((w, i) => (i > 0 && SMALL.has(w) ? w : w.replace(/^[a-z]/, (c) => c.toUpperCase())))
+    .join("")
+    .replace(/\b(Plc|Kg|Atm|Noc|Cmc|Cbe)\b/g, (m) => m.toUpperCase());
+}
+
 let added = 0;
 let matched = 0;
 for (const l of leads) {
-  const lw = words(l.en + " " + l.googleName);
+  const lw = words(l.en + " " + (l.googleName ?? ""));
   const same = (a: string, b: string) => a.toLowerCase().replace(/[^a-z]/g, "") === b.toLowerCase().replace(/[^a-z]/g, "");
+  const leadArea = l.area ? areaId.get(l.area) : undefined;
   const match = existing.find((b) => {
+    // Places in another area are never the same place.
+    if (leadArea && b.area && (typeof b.area === "object" ? b.area.id : b.area) !== leadArea) return false;
     if (same(b.name, l.en)) return true;
     if (b.lat == null || b.lng == null) return [...words(b.name)].some((w) => lw.has(w)) && b.status === "pending" && [...words(b.name)].length > 0;
-    return metres(l, { lat: b.lat, lng: b.lng }) < 120 && [...words(b.name)].some((w) => lw.has(w));
+    if (l.lat == null || l.lng == null) return false; // no pin: only an identical name matches
+    return metres({ lat: l.lat, lng: l.lng }, { lat: b.lat, lng: b.lng }) < 120 && [...words(b.name)].some((w) => lw.has(w));
   });
   if (match) {
     matched++;
     const data: Record<string, unknown> = {};
-    if (!match.mapsLink) data.mapsLink = l.mapsLink;
-    if (match.lat == null || match.lng == null) Object.assign(data, { lat: l.lat, lng: l.lng });
+    if (!match.mapsLink && l.mapsLink) data.mapsLink = l.mapsLink;
+    if ((match.lat == null || match.lng == null) && l.lat != null) Object.assign(data, { lat: l.lat, lng: l.lng });
     console.log(`= ${l.en}  →  existing "${match.name}" (${match.status})  ${Object.keys(data).join(", ") || "nothing to add"}`);
     if (!DRY && Object.keys(data).length) {
       await payload.update({
@@ -127,17 +159,21 @@ for (const l of leads) {
     collection: "businesses",
     locale: "en",
     data: {
-      name: l.en,
+      name: tidyName(l.en),
       category: category!,
-      lat: l.lat,
-      lng: l.lng,
+      lat: l.lat ?? undefined,
+      lng: l.lng ?? undefined,
+      ...(l.area ? { area: areaId.get(l.area) } : {}),
       landmark: l.landmarkEn ?? undefined,
-      mapsLink: l.mapsLink,
+      mapsLink: l.mapsLink ?? undefined,
       status: "pending",
-      source: "admin",
+      source: l.source ?? "admin",
       claimed: false,
       featured: false,
-      adminNotes: `Found on Google Maps (${path.basename(LEADS_FILE).match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? "2026-10-26"}) as "${l.googleName}". Only the name, pin and Google link were recorded. Call or visit to confirm it is open, add phone and hours, then publish.`,
+      adminNotes:
+        l.source === "osm"
+          ? `From OpenStreetMap (${path.basename(LEADS_FILE).match(/\d{4}-\d{2}-\d{2}/)?.[0]}). Call or visit to confirm it is open, add phone and hours.`
+          : `Found on Google Maps (${path.basename(LEADS_FILE).match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? "2026-10-26"}) as "${l.googleName}". Only the name, pin and Google link were recorded.${l.lat == null ? " Google had no exact pin (generic area point): add one." : ""} Call or visit to confirm it is open, add phone and hours, then publish.`,
     },
   });
   if (l.am || l.landmarkAm) {

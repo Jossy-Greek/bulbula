@@ -6,17 +6,18 @@ import Footer from "@/components/Footer";
 import SectionHeader from "@/components/SectionHeader";
 import BusinessCard from "@/components/BusinessCard";
 import CategoryIcon from "@/components/CategoryIcon";
-import MapLoader from "@/components/MapLoader";
 import HeroSearch from "@/components/HeroSearch";
 import LatestReviews from "@/components/LatestReviews";
 import { getContent, isLocale } from "@/data/content";
-import { getCategories, getListings, getSiteSettings, googleMapsUrl, toCard } from "@/lib/directory";
+import { getAreas, getCategories, getListings, getSiteSettings, toCard } from "@/lib/directory";
 import { SITE_URL, brand } from "@/lib/seo";
 import { site } from "@/data/site";
 import { localeHref } from "@/lib/href";
 import { getLatestReviews } from "@/lib/reviews";
 import { getProof, shown } from "@/lib/proof";
 import OwnerProof from "@/components/OwnerProof";
+import AreaPicker from "@/components/AreaPicker";
+import InstallButton from "@/components/InstallButton";
 
 // Admin edits refresh this at once (lib/revalidate.ts); the daily refresh is only a fallback,
 // kept long so the database (billed while awake) can sleep between edits.
@@ -28,6 +29,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const c = getContent(locale);
   const listings = await getListings(locale);
   const categories = await getCategories(locale, listings);
+  const areas = (await getAreas(locale, listings)).filter((a) => a.count > 0);
   const latestReviews = await getLatestReviews(locale);
   const { android } = await getSiteSettings();
   const proof = await getProof();
@@ -39,9 +41,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     { n: shown(proof, "views"), label: c.proof.views },
   ].filter((x): x is { n: number; label: string } => x.n != null);
   const withCount = categories.filter((x) => x.count > 0);
-  const points = listings
-    .filter((l) => l.lat != null && l.lng != null)
-    .map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, group: l.category.group, claimed: l.claimed, lat: l.lat!, lng: l.lng!, mapsUrl: googleMapsUrl(l) }));
   // Paid places get their own labelled row (up to six), and aren't repeated below it.
   const featured = listings.filter((l) => l.featured).slice(0, 6);
   const showcase = pickShowcase(listings.filter((l) => !featured.includes(l)));
@@ -65,7 +64,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         alternateName: site.nameAm,
         url: SITE_URL,
         logo: `${SITE_URL}/icon-512.png`,
-        areaServed: site.areaEn,
+        areaServed: areas.map((a) => ({ "@type": "Place", name: `${a.name}, Addis Ababa` })),
         sameAs: [site.operator.telegram],
       },
     ],
@@ -76,37 +75,23 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Nav c={c} />
       <section className="ripples relative z-10 overflow-x-clip bg-river text-white">
-        <div className="container-x relative pb-14 pt-[calc(72px+4rem)] sm:pb-20 lg:pt-[calc(72px+5.5rem)]">
+        <div className="container-x relative grid gap-x-14 pb-14 pt-[calc(72px+4rem)] sm:pb-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:pt-[calc(72px+5.5rem)]">
+          <div className="min-w-0">
           <p className="eyebrow eyebrow-on-dark rise rise-1">{c.hero.eyebrow}</p>
           <h1 className="font-display rise rise-2 mt-5 max-w-3xl text-[2.6rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[68px]">{c.hero.title}</h1>
           <p className="rise rise-3 mt-5 max-w-xl text-[17px] leading-relaxed text-white/80">{c.hero.body}</p>
 
-          <div className="rise rise-4 relative z-30 mt-9">
+
+          <div className="rise rise-3 relative z-30 mt-8">
             <HeroSearch
               locale={locale}
               ui={c.ui}
               categories={withCount.map((x) => ({ slug: x.slug, name: x.name, icon: x.icon, count: x.count }))}
-              places={listings.map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, icon: l.category.icon }))}
+              places={listings.map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, icon: l.category.icon, area: l.area?.slug }))}
+              areas={areas.map((a) => ({ slug: a.slug, name: a.name }))}
+              t={{ searchIn: c.areasSection.searchIn, everywhere: c.areasSection.everywhere }}
             />
           </div>
-
-          <ul className="rise rise-4 -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-            {withCount
-              .filter((x) => x.group === "business")
-              .slice(0, 5)
-              .map((x) => (
-                <li key={x.slug} className="flex-none">
-                  <Link
-                    href={`${localeHref(locale, "/businesses")}?c=${x.slug}`}
-                    prefetch={false}
-                    className="chip chip-dark"
-                  >
-                    <CategoryIcon name={x.icon} className="h-4 w-4 text-marigold" /> {x.name}
-                  </Link>
-                </li>
-              ))}
-          </ul>
-
           <dl className="rise rise-4 mt-10 flex flex-wrap gap-x-10 gap-y-4">
             <div className="flex flex-col-reverse">
               <dt className="text-sm text-white/65">{c.hero.stats.businesses}</dt>
@@ -123,10 +108,21 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               </div>
             ))}
           </dl>
+          </div>
+          {/* Then the areas, big: pick one to see the businesses inside it. Remembered for next time. */}
+          <div className="rise rise-4 mt-10 lg:mt-0">
+            <AreaPicker
+              areas={areas.map((a) => ({ slug: a.slug, name: a.name, subCity: a.subCity, count: a.count, lat: a.lat, lng: a.lng }))}
+              locale={locale}
+              t={c.areasSection}
+              ui={{ locating: c.ui.locating, noLocation: c.ui.noLocation }}
+            />
+          </div>
+
         </div>
       </section>
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className="py-14 sm:py-20">
           <div className="container-x">
             <SectionHeader eyebrow={c.categoriesSection.eyebrow} title={c.categoriesSection.title} locale={locale} />
@@ -140,7 +136,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                     {list.map((x) => (
                       <li key={x.slug}>
                         <Link
-                          href={`${localeHref(locale, "/businesses")}?c=${x.slug}`}
+                          href={localeHref(locale, `/businesses/${x.slug}`)}
                           prefetch={false}
                           className="tile group flex h-full flex-col gap-3 p-4"
                         >
@@ -156,15 +152,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 </div>
               );
             })}
-          </div>
-        </section>
-
-        <section className="border-y border-border bg-raised py-14 sm:py-20">
-          <div className="container-x">
-            <SectionHeader eyebrow={c.mapSection.eyebrow} title={c.mapSection.title} locale={locale} />
-            <p className="-mt-4 mb-6 text-muted">{c.mapSection.body}</p>
-            <MapLoader points={points} locale={locale} detailsLabel={c.ui.details} mapsLabel={c.ui.openInMaps} />
-            <p className="mt-2 text-xs text-muted">{c.ui.osmCredit}</p>
           </div>
         </section>
 
@@ -215,6 +202,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                   {c.appBand.note}
                   {android.versionName ? ` · ${android.versionName}` : ""}
                 </span>
+                <InstallButton t={c.appBand.install} />
               </div>
             </div>
           </section>

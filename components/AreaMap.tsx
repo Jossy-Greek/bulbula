@@ -17,6 +17,8 @@ export type MapPoint = {
   lng: number;
   /** Google Maps link for the place (see googleMapsUrl). */
   mapsUrl: string;
+  /** Area slug: the first view keeps each area's core in frame. */
+  area?: string | null;
 };
 
 function pin(p: MapPoint, active: boolean) {
@@ -35,7 +37,14 @@ const CORE_KM = 1.5;
 function fitTo(map: L.Map, points: MapPoint[]) {
   if (!points.length) return;
   if (points.length === 1) return void map.setView([points[0].lat, points[0].lng], 16);
-  map.fitBounds(L.latLngBounds(core(points).map((p) => [p.lat, p.lng])), { padding: [36, 36], maxZoom: 16 });
+  map.fitBounds(L.latLngBounds(cores(points).map((p) => [p.lat, p.lng])), { padding: [36, 36], maxZoom: 16 });
+}
+
+/** The core of each area: with several areas on the map, every one stays in the first view. */
+function cores(points: MapPoint[]) {
+  const byArea = new Map<string, MapPoint[]>();
+  for (const p of points) byArea.set(p.area ?? "", [...(byArea.get(p.area ?? "") ?? []), p]);
+  return [...byArea.values()].flatMap(core);
 }
 
 /** With many pins, the ones near the median: a few far places (2–3 km out) made the map zoom out over the airport. */

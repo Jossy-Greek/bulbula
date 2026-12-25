@@ -44,8 +44,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/b/[slug]
     l.description && !l.generated
       ? l.description
       : locale === "am"
-        ? `${l.name} (${l.category.name})፣ ${placeLine(where, locale)}።${l.phone ? ` ስልክ ${l.phone}።` : ""}${l.hours ? ` ${l.hours}።` : ""} አቅጣጫና ግምገማዎች በቡልቡላ ማውጫ።`
-        : `${l.name} (${l.category.name}), ${placeLine(where, locale)}.${l.phone ? ` Call ${l.phone}.` : ""}${l.hours ? ` ${l.hours}.` : ""} Directions and reviews on Bulbula Directory.`,
+        ? `${l.name} (${l.category.name})፣ ${placeLine(where, locale, l.area?.name)}።${l.phone ? ` ስልክ ${l.phone}።` : ""}${l.hours ? ` ${l.hours}።` : ""} አቅጣጫና ግምገማዎች በአዲስ አበባ ማውጫ።`
+        : `${l.name} (${l.category.name}), ${placeLine(where, locale, l.area?.name)}.${l.phone ? ` Call ${l.phone}.` : ""}${l.hours ? ` ${l.hours}.` : ""} Directions and reviews on Addis Ababa Directory.`,
   );
   const title = `${l.name} — ${l.category.name}`;
   return { title, description, alternates: alternates(locale, `/b/${l.slug}`), openGraph: { title, description, type: "website" } };
@@ -85,7 +85,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
     name: l.name,
     url: `${siteUrl}/${locale}/b/${l.slug}`,
     ...(l.description && !l.generated ? { description: l.description } : {}),
-    address: { "@type": "PostalAddress", streetAddress: l.address ?? l.landmark ?? undefined, addressLocality: "Bole Bulbula, Addis Ababa", addressCountry: "ET" },
+    address: { "@type": "PostalAddress", streetAddress: l.address ?? l.landmark ?? undefined, addressLocality: l.area ? `${l.area.name}, Addis Ababa` : "Addis Ababa", addressCountry: "ET" },
     ...(here ? { geo: { "@type": "GeoCoordinates", latitude: here.lat, longitude: here.lng } } : {}),
     ...(l.phone ? { telephone: l.phone } : {}),
     ...(l.photo ? { image: l.photo.url } : {}),
@@ -155,9 +155,6 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
                 <Globe className="h-4 w-4" aria-hidden="true" /> {c.ui.website}
               </a>
             ) : null}
-            <a href={maps} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-              <MapIcon className="h-4 w-4" aria-hidden="true" /> {c.ui.openInMaps}
-            </a>
             <a href={directionsUrl(l)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
               <Navigation className="h-4 w-4" aria-hidden="true" /> {c.ui.directions}
             </a>
@@ -165,7 +162,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
         </div>
       </section>
 
-      <main className="py-10 sm:py-14">
+      <main id="main" tabIndex={-1} className="py-10 sm:py-14">
         <div className="container-x grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             {l.photo ? (
@@ -216,7 +213,7 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
           <aside className="space-y-6 lg:col-span-5">
             {/* Each row: one div holding its dt and dd (the only nesting <dl> allows); the icon sits in the dt. */}
             <dl className="divide-y divide-border card">
-              {l.landmark || l.address ? (
+              {l.landmark || l.address || l.area ? (
                 <div className="relative min-w-0 p-5 pl-13">
                   <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
                     <MapPin className="absolute left-5 top-5.5 h-5 w-5 text-teal" aria-hidden="true" />
@@ -226,6 +223,14 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
                     {l.landmark}
                     {l.landmark && l.address ? <br /> : null}
                     {l.address}
+                    {l.area ? (
+                      <span className="mt-1 block text-sm text-muted">
+                        <Link href={`${localeHref(locale, "/businesses")}?a=${l.area.slug}`} prefetch={false} className="underline-offset-2 hover:text-river hover:underline">
+                          {l.area.name}
+                        </Link>
+                        {locale === "am" ? "፣ አዲስ አበባ" : ", Addis Ababa"}
+                      </span>
+                    ) : null}
                   </dd>
                 </div>
               ) : null}
@@ -307,10 +312,10 @@ export default async function BusinessPage({ params }: PageProps<"/[locale]/b/[s
                     </dd>
                   ) : null}
                   {socials.length ? (
-                    <dd className="mt-2 flex gap-2">
+                    <dd className="mt-2 flex flex-wrap gap-2">
                       {socials.map(([p, u]) => (
-                        <a key={p} href={externalUrl(u)} target="_blank" rel="noopener noreferrer" aria-label={p} className="chip h-11 w-11 justify-center rounded-2xl px-0">
-                          <SocialIcon platform={p} className="h-4 w-4" />
+                        <a key={p} href={externalUrl(u)} target="_blank" rel="noopener noreferrer" className="chip h-11 rounded-2xl">
+                          <SocialIcon platform={p} className="h-4 w-4" /> {p}
                         </a>
                       ))}
                     </dd>

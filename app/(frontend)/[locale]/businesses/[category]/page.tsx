@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import BusinessCard from "@/components/BusinessCard";
 import CategoryLinks from "@/components/CategoryLinks";
-import { SITE_URL, alternates } from "@/lib/seo";
+import { SITE_URL, alternates, ogImages } from "@/lib/seo";
 import { localeHref } from "@/lib/href";
 import { getContent, isLocale, locales } from "@/data/content";
 import { getCategories, getListings, toCard } from "@/lib/directory";
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/business
   const fill = (s: string) => s.replace("{c}", d.category.name).replace("{n}", String(d.places.length));
   const title = fill(t.title);
   const description = fill(t.description);
-  return { title, description, alternates: alternates(d.locale, `/businesses/${d.category.slug}`), openGraph: { title, description } };
+  return { title, description, alternates: alternates(d.locale, `/businesses/${d.category.slug}`), openGraph: { images: ogImages(d.locale), title, description } };
 }
 
 export default async function CategoryPage({ params }: PageProps<"/[locale]/businesses/[category]">) {
@@ -67,7 +67,7 @@ export default async function CategoryPage({ params }: PageProps<"/[locale]/busi
     <>
       <Nav c={c} />
       <PageHero eyebrow={c.listPage.eyebrow} title={fill(t.title)} intro={fill(t.intro)} />
-      <main className="py-10 sm:py-14">
+      <main id="main" tabIndex={-1} className="py-10 sm:py-14">
         <div className="container-x">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {places.map((l) => (

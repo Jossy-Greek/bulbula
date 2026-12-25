@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/data/content";
-import { getCategories, getListings } from "@/lib/directory";
+import { getAreas, getCategories, getListings } from "@/lib/directory";
 
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bulbula-directory.vercel.app";
 
@@ -12,9 +12,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const listings = await getListings("en");
   const categories = (await getCategories("en", listings)).filter((x) => x.count > 0);
   const alternates = (path: string) => ({ languages: Object.fromEntries(locales.map((l) => [l, `${site}/${l}${path}`])) });
-  const pages = ["", "/businesses", "/add", "/about", "/privacy", "/terms"];
+  const areas = (await getAreas("en", listings)).filter((a) => a.count > 0);
+  const pages = ["", "/areas", "/businesses", "/add", "/about", "/privacy", "/terms"];
   return [
     ...pages.flatMap((p) => locales.map((l) => ({ url: `${site}/${l}${p}`, changeFrequency: "daily" as const, priority: p === "" ? 1 : 0.7, alternates: alternates(p) }))),
+    ...areas.flatMap((a) =>
+      locales.map((l) => ({ url: `${site}/${l}/areas/${a.slug}`, changeFrequency: "daily" as const, priority: 0.9, alternates: alternates(`/areas/${a.slug}`) })),
+    ),
+    // "Pharmacies in Tulu Dimtu": each area's categories that have places.
+    ...areas.flatMap((a) =>
+      [...new Set(listings.filter((b) => b.area?.slug === a.slug).map((b) => b.category.slug))].flatMap((cat) =>
+        locales.map((l) => ({ url: `${site}/${l}/areas/${a.slug}/${cat}`, changeFrequency: "daily" as const, priority: 0.8, alternates: alternates(`/areas/${a.slug}/${cat}`) })),
+      ),
+    ),
     ...categories.flatMap((x) =>
       locales.map((l) => ({ url: `${site}/${l}/businesses/${x.slug}`, changeFrequency: "daily" as const, priority: 0.8, alternates: alternates(`/businesses/${x.slug}`) })),
     ),

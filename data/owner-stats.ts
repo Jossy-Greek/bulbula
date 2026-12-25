@@ -36,7 +36,7 @@ export const ownerStats: Record<Locale, OwnerStatsText> = {
     eyebrow: "Your stats · last 30 days",
     featuredUntil: "Featured until {d}",
     featuredOn: "Featured",
-    intro: "What people did with your listing on Bulbula Directory and its apps. Updated a few times a day.",
+    intro: "What people did with your listing on Addis Ababa Directory and its apps. Updated a few times a day.",
     cards: { visits: "Visits to your page", calls: "Calls", directions: "Directions", links: "Website & social taps" },
     hints: {
       visits: "People who opened your page",
@@ -69,13 +69,13 @@ export const ownerStats: Record<Locale, OwnerStatsText> = {
     private:
       "Anyone with this link can see these numbers, so share it only with your team. If it went further, ask us and we'll make a new link; the old one stops working.",
     howTitle: "How we count",
-    how: "A visit counts each person once a day. Taps are counted from the website and the Bulbula apps. We never collect visitors' names or phone numbers.",
+    how: "A visit counts each person once a day. Taps are counted from the website and the Addis Ababa Directory apps. We never collect visitors' names or phone numbers.",
   },
   am: {
     eyebrow: "የእርስዎ ቁጥሮች · ያለፉት 30 ቀናት",
     featuredUntil: "እስከ {d} ተለይቶ የቀረበ",
     featuredOn: "ተለይቶ የቀረበ",
-    intro: "ሰዎች በቡልቡላ ማውጫ ድረ-ገጽና መተግበሪያዎች ላይ በገጽዎ ምን እንዳደረጉ። በቀን ጥቂት ጊዜ ይታደሳል።",
+    intro: "ሰዎች በአዲስ አበባ ማውጫ ድረ-ገጽና መተግበሪያዎች ላይ በገጽዎ ምን እንዳደረጉ። በቀን ጥቂት ጊዜ ይታደሳል።",
     cards: { visits: "ገጽዎን የጎበኙ", calls: "ጥሪዎች", directions: "አቅጣጫ የጠየቁ", links: "ድረ-ገጽና ማኅበራዊ ሚዲያ" },
     hints: {
       visits: "ገጽዎን የከፈቱ ሰዎች",
@@ -107,6 +107,6 @@ export const ownerStats: Record<Locale, OwnerStatsText> = {
     privateTitle: "ይህ ገጽ የግል ነው",
     private: "ይህ ሊንክ ያለው ማንኛውም ሰው እነዚህን ቁጥሮች ማየት ይችላል፤ ስለዚህ ለቡድንዎ ብቻ ያጋሩት። ከዚያ አልፎ ከተሰራጨ ይንገሩን፤ አዲስ ሊንክ እንሠራለን፣ የድሮው መሥራት ያቆማል።",
     howTitle: "እንዴት እንቆጥራለን",
-    how: "አንድ ሰው በቀን አንድ ጊዜ ብቻ ይቆጠራል። ንክኪዎቹ ከድረ-ገጹና ከቡልቡላ መተግበሪያዎች ይቆጠራሉ። የጎብኚዎችን ስም ወይም ስልክ ቁጥር በጭራሽ አንሰበስብም።",
+    how: "አንድ ሰው በቀን አንድ ጊዜ ብቻ ይቆጠራል። ንክኪዎቹ ከድረ-ገጹና ከየአዲስ አበባ ማውጫ መተግበሪያዎች ይቆጠራሉ። የጎብኚዎችን ስም ወይም ስልክ ቁጥር በጭራሽ አንሰበስብም።",
   },
 };

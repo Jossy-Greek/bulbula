@@ -34,6 +34,16 @@ export const SiteSettings: GlobalConfig = {
           label: "Latest version code",
           admin: { description: "versionCode in android/app/build.gradle.kts, e.g. 2." },
         },
+        {
+          name: "minVersionCode",
+          type: "number",
+          min: 1,
+          label: "Oldest version allowed",
+          admin: {
+            description:
+              "Optional. Phones on an older version code can't use the app until they update (a full screen with the download button). Leave empty to only suggest updates.",
+          },
+        },
         { name: "latestVersionName", type: "text", label: "Latest version name", admin: { description: "What people see, e.g. 1.1." } },
         {
           name: "downloadUrl",

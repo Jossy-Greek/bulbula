@@ -7,7 +7,8 @@
  *   (ሀ/ሐ/ኀ and ሃ/ሓ/ኃ, ሰ/ሠ, አ/ዐ/ኣ/ዓ, ጸ/ፀ), so "መድሐኒት" finds "መድኃኒት";
  * - apostrophes are dropped, so "kaldis" finds "Kaldi's";
  * - everyday words are expanded across English and Amharic
- *   ("pharmacy" also finds ፋርማሲ and መድኃኒት; "coffee" finds cafés).
+ *   ("pharmacy" also finds ፋርማሲ and መድኃኒት; "coffee" finds cafés);
+ * - "ph" and "f" are one sound, so "farmacy" finds "pharmacy"; dishes find restaurants ("injera").
  */
 
 // Each Ethiopic consonant has 8 forms in consecutive code points.
@@ -29,14 +30,14 @@ export function normalize(s: string) {
     if ((n >= 0x1200 && n < 0x1208) || (n >= 0x12a0 && n < 0x12a8)) n = (n & ~7) | (n % 8 === 3 ? 0 : n % 8);
     out += String.fromCodePoint(n);
   }
-  return out.replace(/['’`]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return out.replace(/['’`]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/ph/g, "f").trim();
 }
 
 /** Groups of words that mean the same thing for searching. */
 const SYNONYMS: string[][] = [
   ["pharmacy", "pharma", "drug", "medicine", "ፋርማሲ", "መድኃኒት", "መድሃኒት"],
-  ["cafe", "café", "coffee", "ካፌ", "ቡና"],
-  ["restaurant", "food", "eat", "burger", "pizza", "ምግብ", "ሬስቶራንት"],
+  ["cafe", "café", "coffee", "macchiato", "juice", "ካፌ", "ቡና", "ጁስ", "ማኪያቶ"],
+  ["restaurant", "food", "eat", "burger", "pizza", "injera", "tibs", "kitfo", "shiro", "firfir", "breakfast", "lunch", "dinner", "ምግብ", "ሬስቶራንት", "እንጀራ", "ጥብስ", "ክትፎ", "ሽሮ", "ፍርፍር"],
   ["bakery", "bread", "cake", "pastry", "ዳቦ", "ኬክ"],
   ["bank", "atm", "microfinance", "ባንክ"],
   ["salon", "beauty", "barber", "hair", "nail", "spa", "ሳሎን", "ውበት", "ፀጉር"],

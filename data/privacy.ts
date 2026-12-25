@@ -14,13 +14,13 @@ const email = site.operator.email;
 
 const en: Privacy = {
   title: "Privacy policy",
-  intro: "What Bulbula Directory (the website and the Android app) collects, why, and what you can ask us to do with it.",
+  intro: "What Addis Ababa Directory (the website and the Android app) collects, why, and what you can ask us to do with it.",
   updated: "Last updated",
   sections: [
     {
       title: "Who we are",
       body: [
-        `Bulbula Directory is a free guide to businesses and places in Bole Bulbula, Addis Ababa, run by ${site.operator.name} in Addis Ababa, Ethiopia. For anything about your data, write to ${email}.`,
+        `Addis Ababa Directory is a free guide to businesses and places in neighbourhoods of Addis Ababa, run by ${site.operator.name} in Addis Ababa, Ethiopia. For anything about your data, write to ${email}.`,
       ],
     },
     {
@@ -76,7 +76,7 @@ const en: Privacy = {
     {
       title: "How long we keep it",
       body: [
-        "Published reviews, listings and photos stay while the listing is on Bulbula. Submissions we don't publish, corrections and contact details are kept only as long as we need them to review and follow up. Visit and search records contain no names or internet addresses and are kept for statistics. Signed-in progress is kept until you delete it in the app or ask us to.",
+        "Published reviews, listings and photos stay while the listing is on Addis Ababa Directory. Submissions we don't publish, corrections and contact details are kept only as long as we need them to review and follow up. Visit and search records contain no names or internet addresses and are kept for statistics. Signed-in progress is kept until you delete it in the app or ask us to.",
       ],
     },
     {
@@ -87,7 +87,7 @@ const en: Privacy = {
     },
     {
       title: "Children",
-      body: ["Bulbula is meant for adults and isn't directed at children under 13. If you believe a child has sent us information, write to us and we will delete it."],
+      body: ["Addis Ababa Directory is meant for adults and isn't directed at children under 13. If you believe a child has sent us information, write to us and we will delete it."],
     },
     {
       title: "Security and changes",
@@ -100,13 +100,13 @@ const en: Privacy = {
 
 const am: Privacy = {
   title: "የግላዊነት ፖሊሲ",
-  intro: "ቡልቡላ ማውጫ (ድረ-ገጹና የአንድሮይድ መተግበሪያው) የሚሰበስበው፣ ለምን እንደሆነ እና እንድናደርግልዎ መጠየቅ የሚችሉት።",
+  intro: "የአዲስ አበባ ማውጫ (ድረ-ገጹና የአንድሮይድ መተግበሪያው) የሚሰበስበው፣ ለምን እንደሆነ እና እንድናደርግልዎ መጠየቅ የሚችሉት።",
   updated: "ለመጨረሻ ጊዜ የተሻሻለው",
   sections: [
     {
       title: "እኛ ማን ነን",
       body: [
-        `ቡልቡላ ማውጫ በቦሌ ቡልቡላ፣ አዲስ አበባ ያሉ ንግዶችንና ቦታዎችን የሚያሳይ ነፃ መመሪያ ሲሆን በአዲስ አበባ፣ ኢትዮጵያ በ${site.operator.name} ይመራል። ስለ መረጃዎ ለማንኛውም ጥያቄ ወደ ${email} ይጻፉ።`,
+        `የአዲስ አበባ ማውጫ በአዲስ አበባ አካባቢዎች ያሉ ንግዶችንና ቦታዎችን የሚያሳይ ነፃ መመሪያ ሲሆን በአዲስ አበባ፣ ኢትዮጵያ በ${site.operator.name} ይመራል። ስለ መረጃዎ ለማንኛውም ጥያቄ ወደ ${email} ይጻፉ።`,
       ],
     },
     {
@@ -162,7 +162,7 @@ const am: Privacy = {
     {
       title: "ለምን ያህል ጊዜ እናስቀምጣለን",
       body: [
-        "የታተሙ ግምገማዎች፣ ዝርዝሮችና ፎቶዎች ዝርዝሩ በቡልቡላ ላይ እስካለ ድረስ ይቀራሉ። ያላተምናቸው ማስገቢያዎች፣ እርማቶችና የዕውቂያ መረጃዎች የሚቀመጡት ለመገምገምና ለመከታተል እስከሚያስፈልጉን ድረስ ብቻ ነው። የጉብኝትና የፍለጋ መዝገቦች ስም ወይም የኢንተርኔት አድራሻ የላቸውም፤ ለስታቲስቲክስ ይቀመጣሉ። በGoogle የገቡበት እድገት በመተግበሪያው ውስጥ እስኪሰርዙት ወይም እንድንሰርዘው እስኪጠይቁ ድረስ ይቀመጣል።",
+        "የታተሙ ግምገማዎች፣ ዝርዝሮችና ፎቶዎች ዝርዝሩ በአዲስ አበባ ማውጫ ላይ እስካለ ድረስ ይቀራሉ። ያላተምናቸው ማስገቢያዎች፣ እርማቶችና የዕውቂያ መረጃዎች የሚቀመጡት ለመገምገምና ለመከታተል እስከሚያስፈልጉን ድረስ ብቻ ነው። የጉብኝትና የፍለጋ መዝገቦች ስም ወይም የኢንተርኔት አድራሻ የላቸውም፤ ለስታቲስቲክስ ይቀመጣሉ። በGoogle የገቡበት እድገት በመተግበሪያው ውስጥ እስኪሰርዙት ወይም እንድንሰርዘው እስኪጠይቁ ድረስ ይቀመጣል።",
       ],
     },
     {
@@ -173,7 +173,7 @@ const am: Privacy = {
     },
     {
       title: "ልጆች",
-      body: ["ቡልቡላ ለአዋቂዎች የተዘጋጀ ሲሆን ከ13 ዓመት በታች ለሆኑ ልጆች የታለመ አይደለም። አንድ ልጅ መረጃ ልኮልናል ብለው ካመኑ ይጻፉልን፤ እንሰርዘዋለን።"],
+      body: ["የአዲስ አበባ ማውጫ ለአዋቂዎች የተዘጋጀ ሲሆን ከ13 ዓመት በታች ለሆኑ ልጆች የታለመ አይደለም። አንድ ልጅ መረጃ ልኮልናል ብለው ካመኑ ይጻፉልን፤ እንሰርዘዋለን።"],
     },
     {
       title: "ደህንነትና ለውጦች",

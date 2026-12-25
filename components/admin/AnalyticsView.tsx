@@ -93,7 +93,7 @@ export default async function AnalyticsView({ initPageResult, params, searchPara
       <div className="an gutter--left gutter--right">
         <header className="an-head">
           <div>
-            <p className="bb-hero__eyebrow an-eyebrow">Bulbula Directory</p>
+            <p className="bb-hero__eyebrow an-eyebrow">Addis Ababa Directory</p>
             <h1>Analytics</h1>
             <p className="an-sub">
               <span className="an-live">

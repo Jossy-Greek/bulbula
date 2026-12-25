@@ -11,7 +11,7 @@ export default function Wordmark({ locale, dark = false }: { locale: Locale; dar
         <span className={`font-display text-[17px] font-extrabold tracking-tight ${dark ? "text-white" : "text-river"}`}>
           {locale === "am" ? site.nameAm : site.nameEn}
         </span>
-        <span className={`text-[11.5px] font-medium ${dark ? "text-marigold-soft" : "text-teal-text"}`}>{locale === "am" ? site.areaAm : site.areaEn}</span>
+        <span className={`text-[11.5px] font-medium ${dark ? "text-marigold-soft" : "text-teal-text"}`}>{locale === "am" ? site.taglineAm : site.taglineEn}</span>
       </span>
     </span>
   );

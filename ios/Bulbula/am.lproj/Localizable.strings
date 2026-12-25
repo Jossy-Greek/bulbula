@@ -2,6 +2,7 @@
 "Bulbula" = "ቡልቡላ";
 "Search" = "ፈልግ";
 "All" = "ሁሉም";
+"All areas" = "ሁሉም አካባቢዎች";
 "Open now" = "አሁን ክፍት";
 "Open 24 hours" = "24 ሰዓት ክፍት";
 "Closed" = "ዝግ";
@@ -44,7 +45,7 @@
 "Phone" = "ስልክ";
 "Second phone" = "ሁለተኛ ስልክ";
 "Hours" = "የስራ ሰዓት";
-"Where in Bulbula?" = "በቡልቡላ የት?";
+"Where is it?" = "የት ነው?";
 "Use my location" = "አካባቢዬን ተጠቀም";
 "Analytics" = "ትንታኔ";
 "%lld days" = "%lld ቀናት";

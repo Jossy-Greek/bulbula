@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 /** "Add to home screen": opens like an app, in the brand colours. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Bulbula Directory",
-    short_name: "Bulbula",
-    description: "Businesses, services and community places in Bole Bulbula, Addis Ababa.",
+    name: "Addis Ababa Directory",
+    short_name: "Addis Directory",
+    description: "Businesses, services and community places in Bole Bulbula, Tulu Dimtu, Summit and more of Addis Ababa.",
     start_url: "/en",
     scope: "/",
     display: "standalone",

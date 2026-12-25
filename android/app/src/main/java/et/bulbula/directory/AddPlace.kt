@@ -84,12 +84,14 @@ import kotlinx.coroutines.launch
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
-fun AddPlaceScreen(categories: List<Category>, onBack: () -> Unit) {
+fun AddPlaceScreen(categories: List<Category>, areas: List<Area> = emptyList(), defaultArea: String? = null, onBack: () -> Unit) {
     val progress = LocalProgress.current
     val colors = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
     var name by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
+    // Preselect the area the Search tab shows, or the only area there is.
+    var area by rememberSaveable { mutableStateOf(defaultArea ?: areas.singleOrNull()?.slug) }
     var phone by rememberSaveable { mutableStateOf("") }
     var landmark by rememberSaveable { mutableStateOf("") }
     var hours by rememberSaveable { mutableStateOf("") }
@@ -113,14 +115,14 @@ fun AddPlaceScreen(categories: List<Category>, onBack: () -> Unit) {
     var pointsLater by rememberSaveable { mutableStateOf(false) }
     // A customer's tip doesn't need their phone; owners and staff are called to confirm.
     val phoneNeeded = relationship != "customer"
-    val ready = name.isNotBlank() && category != null && phone.isNotBlank() && yourName.isNotBlank() && (yourPhone.isNotBlank() || !phoneNeeded) && consent
+    val ready = name.isNotBlank() && category != null && (areas.size < 2 || area != null) && phone.isNotBlank() && yourName.isNotBlank() && (yourPhone.isNotBlank() || !phoneNeeded) && consent
 
     fun submit() {
         sending = true
         error = null
         scope.launch {
             val image = photo?.let { PlacePhoto.base64(it) }
-            val result = sendPlace(NewPlace(name.trim(), category!!, phone.trim(), landmark.trim(), hours.trim(), about.trim(), yourName.trim(), yourPhone.trim(), relationship, image), progress.cloudCode)
+            val result = sendPlace(NewPlace(name.trim(), category!!, phone.trim(), landmark.trim(), hours.trim(), about.trim(), yourName.trim(), yourPhone.trim(), relationship, image, area), progress.cloudCode)
             sending = false
             if (result == null) {
                 sent = true
@@ -151,6 +153,12 @@ fun AddPlaceScreen(categories: List<Category>, onBack: () -> Unit) {
                         categories.forEach { c -> CategoryChip(c, c.slug == category) { category = c.slug } }
                     }
                     Input(phone, { phone = it }, stringResource(R.string.phone), keyboard = KeyboardType.Phone)
+                    if (areas.size > 1) {
+                        Text(stringResource(R.string.area), style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            areas.forEach { a -> AreaChip(a.name, a.slug == area) { area = a.slug } }
+                        }
+                    }
                     Input(landmark, { landmark = it }, stringResource(R.string.landmark), hint = stringResource(R.string.landmark_hint))
                     Input(hours, { hours = it }, stringResource(R.string.hours_optional), hint = stringResource(R.string.hours_hint))
                     Input(about, { about = it }, stringResource(R.string.about_optional), single = false)
@@ -265,6 +273,23 @@ private fun Input(value: String, onChange: (String) -> Unit, label: String, hint
         shape = RoundedCornerShape(14.dp),
         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.primary, unfocusedBorderColor = colors.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun AreaChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Text(
+        label,
+        color = if (selected) colors.onPrimary else colors.onSurface,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(if (selected) colors.primary else colors.surface)
+            .border(1.dp, if (selected) colors.primary else colors.outlineVariant, CircleShape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 9.dp),
     )
 }
 
