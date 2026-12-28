@@ -116,7 +116,7 @@ export default async function DirectoryDashboard({ payload, user }: { payload: P
   const now = new Date();
   const weekAgo = new Date(now.getTime() - 7 * DAY).toISOString();
   const [all, cats, waiting, views] = await Promise.all([
-    payload.find({ collection: "businesses", locale: "en", limit: 2000, depth: 1, sort: "-createdAt" }),
+    payload.find({ collection: "businesses", locale: "en", pagination: false, depth: 1, sort: "-createdAt" }),
     payload.find({ collection: "categories", locale: "en", limit: 100, depth: 0, sort: "order" }),
     payload.find({ collection: "reviews", where: { status: { equals: "pending" } }, limit: 100, depth: 0, sort: "createdAt" }),
     payload

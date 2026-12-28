@@ -56,7 +56,7 @@ const TUKIYA_LINKS: Record<string, string> = {
 };
 
 const STOP = new Set(
-  "the and bole bulbula bulbulla bank branch bakery pastry pharmacy pharma coffee cafe restaurant bar salon beauty spa center centre clinic dental dentist speciality specialty medium shop supermarket market mart school academy health gym fitness addis ababa ethiopia mazoria mazoriya mazorya mariam medhanialem condominium tulu dimtu tuludimtu tullu akaki kaliti house home juice church chapel catholic orthodox evangelical mosque masjid monastery summit sumit semit fiyel pepsi safari noc meter goro cmc".split(" "),
+  "the and bole bulbula bulbulla bank branch bakery pastry pharmacy pharma coffee cafe restaurant bar salon beauty spa center centre clinic dental dentist speciality specialty medium shop supermarket market mart school academy health gym fitness addis ababa ethiopia mazoria mazoriya mazorya mariam medhanialem condominium tulu dimtu tuludimtu tullu akaki kaliti house home juice church chapel catholic orthodox evangelical mosque masjid monastery summit sumit semit fiyel pepsi safari noc meter goro cmc atlas rwanda ruwanda friendship gerji michael mikael edna mall imperial mebrat hail hayil medhane alem millennium".split(" "),
 );
 const words = (s: string) =>
   new Set(

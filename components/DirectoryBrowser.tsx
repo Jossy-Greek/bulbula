@@ -13,6 +13,7 @@ import { byName } from "@/lib/sort";
 import { readArea, saveArea } from "@/lib/area-pref";
 import { track } from "@/lib/track";
 import { matchesQuery } from "@/lib/search";
+import { useCards } from "@/lib/cards-client";
 import { metres } from "@/lib/geo";
 import { localeHref } from "@/lib/href";
 import Link from "next/link";
@@ -31,15 +32,20 @@ const chip = (on: boolean) =>
  * that shows exactly the filtered places (hovering a card lights its pin), and
  * a Map/List switch on phones. Query, area, category and "open now" live in the URL
  * (?q=&a=&c=&open=1) so a filtered view can be shared.
+ * The page sends only its first cards (`initial`); every place arrives once from /{locale}/cards.json.
  */
 export default function DirectoryBrowser({
-  listings,
+  initial,
+  total,
   categories,
   areas = [],
   c,
   fixedArea,
 }: {
-  listings: CardListing[];
+  /** The first cards of this view, in the page's HTML. */
+  initial: CardListing[];
+  /** How many places this view has in all (shown until the full list arrives). */
+  total: number;
   categories: CategoryInfo[];
   areas?: AreaInfo[];
   c: Pick<Content, "locale" | "ui">;
@@ -48,6 +54,9 @@ export default function DirectoryBrowser({
 }) {
   const router = useRouter();
   const params = useSearchParams();
+  const all = useCards(c.locale);
+  const ready = all !== null;
+  const listings = useMemo(() => (all ? (fixedArea ? all.filter((l) => l.area?.slug === fixedArea) : all) : initial), [all, fixedArea, initial]);
   const [q, setQ] = useState(params.get("q") ?? "");
   const [cat, setCat] = useState(params.get("c") ?? "");
   const [area, setArea] = useState(fixedArea ?? params.get("a") ?? "");
@@ -133,7 +142,7 @@ export default function DirectoryBrowser({
   // Category counts follow the chosen area.
   const inArea = area ? listings.filter((l) => l.area?.slug === area) : listings;
   const used = categories
-    .map((x) => ({ ...x, count: area ? inArea.filter((l) => l.category.slug === x.slug).length : x.count }))
+    .map((x) => ({ ...x, count: area && ready && !fixedArea ? inArea.filter((l) => l.category.slug === x.slug).length : x.count }))
     .filter((x) => x.count > 0);
   const shownAreas = areas.filter((x) => x.count > 0);
   const chosenArea = areas.find((x) => x.slug === area);
@@ -167,7 +176,7 @@ export default function DirectoryBrowser({
         </label>
         {/* An h2 so the cards' h3 headings follow in order (h1 → h2 → h3). */}
         <h2 className="text-sm font-semibold text-muted" aria-live="polite">
-          {shown.length === 1 ? c.ui.resultOne : c.ui.results.replace("{n}", String(shown.length))}
+          {shown.length === 1 && ready ? c.ui.resultOne : c.ui.results.replace("{n}", String(ready || filtered ? shown.length : total))}
         </h2>
       </div>
 
@@ -283,7 +292,7 @@ export default function DirectoryBrowser({
           {shown.length ? (
             <>
               <div className="mb-3 flex items-center justify-between gap-3">
-                <p className="text-sm text-muted">{c.ui.showing.replace("{n}", String(visible.length)).replace("{t}", String(shown.length))}</p>
+                <p className="text-sm text-muted">{c.ui.showing.replace("{n}", String(visible.length)).replace("{t}", String(ready || filtered ? shown.length : total))}</p>
                 {!me ? (
                   <div className="inline-flex rounded-2xl border-2 border-b-4 border-border bg-raised p-1" role="group" aria-label="Sort">
                     {(["recommended", "az"] as const).map((k) => (

@@ -87,7 +87,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               locale={locale}
               ui={c.ui}
               categories={withCount.map((x) => ({ slug: x.slug, name: x.name, icon: x.icon, count: x.count }))}
-              places={listings.map((l) => ({ slug: l.slug, name: l.name, category: l.category.name, icon: l.category.icon, area: l.area?.slug }))}
               areas={areas.map((a) => ({ slug: a.slug, name: a.name }))}
               t={{ searchIn: c.areasSection.searchIn, everywhere: c.areasSection.everywhere }}
             />

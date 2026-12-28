@@ -11,12 +11,15 @@ import { nearestArea, saveArea, useSavedArea } from "@/lib/area-pref";
 export type PickerArea = { slug: string; name: string; subCity: string | null; count: number; lat: number; lng: number };
 
 /**
- * The home page's "Choose your area": a bold button per area (two to a row on phones), the
- * remembered one marked "Your area", and "Use my location", which opens the nearest area.
+ * The home page's "Choose your area": a bold button per area, two to a row, grouped under their
+ * sub-city (Bole, Akaki Kaliti…), the remembered one marked "Your area", and "Use my location",
+ * which opens the nearest area.
  */
 export default function AreaPicker({ areas, locale, t, ui }: { areas: PickerArea[]; locale: Content["locale"]; t: Content["areasSection"]; ui: Pick<Content["ui"], "locating" | "noLocation"> }) {
   const router = useRouter();
   const saved = useSavedArea();
+  // Grouped by sub-city, in the order the admin set (Bole has most areas, so it leads).
+  const groups = [...areas.reduce((m, a) => m.set(a.subCity ?? "", [...(m.get(a.subCity ?? "") ?? []), a]), new Map<string, PickerArea[]>())];
   const [locating, setLocating] = useState<"idle" | "busy" | "failed">("idle");
   const open = (slug: string) => {
     saveArea(slug);
@@ -49,34 +52,39 @@ export default function AreaPicker({ areas, locale, t, ui }: { areas: PickerArea
           {ui.noLocation}
         </p>
       ) : null}
-      <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-1">
-        {areas.map((a) => {
-          const mine = saved === a.slug;
-          return (
-            <li key={a.slug}>
-              <Link
-                href={localeHref(locale, `/areas/${a.slug}`)}
-                prefetch={false}
-                onClick={() => saveArea(a.slug)}
-                aria-current={mine ? "true" : undefined}
-                className={`group flex h-full flex-col gap-3 rounded-[20px] border-2 border-b-[5px] p-4 backdrop-blur-sm transition-[transform,background-color,border-color] hover:-translate-y-0.5 hover:border-marigold hover:bg-white/15 active:translate-y-0 sm:flex-row sm:items-center sm:gap-4 sm:p-5 ${mine ? "border-marigold bg-white/15" : "border-white/25 bg-white/10"}`}
-              >
-                <span className="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-marigold text-river transition-transform group-hover:-rotate-6 group-hover:scale-110 sm:h-14 sm:w-14">
-                  <MapPin className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  {mine ? <span className="mb-1 inline-block rounded-full bg-marigold px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-river">{t.yourArea}</span> : null}
-                  <span className="font-display block text-xl font-extrabold leading-tight sm:text-[1.7rem]">{a.name}</span>
-                  <span className="mt-1 block text-[13px] text-white/70 sm:text-sm">
-                    {[a.subCity, a.count === 1 ? t.one : t.places.replace("{n}", String(a.count))].filter(Boolean).join(" · ")}
-                  </span>
-                </span>
-                <ArrowRight className="hidden h-6 w-6 flex-none text-marigold transition-transform group-hover:translate-x-1 sm:block rtl:rotate-180" aria-hidden="true" />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {groups.map(([sub, list]) => (
+        <section key={sub || "other"} className="mt-4" aria-label={sub || undefined}>
+          {groups.length > 1 && sub ? <h3 className="mb-2 text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">{sub}</h3> : null}
+          <ul className="grid grid-cols-2 gap-3">
+            {list.map((a) => {
+              const mine = saved === a.slug;
+              return (
+                <li key={a.slug}>
+                  <Link
+                    href={localeHref(locale, `/areas/${a.slug}`)}
+                    prefetch={false}
+                    onClick={() => saveArea(a.slug)}
+                    aria-current={mine ? "true" : undefined}
+                    className={`group flex h-full items-center gap-3 rounded-[18px] border-2 border-b-[4px] p-3 backdrop-blur-sm transition-[transform,background-color,border-color] hover:-translate-y-0.5 hover:border-marigold hover:bg-white/15 active:translate-y-0 sm:p-4 ${mine ? "border-marigold bg-white/15" : "border-white/25 bg-white/10"}`}
+                  >
+                    <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-marigold text-river transition-transform group-hover:-rotate-6 group-hover:scale-110 sm:h-12 sm:w-12">
+                      <MapPin className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      {mine ? <span className="mb-0.5 inline-block rounded-full bg-marigold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-river">{t.yourArea}</span> : null}
+                      <span className="font-display block text-base font-extrabold leading-tight sm:text-xl">{a.name}</span>
+                      <span className="mt-0.5 block text-[12px] text-white/70 sm:text-[13px]">
+                        {[groups.length > 1 ? null : a.subCity, a.count === 1 ? t.one : t.places.replace("{n}", String(a.count))].filter(Boolean).join(" · ")}
+                      </span>
+                    </span>
+                    <ArrowRight className="hidden h-5 w-5 flex-none text-marigold transition-transform group-hover:translate-x-1 sm:block rtl:rotate-180" aria-hidden="true" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
       <p className="mt-3 text-sm text-white/65">
         {t.soon.title}.{" "}
         <Link href={localeHref(locale, "/about")} className="font-semibold text-marigold underline-offset-4 hover:underline">

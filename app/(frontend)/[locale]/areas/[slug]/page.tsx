@@ -65,7 +65,8 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[s
   const c = getContent(locale);
   const t = c.areaPage;
   const f = (s: string) => fill(s, area, places.length);
-  const cards = places.map(toCard);
+  // The first cards in the HTML; the browser loads every place from /{locale}/cards.json.
+  const cards = places.slice(0, 24).map(toCard);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Place",
@@ -94,7 +95,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/areas/[s
                 </ul>
               }
             >
-              <DirectoryBrowser listings={cards} categories={categories} areas={areas} c={{ locale, ui: c.ui }} fixedArea={area.slug} />
+              <DirectoryBrowser initial={cards} total={places.length} categories={categories} areas={areas} c={{ locale, ui: c.ui }} fixedArea={area.slug} />
             </Suspense>
             <CategoryLinks locale={locale} categories={categories} title={f(t.browse)} base={`/areas/${area.slug}`} />
           </div>

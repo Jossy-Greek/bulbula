@@ -2,6 +2,7 @@ import "server-only";
 import { byName } from "@/lib/sort";
 import { cleanAddress, formatPhone } from "@/lib/format";
 import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Locale } from "@/data/content";
@@ -212,31 +213,40 @@ export const DIRECTORY_TAG = "directory";
 const cached = <A extends unknown[], R>(name: string, fn: (...args: A) => Promise<R>) =>
   unstable_cache(fn, [name], { tags: [DIRECTORY_TAG], revalidate: 86400 });
 
-/** All published listings, featured and claimed first, then by name. */
-export const getListings = cached("listings", readListings);
+/**
+ * All published listings, featured and claimed first, then by name.
+ * Next's data cache refuses entries over 2 MB, and the whole list passed that in Dec 2026 (about
+ * 2,500 places): it then silently re-read Neon on every request. So each area is cached on its
+ * own (the largest is well under 1 MB) and merged here; React's cache() reuses the result within
+ * one request.
+ */
+export const getListings = cache(async (locale: Locale): Promise<Listing[]> => {
+  const areas = await readAreaDocs(locale);
+  const parts = await Promise.all([...areas.map((a) => readAreaListings(locale, a.id)), readAreaListings(locale, null)]);
+  return parts.flat().sort(
+    // "Recommended": featured, then run by their owners, then confirmed, then reachable by phone, then by name.
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) ||
+      Number(b.claimed) - Number(a.claimed) ||
+      Number(a.unconfirmed) - Number(b.unconfirmed) ||
+      Number(Boolean(b.phone)) - Number(Boolean(a.phone)) ||
+      byName(a.name, b.name),
+  );
+});
 
-async function readListings(locale: Locale): Promise<Listing[]> {
+/** One area's published listings (areaId null: places without an area). */
+const readAreaListings = cached("listings-by-area", async (locale: Locale, areaId: number | null): Promise<Listing[]> => {
   const payload = await getPayload({ config });
   const res = await payload.find({
     collection: "businesses",
     locale,
-    where: { status: { equals: "published" } },
-    limit: 2000,
+    where: { and: [{ status: { equals: "published" } }, areaId === null ? { area: { exists: false } } : { area: { equals: areaId } }] },
+    pagination: false,
     depth: 1,
     overrideAccess: false,
   });
-  return res.docs
-    .map((b) => toListing(b as Business, locale))
-    .sort(
-      // "Recommended": featured, then run by their owners, then confirmed, then reachable by phone, then by name.
-      (a, b) =>
-        Number(b.featured) - Number(a.featured) ||
-        Number(b.claimed) - Number(a.claimed) ||
-        Number(a.unconfirmed) - Number(b.unconfirmed) ||
-        Number(Boolean(b.phone)) - Number(Boolean(a.phone)) ||
-        byName(a.name, b.name),
-    );
-}
+  return res.docs.map((b) => toListing(b as Business, locale));
+});
 
 /** Site-wide switches from the admin's Site settings. Defaults apply until it is first saved. */
 /** minVersionCode: older apps must update before they can be used (optional). */

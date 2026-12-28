@@ -31,8 +31,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -299,9 +301,27 @@ fun HomeScreen(
                     else -> {
                         if (areas.size > 1) {
                             item { SectionTitle(stringResource(R.string.choose_area), null, null, Modifier.enter(2)) }
-                            areas.forEachIndexed { i, a ->
-                                item(key = "area-${a.slug}") {
-                                    AreaCard(a, mine = a.slug == area, modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp).enter(2 + i)) { onArea(a.slug) }
+                            // Grouped under their sub-city (Bole, Akaki Kaliti…), two to a row, in the admin's order.
+                            val groups = areas.groupBy { it.subCity.orEmpty() }.toList()
+                            groups.forEachIndexed { gi, (sub, list) ->
+                                if (groups.size > 1 && sub.isNotBlank()) {
+                                    item(key = "sub-$sub") {
+                                        Text(
+                                            sub.uppercase(),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.onSurfaceVariant,
+                                            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = if (gi == 0) 0.dp else 10.dp, bottom = 2.dp).enter(2),
+                                        )
+                                    }
+                                }
+                                list.chunked(2).forEachIndexed { ri, pair ->
+                                    item(key = "area-${pair.first().slug}") {
+                                        Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp).height(IntrinsicSize.Min).enter(2 + ri), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                            pair.forEach { a -> AreaCard(a, mine = a.slug == area, showSubCity = groups.size <= 1, modifier = Modifier.weight(1f).fillMaxHeight()) { onArea(a.slug) } }
+                                            if (pair.size == 1) Spacer(Modifier.weight(1f))
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -442,10 +462,10 @@ fun PlaceCard(place: Place, now: Pair<Int, Int>, here: Pair<Double, Double>?, on
 
 /** A big, bold area button: pin, name, sub-city and how many places; "Your area" on the remembered one. */
 @Composable
-private fun AreaCard(area: Area, mine: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun AreaCard(area: Area, mine: Boolean, showSubCity: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val interaction = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(18.dp)
     Row(
         modifier
             .fillMaxWidth()
@@ -454,13 +474,13 @@ private fun AreaCard(area: Area, mine: Boolean, modifier: Modifier = Modifier, o
             .background(if (mine) Color(0xFF0E3D47) else colors.surface)
             .border(if (mine) 2.dp else 1.dp, if (mine) Marigold else colors.outlineVariant, shape)
             .clickable(interaction, indication = null, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(Marigold), Alignment.Center) {
-            Icon(painterResource(R.drawable.ic_map_pin), contentDescription = null, tint = Color(0xFF0E3D47), modifier = Modifier.size(26.dp))
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Marigold), Alignment.Center) {
+            Icon(painterResource(R.drawable.ic_map_pin), contentDescription = null, tint = Color(0xFF0E3D47), modifier = Modifier.size(21.dp))
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             if (mine) {
                 Text(
@@ -472,15 +492,14 @@ private fun AreaCard(area: Area, mine: Boolean, modifier: Modifier = Modifier, o
                 )
                 Spacer(Modifier.height(4.dp))
             }
-            Text(area.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = if (mine) Color.White else colors.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(area.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, color = if (mine) Color.White else colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 19.sp)
             Text(
-                listOfNotNull(area.subCity, pluralStringResource(R.plurals.n_places, area.count, area.count)).joinToString(" · "),
-                style = MaterialTheme.typography.bodyMedium,
+                listOfNotNull(area.subCity.takeIf { showSubCity }, pluralStringResource(R.plurals.n_places, area.count, area.count)).joinToString(" · "),
+                style = MaterialTheme.typography.bodySmall,
                 color = if (mine) Color.White.copy(alpha = 0.75f) else colors.onSurfaceVariant,
                 maxLines = 1,
             )
         }
-        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = if (mine) Marigold else colors.primary, modifier = Modifier.size(22.dp))
     }
 }
 
