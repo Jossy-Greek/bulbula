@@ -130,6 +130,10 @@ for (const l of leads) {
   const match = existing.find((b) => {
     // Places in another area are never the same place.
     if (leadArea && b.area && (typeof b.area === "object" ? b.area.id : b.area) !== leadArea) return false;
+    // Two Google listings with different place IDs are different places, however alike the names
+    // (matters when an interrupted import is run again).
+    const placeId = b.mapsLink?.match(/query_place_id=([^&]+)/)?.[1];
+    if (placeId && l.placeId) return decodeURIComponent(placeId) === l.placeId;
     if (same(b.name, l.en)) return true;
     if (b.lat == null || b.lng == null) return [...words(b.name)].some((w) => lw.has(w)) && b.status === "pending" && [...words(b.name)].length > 0;
     if (l.lat == null || l.lng == null) return false; // no pin: only an identical name matches
