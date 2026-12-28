@@ -1860,7 +1860,7 @@
  },
  {
   "cat": "shops",
-  "en": "arsema curtain tulu dimtu arisema adebabay",
+  "en": "Arsema Curtain",
   "am": null,
   "lat": 8.870939,
   "lng": 38.809552,
@@ -2614,19 +2614,6 @@
  },
  {
   "cat": "services",
-  "en": "Car wash",
-  "am": null,
-  "lat": 8.867633,
-  "lng": 38.802623,
-  "placeId": "ChIJPWSEJQB5SxYRQPROX4RuwAU",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Car%20wash&query_place_id=ChIJPWSEJQB5SxYRQPROX4RuwAU",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Car wash",
-  "area": "tulu-dimtu"
- },
- {
-  "cat": "services",
   "en": "Andualem car wash and urban agriculture",
   "am": null,
   "lat": 8.877117,
@@ -2653,7 +2640,7 @@
  },
  {
   "cat": "shops",
-  "en": "Kadisco tuludimtu distributor agent wudase",
+  "en": "Kadisco Distributor — Wudase",
   "am": null,
   "lat": 8.873456,
   "lng": 38.817636,
@@ -2744,19 +2731,6 @@
  },
  {
   "cat": "shops",
-  "en": "AWEDS GENERAL TRADING PLC",
-  "am": null,
-  "lat": 8.871551,
-  "lng": 38.812697,
-  "placeId": "ChIJwT1XhU55SxYRFcZHAE2EB0E",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=AWEDS%20GENERAL%20TRADING%20PLC&query_place_id=ChIJwT1XhU55SxYRFcZHAE2EB0E",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "AWEDS GENERAL TRADING PLC",
-  "area": "tulu-dimtu"
- },
- {
-  "cat": "shops",
   "en": "Abi stationary",
   "am": null,
   "lat": 8.873668,
@@ -2796,8 +2770,8 @@
  },
  {
   "cat": "shops",
-  "en": "ቲሸርት ቤት /T-shirts Bet /",
-  "am": "ቲሸርት ቤት /T-shirts Bet /",
+  "en": "T-shirt Bet",
+  "am": "ቲሸርት ቤት",
   "lat": 8.873895,
   "lng": 38.817527,
   "placeId": "ChIJqaCnJWp5SxYRrjkzS5eK7Q8",

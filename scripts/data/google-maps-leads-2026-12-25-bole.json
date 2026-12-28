@@ -131,7 +131,7 @@
  },
  {
   "cat": "pharmacies",
-  "en": "Michael Pharmacy , Bole Michael Area",
+  "en": "Michael Pharmacy",
   "am": null,
   "lat": 8.9818838,
   "lng": 38.7752518,
@@ -209,19 +209,6 @@
  },
  {
   "cat": "pharmacies",
-  "en": "Mahi",
-  "am": null,
-  "lat": 9.001906,
-  "lng": 38.776293,
-  "placeId": "ChIJibM9BCuFSxYR6ve-dJKaL-E",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Mahi&query_place_id=ChIJibM9BCuFSxYR6ve-dJKaL-E",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Mahi",
-  "area": "bole-atlas"
- },
- {
-  "cat": "pharmacies",
   "en": "Lobelia pharmacy and cosmetics",
   "am": null,
   "lat": 8.9990443,
@@ -257,19 +244,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Grand Pharmacy | Bole Rwanda | ግራንድ መድኃኒት ቤት | ቦሌ ሩዋንዳ",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "pharmacies",
-  "en": "Luna agri imput PLC",
-  "am": null,
-  "lat": 8.9901314,
-  "lng": 38.785051,
-  "placeId": "ChIJByy9gAWFSxYRdIsZLjZ_c8Q",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Luna%20agri%20imput%20PLC&query_place_id=ChIJByy9gAWFSxYRdIsZLjZ_c8Q",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Luna agri imput PLC",
   "area": "bole-rwanda"
  },
  {
@@ -339,7 +313,7 @@
  },
  {
   "cat": "pharmacies",
-  "en": "Galenic Pharmacy Plc",
+  "en": "Galenic Pharmacy",
   "am": null,
   "lat": 9.006967,
   "lng": 38.789123,
@@ -430,19 +404,6 @@
  },
  {
   "cat": "pharmacies",
-  "en": "Temnama",
-  "am": null,
-  "lat": 9.0046092,
-  "lng": 38.7772393,
-  "placeId": "ChIJPa0dhEeFSxYRKe5ALOTcIYw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Temnama&query_place_id=ChIJPa0dhEeFSxYRKe5ALOTcIYw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Temnama",
-  "area": "bole-atlas"
- },
- {
-  "cat": "pharmacies",
   "en": "MedPharm ET Online Community Of Pharmacies",
   "am": null,
   "lat": 8.9915624,
@@ -479,19 +440,6 @@
   "landmarkAm": null,
   "googleName": "Bulbula pharmacy,ቡልቡላ መድሃኒት ቤት",
   "area": "bole-michael"
- },
- {
-  "cat": "pharmacies",
-  "en": "Elmar Business Group",
-  "am": null,
-  "lat": 8.9887945,
-  "lng": 38.7768258,
-  "placeId": "ChIJRac-7g-FSxYRLnvO46GAXnc",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Elmar%20Business%20Group&query_place_id=ChIJRac-7g-FSxYRLnvO46GAXnc",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Elmar Business Group",
-  "area": "bole-rwanda"
  },
  {
   "cat": "pharmacies",
@@ -609,19 +557,6 @@
   "landmarkAm": null,
   "googleName": "Lemar Pharmacy",
   "area": "bole-michael"
- },
- {
-  "cat": "pharmacies",
-  "en": "iStyleAddis",
-  "am": null,
-  "lat": 8.9896809,
-  "lng": 38.7865378,
-  "placeId": "ChIJgaTwckiFSxYRRAF_mzjXqj4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=iStyleAddis&query_place_id=ChIJgaTwckiFSxYRRAF_mzjXqj4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "iStyleAddis",
-  "area": "bole-rwanda"
  },
  {
   "cat": "pharmacies",
@@ -920,19 +855,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Akoo Coffee | Bole | አኮ ቡና | ቦሌ",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "cafes-restaurants",
-  "en": "Coffee bole addis ababa",
-  "am": null,
-  "lat": 8.9990153,
-  "lng": 38.7836986,
-  "placeId": "ChIJAfXeXl2FSxYRNdWriJ1AOBQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Coffee%20bole%20addis%20ababa&query_place_id=ChIJAfXeXl2FSxYRNdWriJ1AOBQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Coffee bole addis ababa",
   "area": "bole-medhanialem"
  },
  {
@@ -1379,8 +1301,8 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Boss Burger/Bole Branch/",
-  "am": "ቦስ በርገር /ቦሌ",
+  "en": "Boss Burger — Bole",
+  "am": "ቦስ በርገር",
   "lat": 8.9943048,
   "lng": 38.7848798,
   "placeId": "ChIJ6Q4C9FOFSxYRPjBcuTgM5IA",
@@ -1574,8 +1496,8 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "WOW Burger🍔 Bole Millennium",
-  "am": "ዋዉ በርገር🍔 ቦሌ ሚሊኒየም",
+  "en": "WOW Burger — Bole Millennium",
+  "am": "ዋዉ በርገር ቦሌ ሚሊኒየም",
   "lat": 8.9892402,
   "lng": 38.7872496,
   "placeId": "ChIJg9QeE_uESxYRUji4NRgCj8w",
@@ -1610,19 +1532,6 @@
   "landmarkAm": null,
   "googleName": "Makseyo Restaurant",
   "area": "bole-medhanialem"
- },
- {
-  "cat": "cafes-restaurants",
-  "en": "Entoto Road Side",
-  "am": null,
-  "lat": 8.9914836,
-  "lng": 38.7815089,
-  "placeId": "ChIJoWXjQG6FSxYR-s4h7q5JCSg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Entoto%20Road%20Side&query_place_id=ChIJoWXjQG6FSxYR-s4h7q5JCSg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Entoto Road Side",
-  "area": "bole-rwanda"
  },
  {
   "cat": "cafes-restaurants",
@@ -2003,7 +1912,7 @@
  },
  {
   "cat": "bakeries",
-  "en": "Wow basbousa واو بسبوسه",
+  "en": "Wow Basbousa",
   "am": null,
   "lat": 8.9893703,
   "lng": 38.7790222,
@@ -2354,7 +2263,7 @@
  },
  {
   "cat": "bakeries",
-  "en": "小昭蛋糕房",
+  "en": "Xiaozhao Cake House",
   "am": null,
   "lat": 9.0036767,
   "lng": 38.7964351,
@@ -2393,19 +2302,6 @@
  },
  {
   "cat": "bakeries",
-  "en": "Abc",
-  "am": null,
-  "lat": 8.9985637,
-  "lng": 38.779503,
-  "placeId": "ChIJrRWo3K2FSxYRl8iX4YjMKaM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Abc&query_place_id=ChIJrRWo3K2FSxYRl8iX4YjMKaM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Abc",
-  "area": "bole-atlas"
- },
- {
-  "cat": "bakeries",
   "en": "Mari bakery",
   "am": null,
   "lat": 9.0051015,
@@ -2431,7 +2327,7 @@
   "area": "bole-atlas"
  },
  {
-  "cat": "bakeries",
+  "cat": "cafes-restaurants",
   "en": "Bacio Cremeria",
   "am": null,
   "lat": 8.989968,
@@ -2522,7 +2418,7 @@
   "area": "bole-atlas"
  },
  {
-  "cat": "bakeries",
+  "cat": "shops",
   "en": "Sandi Mart",
   "am": null,
   "lat": 8.9908763,
@@ -2548,20 +2444,7 @@
   "area": "bole-rwanda"
  },
  {
-  "cat": "bakeries",
-  "en": "tfhck",
-  "am": null,
-  "lat": 8.9992087,
-  "lng": 38.7857762,
-  "placeId": "ChIJo5qzFQaFSxYRUfGG3h0VvQg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=tfhck&query_place_id=ChIJo5qzFQaFSxYRUfGG3h0VvQg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "tfhck",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "bakeries",
+  "cat": "shops",
   "en": "Mels Mart — Atlas Branch",
   "am": null,
   "lat": 9.0013664,
@@ -2718,7 +2601,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Bole rwanda Tena Tabiya",
+  "en": "Bole Rwanda Health Center",
   "am": null,
   "lat": 8.987283,
   "lng": 38.7808646,
@@ -3056,7 +2939,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Maedot Dental Clinic Plc",
+  "en": "Maedot Dental Clinic",
   "am": null,
   "lat": 8.9961406,
   "lng": 38.7805874,
@@ -3130,19 +3013,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Radiance skin clinic",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "clinics",
-  "en": "Manaaki Healthcare and Medical Travel Consultancy P.L.C",
-  "am": null,
-  "lat": 8.9961837,
-  "lng": 38.7877389,
-  "placeId": "ChIJjRwb9MKFSxYRO74VYiXHO40",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Manaaki%20Healthcare%20and%20Medical%20Travel%20Consultancy%20P.L.C&query_place_id=ChIJjRwb9MKFSxYRO74VYiXHO40",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Manaaki Healthcare and Medical Travel Consultancy P.L.C",
   "area": "bole-medhanialem"
  },
  {
@@ -3225,19 +3095,6 @@
  },
  {
   "cat": "clinics",
-  "en": "Memorial Ethiopia",
-  "am": null,
-  "lat": 8.9994906,
-  "lng": 38.7842207,
-  "placeId": "ChIJtW22slmFSxYRMqViq_ABvn4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Memorial%20Ethiopia&query_place_id=ChIJtW22slmFSxYRMqViq_ABvn4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Memorial Ethiopia",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "clinics",
   "en": "Dr. Saray Specialized Dental Clinic",
   "am": null,
   "lat": 8.9938611,
@@ -3286,19 +3143,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Havish dental clinic",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "clinics",
-  "en": "Getwell Medical Travel and Health Consultancy Services",
-  "am": null,
-  "lat": 8.9972314,
-  "lng": 38.7869032,
-  "placeId": "ChIJJVMhm62FSxYRPxBVuXJQlwI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Getwell%20Medical%20Travel%20and%20Health%20Consultancy%20Services&query_place_id=ChIJJVMhm62FSxYRPxBVuXJQlwI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Getwell Medical Travel and Health Consultancy Services",
   "area": "bole-medhanialem"
  },
  {
@@ -3352,19 +3196,6 @@
   "landmarkAm": null,
   "googleName": "Benas specialty dental clinic Bole branch",
   "area": "bole-medhanialem"
- },
- {
-  "cat": "clinics",
-  "en": "Max Healthcare Patient Assistance Centre, Ethiopia",
-  "am": null,
-  "lat": 8.9906431,
-  "lng": 38.7855755,
-  "placeId": "ChIJTSfj7NWFSxYR2T0gslP4Pwc",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Max%20Healthcare%20Patient%20Assistance%20Centre%2C%20Ethiopia&query_place_id=ChIJTSfj7NWFSxYR2T0gslP4Pwc",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Max Healthcare Patient Assistance Centre, Ethiopia",
-  "area": "bole-rwanda"
  },
  {
   "cat": "clinics",
@@ -3459,7 +3290,7 @@
  },
  {
   "cat": "clinics",
-  "en": "ቦሌ 17 ጤና ጣቢያ",
+  "en": "Bole Health Center 17",
   "am": "ቦሌ 17 ጤና ጣቢያ",
   "lat": 9.0017521,
   "lng": 38.8027906,
@@ -3481,19 +3312,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Bole Hospital 4",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "clinics",
-  "en": "Acibadem",
-  "am": null,
-  "lat": 8.9935155,
-  "lng": 38.7905222,
-  "placeId": "ChIJQXRWsJybSxYR6VOMLrunsTA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Acibadem&query_place_id=ChIJQXRWsJybSxYR6VOMLrunsTA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Acibadem",
   "area": "bole-medhanialem"
  },
  {
@@ -3550,19 +3368,6 @@
  },
  {
   "cat": "clinics",
-  "en": "Dr S A R A Y Specialized Dental Clinic Plc",
-  "am": null,
-  "lat": 9.0004047,
-  "lng": 38.7825885,
-  "placeId": "ChIJadhrUUCFSxYR1JOg4ZV8nMg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Dr%20S%20A%20R%20A%20Y%20Specialized%20Dental%20Clinic%20Plc&query_place_id=ChIJadhrUUCFSxYR1JOg4ZV8nMg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Dr S A R A Y Specialized Dental Clinic Plc",
-  "area": "bole-atlas"
- },
- {
-  "cat": "clinics",
   "en": "Finan Speciality Dental Clinic",
   "am": null,
   "lat": 8.994265,
@@ -3572,19 +3377,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Finan Speciality Dental Clinic ( Cosmetic Dentist)",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "clinics",
-  "en": "Djibouti street",
-  "am": null,
-  "lat": 8.9945449,
-  "lng": 38.7848104,
-  "placeId": "ChIJF4R7egCFSxYRkmBYmub-DVQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Djibouti%20street&query_place_id=ChIJF4R7egCFSxYRkmBYmub-DVQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Djibouti street",
   "area": "bole-medhanialem"
  },
  {
@@ -4447,7 +4239,7 @@
  },
  {
   "cat": "beauty",
-  "en": "Lamed Skin & brows.",
+  "en": "Lamed Skin & brows",
   "am": null,
   "lat": 8.9918868,
   "lng": 38.7875198,
@@ -4876,7 +4668,7 @@
  },
  {
   "cat": "beauty",
-  "en": "2G Barber Shop — Men Hair Salon out door service is available. VlP services are available!!",
+  "en": "2G Barber Shop",
   "am": null,
   "lat": 8.9980386,
   "lng": 38.7856023,
@@ -5045,19 +4837,6 @@
  },
  {
   "cat": "beauty",
-  "en": "Adey Abeba Stadium 🏟",
-  "am": null,
-  "lat": 9.0032022,
-  "lng": 38.7909255,
-  "placeId": "ChIJgef3WgCFSxYRypuwKV6146w",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Adey%20Abeba%20Stadium%20%F0%9F%8F%9F&query_place_id=ChIJgef3WgCFSxYRypuwKV6146w",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Adey Abeba Stadium 🏟",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "beauty",
   "en": "MONARCH BARBER LOUNGE",
   "am": null,
   "lat": 9.010385,
@@ -5068,32 +4847,6 @@
   "landmarkAm": null,
   "googleName": "MONARCH BARBER LOUNGE",
   "area": "bole-atlas"
- },
- {
-  "cat": "beauty",
-  "en": "OromiaTower",
-  "am": null,
-  "lat": 8.9932134,
-  "lng": 38.7905776,
-  "placeId": "ChIJxfQktMqFSxYRpl8rEowPVek",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=OromiaTower%20%7C%20Bole&query_place_id=ChIJxfQktMqFSxYRpl8rEowPVek",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "OromiaTower | Bole",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "beauty",
-  "en": "Abrams Building",
-  "am": "አብራምስ ህንጻ",
-  "lat": 8.9942898,
-  "lng": 38.790427,
-  "placeId": "ChIJkeQByoeFSxYRHBv-NLO4R6w",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Abrams%20Building%20%7C%20Bole%20%7C%20%E1%8A%A0%E1%89%A5%E1%88%AB%E1%88%9D%E1%88%B5%20%E1%88%85%E1%8A%95%E1%8C%BB%20%7C%20%E1%89%A6%E1%88%8C&query_place_id=ChIJkeQByoeFSxYRHBv-NLO4R6w",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Abrams Building | Bole | አብራምስ ህንጻ | ቦሌ",
-  "area": "bole-medhanialem"
  },
  {
   "cat": "shops",
@@ -5305,7 +5058,7 @@
  },
  {
   "cat": "shops",
-  "en": "Haymi Mini Market /",
+  "en": "Haymi Mini Market",
   "am": "ሀይሚ ሚኒ ማርኬት",
   "lat": 8.9909042,
   "lng": 38.7795416,
@@ -5379,19 +5132,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Tofik Mini Supermarket",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "shops",
-  "en": "Minimarket",
-  "am": null,
-  "lat": 8.9989979,
-  "lng": 38.7858058,
-  "placeId": "ChIJJ5nZ7RWFSxYRxmV8M21zt_I",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Minimarket&query_place_id=ChIJJ5nZ7RWFSxYRxmV8M21zt_I",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Minimarket",
   "area": "bole-medhanialem"
  },
  {
@@ -5617,7 +5357,7 @@
  },
  {
   "cat": "shops",
-  "en": "鸿 洋 快央道 超市",
+  "en": "Hongyang Supermarket",
   "am": null,
   "lat": 8.9903654,
   "lng": 38.7801085,
@@ -5669,7 +5409,7 @@
  },
  {
   "cat": "shops",
-  "en": "Kamil shopping 🛍 canters",
+  "en": "Kamil Shopping Center",
   "am": null,
   "lat": 8.999396,
   "lng": 38.7847141,
@@ -5695,8 +5435,8 @@
  },
  {
   "cat": "shops",
-  "en": "ዘውዱ ሚኒ ማርኬት zewdu mini market",
-  "am": "ዘውዱ ሚኒ ማርኬት zewdu mini market",
+  "en": "Zewdu Mini Market",
+  "am": "ዘውዱ ሚኒ ማርኬት",
   "lat": 8.999476,
   "lng": 38.7867951,
   "placeId": "ChIJjdjBDN6FSxYRe08QVtnI1YI",
@@ -5889,19 +5629,6 @@
   "area": "bole-medhanialem"
  },
  {
-  "cat": "shops",
-  "en": "Bole medanialem",
-  "am": null,
-  "lat": 8.99843,
-  "lng": 38.786861,
-  "placeId": "ChIJB0JeMFCFSxYR5tNPyjxbaIg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20medanialem&query_place_id=ChIJB0JeMFCFSxYR5tNPyjxbaIg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole medanialem",
-  "area": "bole-medhanialem"
- },
- {
   "cat": "beauty",
   "en": "M.A.C Cosmetics NHY Bole Road",
   "am": null,
@@ -5941,7 +5668,7 @@
   "area": "bole-medhanialem"
  },
  {
-  "cat": "fitness",
+  "cat": "shops",
   "en": "A Town sport shop",
   "am": null,
   "lat": 8.997615,
@@ -6137,7 +5864,7 @@
  },
  {
   "cat": "shops",
-  "en": "Black Enterprise®️ Shop",
+  "en": "Black Enterprise Shop",
   "am": null,
   "lat": 9.0003506,
   "lng": 38.787848,
@@ -6176,7 +5903,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Robera Coffee — Addis Ababa, Ethiopia",
+  "en": "Robera Coffee",
   "am": null,
   "lat": 8.9949363,
   "lng": 38.7905639,
@@ -6358,19 +6085,6 @@
  },
  {
   "cat": "shops",
-  "en": "Bole Shger",
-  "am": null,
-  "lat": 8.9987476,
-  "lng": 38.785259,
-  "placeId": "ChIJk97GQQCFSxYRO53fIfPgLKI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20Shger&query_place_id=ChIJk97GQQCFSxYRO53fIfPgLKI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole Shger",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "shops",
   "en": "AB-Boss Mobile & Accessories Shop",
   "am": null,
   "lat": 8.9942765,
@@ -6510,19 +6224,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Little steps international daycare/foundation Bole michael branch",
-  "area": "bole-michael"
- },
- {
-  "cat": "education",
-  "en": "Wedajnet",
-  "am": null,
-  "lat": 8.9754171,
-  "lng": 38.7721354,
-  "placeId": "ChIJtWqv-0GFSxYRakUKYB-Jxio",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Wedajnet&query_place_id=ChIJtWqv-0GFSxYRakUKYB-Jxio",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Wedajnet",
   "area": "bole-michael"
  },
  {
@@ -6696,19 +6397,6 @@
  },
  {
   "cat": "fitness",
-  "en": "Spa and Gym",
-  "am": null,
-  "lat": 8.9964642,
-  "lng": 38.7854081,
-  "placeId": "ChIJw2UHejmFSxYRZtCRFd_-wgQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Spa%20and%20Gym&query_place_id=ChIJw2UHejmFSxYRZtCRFd_-wgQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Spa and Gym",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "fitness",
   "en": "CrossFit 1109 SweatBox Addis Performance Gym",
   "am": "ስዌት ቦክስ አዲስ ፐርፎርማንስ ጅም",
   "lat": 8.9967678,
@@ -6800,19 +6488,6 @@
  },
  {
   "cat": "fitness",
-  "en": "Redwan sherif House",
-  "am": null,
-  "lat": 9.0001891,
-  "lng": 38.7865854,
-  "placeId": "ChIJCQsIsqyFSxYRz6d_KqpO6ng",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Redwan%20sherif%20House&query_place_id=ChIJCQsIsqyFSxYRz6d_KqpO6ng",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Redwan sherif House",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "fitness",
   "en": "Khul Wholeness Center",
   "am": null,
   "lat": 8.9913189,
@@ -6823,19 +6498,6 @@
   "landmarkAm": null,
   "googleName": "Khul Wholeness Center",
   "area": "bole-rwanda"
- },
- {
-  "cat": "fitness",
-  "en": "Linx crib",
-  "am": null,
-  "lat": 8.9988081,
-  "lng": 38.7782085,
-  "placeId": "ChIJ0Xq8LwCFSxYR-M-lAxGH6ok",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Linx%20crib&query_place_id=ChIJ0Xq8LwCFSxYR-M-lAxGH6ok",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Linx crib",
-  "area": "bole-atlas"
  },
  {
   "cat": "fitness",
@@ -6852,19 +6514,6 @@
  },
  {
   "cat": "fitness",
-  "en": "Abel digital",
-  "am": null,
-  "lat": 8.9908501,
-  "lng": 38.7846998,
-  "placeId": "ChIJ2zCzuBCFSxYRLzG39pgN-nI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Abel%20digital&query_place_id=ChIJ2zCzuBCFSxYRLzG39pgN-nI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Abel digital",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "fitness",
   "en": "Milentas Gym",
   "am": null,
   "lat": 8.9828315,
@@ -6877,7 +6526,7 @@
   "area": "bole-michael"
  },
  {
-  "cat": "fitness",
+  "cat": "beauty",
   "en": "Nehir Body Contouring",
   "am": null,
   "lat": 8.9931098,
@@ -6888,19 +6537,6 @@
   "landmarkAm": null,
   "googleName": "Nehir Body Contouring",
   "area": "bole-medhanialem"
- },
- {
-  "cat": "fitness",
-  "en": "Alem Cinema",
-  "am": null,
-  "lat": 8.9900796,
-  "lng": 38.7846594,
-  "placeId": "ChIJm4Gd7vuESxYRiBSBAnCJmCE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Alem%20Cinema&query_place_id=ChIJm4Gd7vuESxYRiBSBAnCJmCE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Alem Cinema",
-  "area": "bole-rwanda"
  },
  {
   "cat": "fitness",
@@ -6930,7 +6566,7 @@
  },
  {
   "cat": "fitness",
-  "en": "Go Teddy Sport Bole Atlas Grace Plaza",
+  "en": "Go Teddy Sport — Atlas",
   "am": null,
   "lat": 9.0013071,
   "lng": 38.7822157,
@@ -7124,7 +6760,7 @@
   "area": "gerji"
  },
  {
-  "cat": "fitness",
+  "cat": "shops",
   "en": "Sassy Shapewear",
   "am": null,
   "lat": 8.9977668,
@@ -7177,19 +6813,6 @@
  },
  {
   "cat": "fitness",
-  "en": "Shalla Park — Bole Atlas",
-  "am": "ሻላ መናፈሻ",
-  "lat": 9.003804,
-  "lng": 38.783839,
-  "placeId": "ChIJUcAcz6SFSxYRee2usUMVyrM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Shalla%20Park%20%7C%20Bole%20Atlas%20%7C%20%E1%88%BB%E1%88%8B%20%E1%88%98%E1%8A%93%E1%8D%88%E1%88%BB%20%7C%20%E1%89%A6%E1%88%8C%20%E1%8A%A0%E1%89%B5%E1%88%8B%E1%88%B5&query_place_id=ChIJUcAcz6SFSxYRee2usUMVyrM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Shalla Park | Bole Atlas | ሻላ መናፈሻ | ቦሌ አትላስ",
-  "area": "bole-atlas"
- },
- {
-  "cat": "fitness",
   "en": "JKA Solomon and Genet Karate Dojo",
   "am": null,
   "lat": 8.9901669,
@@ -7229,19 +6852,6 @@
  },
  {
   "cat": "fitness",
-  "en": "THE PLACE LUXURY LIVING",
-  "am": null,
-  "lat": 9.0018262,
-  "lng": 38.7794031,
-  "placeId": "ChIJPyYJYZOFSxYRTL6HRrx0-3g",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=THE%20PLACE%20LUXURY%20LIVING&query_place_id=ChIJPyYJYZOFSxYRTL6HRrx0-3g",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "THE PLACE LUXURY LIVING",
-  "area": "bole-atlas"
- },
- {
-  "cat": "fitness",
   "en": "POWER GYM ADDIS",
   "am": null,
   "lat": 9.0039926,
@@ -7252,19 +6862,6 @@
   "landmarkAm": null,
   "googleName": "POWER GYM ADDIS",
   "area": "gerji"
- },
- {
-  "cat": "fitness",
-  "en": "Bruh interiors",
-  "am": null,
-  "lat": 8.9989465,
-  "lng": 38.7873085,
-  "placeId": "ChIJCZ7CzleFSxYR1QxJCj0ceEE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bruh%20interiors&query_place_id=ChIJCZ7CzleFSxYR1QxJCj0ceEE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bruh interiors",
-  "area": "bole-medhanialem"
  },
  {
   "cat": "hotels",
@@ -7306,32 +6903,6 @@
   "area": "bole-rwanda"
  },
  {
-  "cat": "fitness",
-  "en": "Alem Building",
-  "am": null,
-  "lat": 8.9902716,
-  "lng": 38.7849789,
-  "placeId": "ChIJN3I38vuESxYR3LAFMwktPf8",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Alem%20Building&query_place_id=ChIJN3I38vuESxYR3LAFMwktPf8",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Alem Building",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "fitness",
-  "en": "The Place — Bole Atlas",
-  "am": null,
-  "lat": 9.002012,
-  "lng": 38.7796599,
-  "placeId": "ChIJ_RwMYwCFSxYRlEpMYjcU5po",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=The%20Place%20%7C%20Bole%20Atlas&query_place_id=ChIJ_RwMYwCFSxYRlEpMYjcU5po",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "The Place | Bole Atlas",
-  "area": "bole-atlas"
- },
- {
   "cat": "hotels",
   "en": "Bonanza Addis Hotel",
   "am": null,
@@ -7342,19 +6913,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Bonanza Addis Hotel",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "fitness",
-  "en": "Matti Multiplex",
-  "am": null,
-  "lat": 8.9971897,
-  "lng": 38.7865369,
-  "placeId": "ChIJJ5m76_uFSxYRAiCVhybHUS8",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Matti%20Multiplex&query_place_id=ChIJJ5m76_uFSxYRAiCVhybHUS8",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Matti Multiplex",
   "area": "bole-medhanialem"
  },
  {
@@ -7369,19 +6927,6 @@
   "landmarkAm": null,
   "googleName": "Sapphire Addis Hotel",
   "area": "bole-medhanialem"
- },
- {
-  "cat": "fitness",
-  "en": "ALTERA LUXURY LIVING",
-  "am": null,
-  "lat": 8.992722,
-  "lng": 38.7813607,
-  "placeId": "ChIJlUYSmKmFSxYRmGVx602jtzA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=ALTERA%20LUXURY%20LIVING&query_place_id=ChIJlUYSmKmFSxYRmGVx602jtzA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "ALTERA LUXURY LIVING",
-  "area": "bole-rwanda"
  },
  {
   "cat": "banks",
@@ -7616,19 +7161,6 @@
   "landmarkAm": null,
   "googleName": "Wegagen Bank - Moenco Branch",
   "area": "bole-medhanialem"
- },
- {
-  "cat": "banks",
-  "en": "Yewebdar Building",
-  "am": null,
-  "lat": 8.9901449,
-  "lng": 38.7845585,
-  "placeId": "ChIJPQC1ilyFSxYRoQwNJ4iKv8w",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Yewebdar%20Building&query_place_id=ChIJPQC1ilyFSxYRoQwNJ4iKv8w",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Yewebdar Building",
-  "area": "bole-rwanda"
  },
  {
   "cat": "banks",
@@ -8009,19 +7541,6 @@
  },
  {
   "cat": "banks",
-  "en": "bole medhanialem post office branch",
-  "am": null,
-  "lat": 8.999233,
-  "lng": 38.7852852,
-  "placeId": "ChIJuRvDEACFSxYRZ_eLZLKYeDA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=bole%20medhanialem%20post%20office%20branch&query_place_id=ChIJuRvDEACFSxYRZ_eLZLKYeDA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "bole medhanialem post office branch",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "banks",
   "en": "Dashen Bank Urael",
   "am": null,
   "lat": 8.9995721,
@@ -8382,19 +7901,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Venetian Hotel",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "hotels",
-  "en": "Impress Building l Bole Medhanialem l ኢምፕረስ ህንፃ l ቦሌ መድሃኒአለም",
-  "am": "Impress Building l Bole Medhanialem l ኢምፕረስ ህንፃ l ቦሌ መድሃኒአለም",
-  "lat": 8.994736,
-  "lng": 38.790646,
-  "placeId": "ChIJjbshYR2FSxYRVtQCOciqQpo",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Impress%20Building%20l%20Bole%20Medhanialem%20l%20%E1%8A%A2%E1%88%9D%E1%8D%95%E1%88%A8%E1%88%B5%20%E1%88%85%E1%8A%95%E1%8D%83%20l%20%E1%89%A6%E1%88%8C%20%E1%88%98%E1%8B%B5%E1%88%83%E1%8A%92%E1%8A%A0%E1%88%88%E1%88%9D&query_place_id=ChIJjbshYR2FSxYRVtQCOciqQpo",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Impress Building l Bole Medhanialem l ኢምፕረስ ህንፃ l ቦሌ መድሃኒአለም",
   "area": "bole-medhanialem"
  },
  {
@@ -8776,19 +8282,6 @@
  },
  {
   "cat": "worship",
-  "en": "መስገጃ ቦታ (አለም ሲኒማ)",
-  "am": "መስገጃ ቦታ (አለም ሲኒማ)",
-  "lat": 8.9903972,
-  "lng": 38.7847501,
-  "placeId": "ChIJBzaaGwCFSxYRGcKmb8f1krg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E1%88%98%E1%88%B5%E1%8C%88%E1%8C%83%20%E1%89%A6%E1%89%B3%20%28%E1%8A%A0%E1%88%88%E1%88%9D%20%E1%88%B2%E1%8A%92%E1%88%9B%29&query_place_id=ChIJBzaaGwCFSxYRGcKmb8f1krg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "መስገጃ ቦታ (አለም ሲኒማ)",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "worship",
   "en": "Jafar Mosque",
   "am": null,
   "lat": 8.9786698,
@@ -8801,7 +8294,7 @@
   "area": "bole-michael"
  },
  {
-  "cat": "fitness",
+  "cat": "shops",
   "en": "Alem cinema sport shop",
   "am": null,
   "lat": 8.9902901,
@@ -8867,32 +8360,6 @@
  },
  {
   "cat": "worship",
-  "en": "شارع جهنم الاحمر",
-  "am": null,
-  "lat": 9.0068521,
-  "lng": 38.7852705,
-  "placeId": "ChIJn0-HPQCFSxYRyFBgJpvp1ZA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%AC%D9%87%D9%86%D9%85%20%D8%A7%D9%84%D8%A7%D8%AD%D9%85%D8%B1&query_place_id=ChIJn0-HPQCFSxYRyFBgJpvp1ZA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "شارع جهنم الاحمر",
-  "area": "bole-atlas"
- },
- {
-  "cat": "worship",
-  "en": "Prayer room",
-  "am": null,
-  "lat": 8.9961986,
-  "lng": 38.7854511,
-  "placeId": "ChIJhc1VOP-FSxYRYJOuLcIRc9I",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Prayer%20room&query_place_id=ChIJhc1VOP-FSxYRYJOuLcIRc9I",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Prayer room",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "worship",
   "en": "Hamza Mosque Masjida Hamza Masajidka Xamza",
   "am": null,
   "lat": 8.9842141,
@@ -8906,45 +8373,6 @@
  },
  {
   "cat": "worship",
-  "en": "بوابه مسجدجعفر",
-  "am": null,
-  "lat": 8.9783644,
-  "lng": 38.7756062,
-  "placeId": "ChIJQYKKK8OFSxYROusmrIMGSCQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%88%D8%A7%D8%A8%D9%87%20%D9%85%D8%B3%D8%AC%D8%AF%D8%AC%D8%B9%D9%81%D8%B1&query_place_id=ChIJQYKKK8OFSxYROusmrIMGSCQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "بوابه مسجدجعفر",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
-  "en": "Lokenga Erot",
-  "am": null,
-  "lat": 9.0047829,
-  "lng": 38.7803494,
-  "placeId": "ChIJcwKAIA2FSxYRr4A-2ZsPjHw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Lokenga%20Erot&query_place_id=ChIJcwKAIA2FSxYRr4A-2ZsPjHw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Lokenga Erot",
-  "area": "bole-atlas"
- },
- {
-  "cat": "worship",
-  "en": "Mosque",
-  "am": null,
-  "lat": 9.0087557,
-  "lng": 38.8159976,
-  "placeId": "ChIJCXEvnUiFSxYRtJGhqy7sruU",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Mosque&query_place_id=ChIJCXEvnUiFSxYRtJGhqy7sruU",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Mosque",
-  "area": "gerji"
- },
- {
-  "cat": "worship",
   "en": "Ibnu Abbas Mosque",
   "am": null,
   "lat": 8.9916967,
@@ -8955,45 +8383,6 @@
   "landmarkAm": null,
   "googleName": "Ibnu Abbas Mosque",
   "area": "gerji"
- },
- {
-  "cat": "worship",
-  "en": "Ethiopia addis ababa",
-  "am": null,
-  "lat": 8.9836524,
-  "lng": 38.7760429,
-  "placeId": "ChIJX-nZcwCFSxYRQQAvoVsvO2k",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Ethiopia%20addis%20ababa&query_place_id=ChIJX-nZcwCFSxYRQQAvoVsvO2k",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Ethiopia addis ababa",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
-  "en": "مجلس محمد بخاري",
-  "am": null,
-  "lat": 8.9785652,
-  "lng": 38.7759162,
-  "placeId": "ChIJUWSLwMWFSxYR3FUNPwy-t6w",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AC%D9%84%D8%B3%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A&query_place_id=ChIJUWSLwMWFSxYR3FUNPwy-t6w",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "مجلس محمد بخاري",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
-  "en": "ሙሰላ/Musella/መስገጃ KW Building",
-  "am": "ሙሰላ/Musella/መስገጃ KW Building",
-  "lat": 9.0089793,
-  "lng": 38.788311,
-  "placeId": "ChIJwTv3SgCFSxYRQ41Dd2LMiFY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E1%88%99%E1%88%B0%E1%88%8B/Musella/%E1%88%98%E1%88%B5%E1%8C%88%E1%8C%83%20KW%20Building&query_place_id=ChIJwTv3SgCFSxYRQ41Dd2LMiFY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "ሙሰላ/Musella/መስገጃ KW Building",
-  "area": "bole-atlas"
  },
  {
   "cat": "worship",
@@ -9270,19 +8659,6 @@
  },
  {
   "cat": "services",
-  "en": "Car wash",
-  "am": null,
-  "lat": 9.0052079,
-  "lng": 38.811892,
-  "placeId": "ChIJE_uxKWWFSxYRnC7onOAkFEc",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Car%20wash&query_place_id=ChIJE_uxKWWFSxYRnC7onOAkFEc",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Car wash",
-  "area": "gerji"
- },
- {
-  "cat": "services",
   "en": "Amen Car Wash",
   "am": null,
   "lat": 9.0069024,
@@ -9322,8 +8698,8 @@
  },
  {
   "cat": "services",
-  "en": "ማሜ car washi",
-  "am": "ማሜ car washi",
+  "en": "Mame Car Wash",
+  "am": "ማሜ ካርዋሽ",
   "lat": 9.0106217,
   "lng": 38.8096976,
   "placeId": "ChIJb_jNMgCFSxYRFI-rIh3PLBY",
@@ -9345,19 +8721,6 @@
   "landmarkAm": null,
   "googleName": "Totalcare car wash",
   "area": "gerji"
- },
- {
-  "cat": "real-estate",
-  "en": "Ethiopia real estate",
-  "am": null,
-  "lat": 8.9989915,
-  "lng": 38.7870502,
-  "placeId": "ChIJkUsAdY6FSxYRCYvT_srJNiE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Ethiopia%20real%20estate&query_place_id=ChIJkUsAdY6FSxYRCYvT_srJNiE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Ethiopia real estate",
-  "area": "bole-medhanialem"
  },
  {
   "cat": "real-estate",
@@ -9452,7 +8815,7 @@
  },
  {
   "cat": "real-estate",
-  "en": "Ethiopia Realty — Real Estate Apartment for Sale in Addis Ababa, Ethiopia",
+  "en": "Ethiopia Realty",
   "am": null,
   "lat": 8.9985201,
   "lng": 38.7866789,
@@ -9634,7 +8997,7 @@
  },
  {
   "cat": "real-estate",
-  "en": "Temer real estate affordable apartment and shop",
+  "en": "Temer Real Estate",
   "am": null,
   "lat": 8.9939892,
   "lng": 38.7887034,
@@ -9699,7 +9062,7 @@
  },
  {
   "cat": "real-estate",
-  "en": "Ayat Real Estate /",
+  "en": "Ayat Real Estate",
   "am": "አያት ዞሮ መግቢያ",
   "lat": 8.9949178,
   "lng": 38.78902,
@@ -9880,7 +9243,7 @@
   "area": "bole-medhanialem"
  },
  {
-  "cat": "bakeries",
+  "cat": "shops",
   "en": "Donut Electronics",
   "am": null,
   "lat": 8.9988793,
@@ -10335,19 +9698,6 @@
   "area": "bole-medhanialem"
  },
  {
-  "cat": "shops",
-  "en": "Vifi Tech Solution P L C",
-  "am": null,
-  "lat": 8.9968653,
-  "lng": 38.7866814,
-  "placeId": "ChIJQ4qugB2bSxYRpiE3BV2f8y4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Vifi%20Tech%20Solution%20P%20L%20C&query_place_id=ChIJQ4qugB2bSxYRpiE3BV2f8y4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Vifi Tech Solution P L C",
-  "area": "bole-medhanialem"
- },
- {
   "cat": "services",
   "en": "Josi Fridge & Washing Machine Maintenance",
   "am": null,
@@ -10414,7 +9764,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Maraki Motors & Coffee Plc",
+  "en": "Maraki Motors & Coffee",
   "am": null,
   "lat": 9.0032306,
   "lng": 38.7803653,
@@ -10492,7 +9842,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Kin burger atlas.",
+  "en": "Kin Burger — Atlas",
   "am": null,
   "lat": 9.0044688,
   "lng": 38.7802607,
@@ -10518,7 +9868,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Lela Sishu ⃒ Atlas",
+  "en": "Lela Sishu — Atlas",
   "am": "ሌላ ሲሹ",
   "lat": 9.005358,
   "lng": 38.7806795,
@@ -10557,19 +9907,6 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Around atlas",
-  "am": null,
-  "lat": 9.0064512,
-  "lng": 38.7857414,
-  "placeId": "ChIJtacfGPCFSxYRCuFZgOVXFlQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Around%20atlas&query_place_id=ChIJtacfGPCFSxYRCuFZgOVXFlQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Around atlas",
-  "area": "bole-atlas"
- },
- {
-  "cat": "cafes-restaurants",
   "en": "Effoi Pizza",
   "am": "እፎይ",
   "lat": 9.002464,
@@ -10592,19 +9929,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "HERM's place",
-  "area": "bole-atlas"
- },
- {
-  "cat": "cafes-restaurants",
-  "en": "Tirtira Building — Bole Atlas",
-  "am": "ቲርቲራ ህንጻ",
-  "lat": 8.9978293,
-  "lng": 38.7795714,
-  "placeId": "ChIJ57gu88CFSxYREI2x4cN0UD8",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Tirtira%20Building%20%7C%20Bole%20Atlas%20%7C%20%E1%89%B2%E1%88%AD%E1%89%B2%E1%88%AB%20%E1%88%85%E1%8A%95%E1%8C%BB%20%7C%20%E1%89%A6%E1%88%8C%20%E1%8A%A0%E1%89%B5%E1%88%8B%E1%88%B5&query_place_id=ChIJ57gu88CFSxYREI2x4cN0UD8",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Tirtira Building | Bole Atlas | ቲርቲራ ህንጻ | ቦሌ አትላስ",
   "area": "bole-atlas"
  },
  {
@@ -10735,19 +10059,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Tomoca Coffee Sefer",
-  "area": "bole-atlas"
- },
- {
-  "cat": "cafes-restaurants",
-  "en": "Bole Atlas",
-  "am": null,
-  "lat": 9.0036654,
-  "lng": 38.7806718,
-  "placeId": "ChIJIQK2YACFSxYRted1mWaRseg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20Atlas&query_place_id=ChIJIQK2YACFSxYRted1mWaRseg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole Atlas",
   "area": "bole-atlas"
  },
  {
@@ -10960,19 +10271,6 @@
  },
  {
   "cat": "clinics",
-  "en": "LIFECHECK MEDICAL CONSULTANCY",
-  "am": null,
-  "lat": 9.0059486,
-  "lng": 38.7825363,
-  "placeId": "ChIJb7VuTHaFSxYRS9DFKc8gLFI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=LIFECHECK%20MEDICAL%20CONSULTANCY&query_place_id=ChIJb7VuTHaFSxYRS9DFKc8gLFI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "LIFECHECK MEDICAL CONSULTANCY",
-  "area": "bole-atlas"
- },
- {
-  "cat": "clinics",
   "en": "D/R Tigest Dental Clinic",
   "am": null,
   "lat": 9.0086953,
@@ -11077,19 +10375,6 @@
  },
  {
   "cat": "beauty",
-  "en": "Beauty Salon",
-  "am": null,
-  "lat": 9.0013421,
-  "lng": 38.8013523,
-  "placeId": "ChIJIezOLbyFSxYRjbTuOXSB1nc",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Beauty%20Salon&query_place_id=ChIJIezOLbyFSxYRjbTuOXSB1nc",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Beauty Salon",
-  "area": "gerji"
- },
- {
-  "cat": "beauty",
   "en": "Mak Beauty Salon & Spa",
   "am": null,
   "lat": 8.9948967,
@@ -11181,8 +10466,8 @@
  },
  {
   "cat": "shops",
-  "en": "ሽክ Shik Men's Wear, Atlas #1",
-  "am": "ሽክ Shik Men's Wear, Atlas #1",
+  "en": "Shik Men's Wear — Atlas",
+  "am": "ሽክ",
   "lat": 9.0013454,
   "lng": 38.7795618,
   "placeId": "ChIJYYqZrFSFSxYRaUEYMbWPpXs",
@@ -11190,19 +10475,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "ሽክ Shik Men's Wear, Atlas #1",
-  "area": "bole-atlas"
- },
- {
-  "cat": "shops",
-  "en": "Grace Plaza",
-  "am": "ግሬስ ፕላዛ",
-  "lat": 9.0013692,
-  "lng": 38.782091,
-  "placeId": "ChIJA3N_YMqFSxYRNG3Y4jYwCjo",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Grace%20Plaza%20%7C%20Atlas%20%7C%20%E1%8C%8D%E1%88%AC%E1%88%B5%20%E1%8D%95%E1%88%8B%E1%8B%9B%20%7C%20%E1%8A%A0%E1%89%B5%E1%88%8B%E1%88%B5&query_place_id=ChIJA3N_YMqFSxYRNG3Y4jYwCjo",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Grace Plaza | Atlas | ግሬስ ፕላዛ | አትላስ",
   "area": "bole-atlas"
  },
  {
@@ -11298,7 +10570,7 @@
  },
  {
   "cat": "shops",
-  "en": "BOSS CAR MARKET 🇪🇹",
+  "en": "BOSS CAR MARKET",
   "am": null,
   "lat": 9.0044861,
   "lng": 38.7822207,
@@ -11401,19 +10673,6 @@
   "area": "bole-atlas"
  },
  {
-  "cat": "fitness",
-  "en": "Babo Building",
-  "am": "ባቦ ህንፃ",
-  "lat": 9.0056679,
-  "lng": 38.7811938,
-  "placeId": "ChIJkRdNWACFSxYRxsRyJOuYWT4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Babo%20Building%20%7C%20Atlas%20%7C%20%E1%89%A3%E1%89%A6%20%E1%88%85%E1%8A%95%E1%8D%83&query_place_id=ChIJkRdNWACFSxYRxsRyJOuYWT4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Babo Building | Atlas | ባቦ ህንፃ",
-  "area": "bole-atlas"
- },
- {
   "cat": "hotels",
   "en": "Checkinn Hotel",
   "am": null,
@@ -11438,32 +10697,6 @@
   "landmarkAm": null,
   "googleName": "Eco Real Estate - Atlas River Side Site",
   "area": "bole-atlas"
- },
- {
-  "cat": "fitness",
-  "en": "Eneho Fikir Charity",
-  "am": null,
-  "lat": 9.0056443,
-  "lng": 38.7812148,
-  "placeId": "ChIJxXY4GmSFSxYR6PS2dJRCoGI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Eneho%20Fikir%20Charity&query_place_id=ChIJxXY4GmSFSxYR6PS2dJRCoGI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Eneho Fikir Charity",
-  "area": "bole-atlas"
- },
- {
-  "cat": "fitness",
-  "en": "METI Building",
-  "am": null,
-  "lat": 9.0005592,
-  "lng": 38.7835049,
-  "placeId": "ChIJc0hL8QOFSxYRLIHHliqU6g8",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=METI%20Building&query_place_id=ChIJc0hL8QOFSxYRLIHHliqU6g8",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "METI Building",
-  "area": "bole-medhanialem"
  },
  {
   "cat": "hotels",
@@ -11492,7 +10725,7 @@
   "area": "bole-atlas"
  },
  {
-  "cat": "beauty",
+  "cat": "hotels",
   "en": "Shalla Hotel and spa",
   "am": null,
   "lat": 9.0014088,
@@ -11531,19 +10764,6 @@
   "area": "bole-michael"
  },
  {
-  "cat": "worship",
-  "en": "Enat Ethiopia Tours",
-  "am": null,
-  "lat": 9.0045075,
-  "lng": 38.7863501,
-  "placeId": "ChIJ08Jj-DSFSxYRu8iXZoTwsts",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Enat%20Ethiopia%20Tours&query_place_id=ChIJ08Jj-DSFSxYRu8iXZoTwsts",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Enat Ethiopia Tours",
-  "area": "bole-atlas"
- },
- {
   "cat": "real-estate",
   "en": "Gift Real Estate — Bole Atlas Site",
   "am": "ጊፍት ሪል እስቴት",
@@ -11571,7 +10791,7 @@
  },
  {
   "cat": "real-estate",
-  "en": "In-Addis properties : Apartment rent & Sale Agent in Bole and centeral parts of Addis Ababa",
+  "en": "In-Addis Properties",
   "am": null,
   "lat": 9.0102988,
   "lng": 38.78799,
@@ -11584,7 +10804,7 @@
  },
  {
   "cat": "real-estate",
-  "en": "Ayat Real Estate — Ayat Share Company",
+  "en": "Ayat Real Estate",
   "am": null,
   "lat": 8.9956869,
   "lng": 38.7883433,
@@ -11593,19 +10813,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Ayat Real Estate - Ayat Share Company",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "real-estate",
-  "en": "Real Estate",
-  "am": null,
-  "lat": 8.9958288,
-  "lng": 38.787908,
-  "placeId": "ChIJuybOmjezU0wRM6Fy6jns2KM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Real%20Estate&query_place_id=ChIJuybOmjezU0wRM6Fy6jns2KM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Real Estate",
   "area": "bole-medhanialem"
  },
  {
@@ -11649,7 +10856,7 @@
  },
  {
   "cat": "real-estate",
-  "en": "Hosea Real Estate — Luxury Apartment In Ethiopia",
+  "en": "Hosea Real Estate",
   "am": null,
   "lat": 8.9990038,
   "lng": 38.7846687,
@@ -11662,19 +10869,6 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Bole rwanda",
-  "am": null,
-  "lat": 8.9870715,
-  "lng": 38.7754079,
-  "placeId": "ChIJyYKwCgCFSxYRnJkxxBdKgdY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20rwanda&query_place_id=ChIJyYKwCgCFSxYRnJkxxBdKgdY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole rwanda",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "clinics",
   "en": "YeGesha Specialty Cafe & Roastery",
   "am": null,
   "lat": 8.9874188,
@@ -11701,19 +10895,6 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Bole Rwanda Bridge",
-  "am": null,
-  "lat": 8.9923451,
-  "lng": 38.7788898,
-  "placeId": "ChIJQ2lNekCFSxYR2up6TbhATPM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20Rwanda%20Bridge&query_place_id=ChIJQ2lNekCFSxYR2up6TbhATPM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole Rwanda Bridge",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "cafes-restaurants",
   "en": "KOKO Fried Chicken",
   "am": null,
   "lat": 8.986065,
@@ -11727,7 +10908,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "ቅኔ ቡና",
+  "en": "Qine Coffee",
   "am": "ቅኔ ቡና",
   "lat": 8.9903985,
   "lng": 38.7789518,
@@ -11753,8 +10934,8 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "አንዋር የሀገር ቤት Tibs & Kitfo ጥብስ ክትፎ ቤት",
-  "am": "አንዋር የሀገር ቤት Tibs & Kitfo ጥብስ ክትፎ ቤት",
+  "en": "Anwar Country House — Tibs & Kitfo",
+  "am": "አንዋር የሀገር ቤት ጥብስ ክትፎ ቤት",
   "lat": 8.9896875,
   "lng": 38.7776406,
   "placeId": "ChIJJRhyr6WFSxYR0gkrhjbOHUw",
@@ -11818,7 +10999,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "አሜን ቁርስ ቤት",
+  "en": "Amen Breakfast House",
   "am": "አሜን ቁርስ ቤት",
   "lat": 8.9863587,
   "lng": 38.77561,
@@ -11896,7 +11077,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "مطعم وكافتيريا نعيم اليمنيه",
+  "en": "Naim Yemeni Restaurant & Cafeteria",
   "am": null,
   "lat": 8.9894366,
   "lng": 38.7790684,
@@ -11961,7 +11142,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "汕头特色食品有限公司 Shan Tou Special Chinese Restaurant Plc",
+  "en": "Shan Tou Special Chinese Restaurant",
   "am": null,
   "lat": 8.991691,
   "lng": 38.7797049,
@@ -12078,7 +11259,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Bella Pasta and Pizza Rwand Street",
+  "en": "Bella Pasta and Pizza — Rwanda Street",
   "am": null,
   "lat": 8.9938885,
   "lng": 38.7788796,
@@ -12156,19 +11337,6 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Salegegn Bole",
-  "am": null,
-  "lat": 8.9863125,
-  "lng": 38.7874375,
-  "placeId": "ChIJbYr4bRaFSxYRDDPIq7rAy1o",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Salegegn%20Bole&query_place_id=ChIJbYr4bRaFSxYRDDPIq7rAy1o",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Salegegn Bole",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "cafes-restaurants",
   "en": "Al-Saddah Restaurant",
   "am": null,
   "lat": 8.9857125,
@@ -12207,19 +11375,6 @@
   "area": "bole-rwanda"
  },
  {
-  "cat": "cafes-restaurants",
-  "en": "Dc Bole Trading",
-  "am": null,
-  "lat": 8.9972455,
-  "lng": 38.7854523,
-  "placeId": "ChIJRWwO-A6FSxYRchmgwQttmpw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Dc%20Bole%20Trading&query_place_id=ChIJRWwO-A6FSxYRchmgwQttmpw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Dc Bole Trading",
-  "area": "bole-medhanialem"
- },
- {
   "cat": "pharmacies",
   "en": "Ribka Pharmacy",
   "am": null,
@@ -12234,7 +11389,7 @@
  },
  {
   "cat": "pharmacies",
-  "en": "ቤተ-ሳይዳ መድኃኒት ቤት",
+  "en": "Betesaida Pharmacy",
   "am": "ቤተ-ሳይዳ መድኃኒት ቤት",
   "lat": 8.9808642,
   "lng": 38.7744026,
@@ -12351,19 +11506,6 @@
  },
  {
   "cat": "clinics",
-  "en": "Kidus Ura'El",
-  "am": null,
-  "lat": 8.9885991,
-  "lng": 38.7787105,
-  "placeId": "ChIJd85CqcKFSxYRqSGN0kK1T9A",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Kidus%20Ura%27El&query_place_id=ChIJd85CqcKFSxYRqSGN0kK1T9A",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Kidus Ura'El",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "clinics",
   "en": "Bole Clinic 13",
   "am": null,
   "lat": 8.9855988,
@@ -12387,19 +11529,6 @@
   "landmarkAm": null,
   "googleName": "Atnasia Internal Medicine Specialty Clinic",
   "area": "bole-michael"
- },
- {
-  "cat": "clinics",
-  "en": "Zemen building",
-  "am": null,
-  "lat": 8.9894166,
-  "lng": 38.7776555,
-  "placeId": "ChIJC0YNBQCFSxYRQtDLiw9fLZE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Zemen%20building&query_place_id=ChIJC0YNBQCFSxYRQtDLiw9fLZE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Zemen building",
-  "area": "bole-rwanda"
  },
  {
   "cat": "clinics",
@@ -12468,7 +11597,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Leman speciality Dental clinic Addis Ababa Office",
+  "en": "Leman Speciality Dental Clinic",
   "am": null,
   "lat": 8.983064,
   "lng": 38.7735642,
@@ -12569,19 +11698,6 @@
   "landmarkAm": null,
   "googleName": "Bella beauty shop",
   "area": "bole-michael"
- },
- {
-  "cat": "beauty",
-  "en": "Arsalex Express — Drop & Pickup",
-  "am": null,
-  "lat": 8.9875118,
-  "lng": 38.7798518,
-  "placeId": "ChIJKSNyQdqFSxYRrzj8XUeZugw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Arsalex%20Express%20%28%20Drop%20%26%20Pickup%29&query_place_id=ChIJKSNyQdqFSxYRrzj8XUeZugw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Arsalex Express ( Drop & Pickup)",
-  "area": "bole-rwanda"
  },
  {
   "cat": "beauty",
@@ -12819,19 +11935,6 @@
  },
  {
   "cat": "shops",
-  "en": "Zergaw Apartment",
-  "am": "ዛግዌ አፓርትመንት",
-  "lat": 8.98766,
-  "lng": 38.7799973,
-  "placeId": "ChIJXaPx_EWFSxYR3crlbJFqR3M",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Zergaw%20Apartment%20%7C%20Bole%20Rwanda%20%7C%20%E1%8B%9B%E1%8C%8D%E1%8B%8C%20%E1%8A%A0%E1%8D%93%E1%88%AD%E1%89%B5%E1%88%98%E1%8A%95%E1%89%B5%20%7C%20%E1%89%A6%E1%88%8C%20%E1%88%A9%E1%8B%8B%E1%8A%95%E1%8B%B3&query_place_id=ChIJXaPx_EWFSxYR3crlbJFqR3M",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Zergaw Apartment | Bole Rwanda | ዛግዌ አፓርትመንት | ቦሌ ሩዋንዳ",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "shops",
   "en": "Kamil Suk",
   "am": "ካሚል ሱቅ",
   "lat": 8.9771891,
@@ -12935,19 +12038,6 @@
   "area": "bole-medhanialem"
  },
  {
-  "cat": "shops",
-  "en": "Bole michael roundabout",
-  "am": null,
-  "lat": 8.9856192,
-  "lng": 38.773998,
-  "placeId": "ChIJe-X7BBGFSxYRetXIEsnve0Q",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20michael%20roundabout&query_place_id=ChIJe-X7BBGFSxYRetXIEsnve0Q",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole michael roundabout",
-  "area": "bole-michael"
- },
- {
   "cat": "education",
   "en": "Learning for Life School",
   "am": null,
@@ -13014,7 +12104,7 @@
  },
  {
   "cat": "education",
-  "en": "Gibson Central Office",
+  "en": "Gibson College #1",
   "am": null,
   "lat": 8.9886058,
   "lng": 38.7853922,
@@ -13024,19 +12114,6 @@
   "landmarkAm": null,
   "googleName": "Gibson Central Office / College #1",
   "area": "bole-rwanda"
- },
- {
-  "cat": "education",
-  "en": "Habtamu",
-  "am": null,
-  "lat": 8.9843222,
-  "lng": 38.7776562,
-  "placeId": "ChIJmRlaCAqFSxYRJPyQyN_TShA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Habtamu&query_place_id=ChIJmRlaCAqFSxYRJPyQyN_TShA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Habtamu",
-  "area": "bole-michael"
  },
  {
   "cat": "education",
@@ -13156,19 +12233,6 @@
   "area": "bole-medhanialem"
  },
  {
-  "cat": "worship",
-  "en": "Sheger House",
-  "am": "ሸገር ህንፃ",
-  "lat": 8.9986899,
-  "lng": 38.7853827,
-  "placeId": "ChIJg1z8lAOFSxYRzRkElVyK3CY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Sheger%20House%20%7C%20Bole%20Medhanealem%20%7C%20%E1%88%B8%E1%8C%88%E1%88%AD%20%E1%88%85%E1%8A%95%E1%8D%83%20%7C%20%E1%89%A6%E1%88%8C%20%E1%88%98%E1%8B%B5%E1%88%83%E1%8A%92%E1%8A%A0%E1%88%88%E1%88%9D&query_place_id=ChIJg1z8lAOFSxYRzRkElVyK3CY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Sheger House | Bole Medhanealem | ሸገር ህንፃ | ቦሌ መድሃኒአለም",
-  "area": "bole-medhanialem"
- },
- {
   "cat": "education",
   "en": "March Primary School",
   "am": null,
@@ -13196,32 +12260,6 @@
  },
  {
   "cat": "education",
-  "en": "Techvas Technologies plc",
-  "am": null,
-  "lat": 8.9905891,
-  "lng": 38.7824854,
-  "placeId": "ChIJDSctS7GFSxYRVbeMONGRpmU",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Techvas%20Technologies%20plc&query_place_id=ChIJDSctS7GFSxYRVbeMONGRpmU",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Techvas Technologies plc",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "education",
-  "en": "School",
-  "am": null,
-  "lat": 8.9903757,
-  "lng": 38.7780334,
-  "placeId": "ChIJMb9kO6mFSxYRmDjGAI3ZWFU",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=School&query_place_id=ChIJMb9kO6mFSxYRmDjGAI3ZWFU",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "School",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "education",
   "en": "California Training Institute",
   "am": null,
   "lat": 8.9921153,
@@ -13245,19 +12283,6 @@
   "landmarkAm": null,
   "googleName": "Victory Special School for the Deaf",
   "area": "bole-michael"
- },
- {
-  "cat": "education",
-  "en": "Bole lemi",
-  "am": null,
-  "lat": 8.9959143,
-  "lng": 38.8112141,
-  "placeId": "ChIJ8zk0I8WFSxYREOXPPDiGrbU",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20lemi&query_place_id=ChIJ8zk0I8WFSxYREOXPPDiGrbU",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole lemi",
-  "area": "gerji"
  },
  {
   "cat": "education",
@@ -13417,19 +12442,6 @@
  },
  {
   "cat": "hotels",
-  "en": "Yeafoli Hotel",
-  "am": null,
-  "lat": 8.9882144,
-  "lng": 38.7799588,
-  "placeId": "ChIJrxD_QviESxYRI2bQ7UuzqPI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Yeafoli%20Hotel&query_place_id=ChIJrxD_QviESxYRI2bQ7UuzqPI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Yeafoli Hotel",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "hotels",
   "en": "SAMARA HOTEL — Bole Cargo",
   "am": "ሳማራ ሆቴል",
   "lat": 8.9839834,
@@ -13495,19 +12507,6 @@
  },
  {
   "cat": "worship",
-  "en": "Adise ababa",
-  "am": null,
-  "lat": 8.9834627,
-  "lng": 38.7772552,
-  "placeId": "ChIJK6IfMH-FSxYR4X7-qfkdxAk",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Adise%20ababa&query_place_id=ChIJK6IfMH-FSxYR4X7-qfkdxAk",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Adise ababa",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
   "en": "Biftu Bole Mekane Yesus Church",
   "am": null,
   "lat": 8.9788029,
@@ -13557,19 +12556,6 @@
   "landmarkAm": null,
   "googleName": "Bole Kale Hiwot Church | ቦሌ ቃለ ሕይወት ቤተ ክርስቲያን",
   "area": "bole-michael"
- },
- {
-  "cat": "worship",
-  "en": "ጌቴ ሴማኒ መዝሙር",
-  "am": "ጌቴ ሴማኒ መዝሙር",
-  "lat": 8.9977607,
-  "lng": 38.787101,
-  "placeId": "ChIJ915FRwCFSxYRN1thZbG4SM0",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E1%8C%8C%E1%89%B4%20%E1%88%B4%E1%88%9B%E1%8A%92%20%E1%88%98%E1%8B%9D%E1%88%99%E1%88%AD&query_place_id=ChIJ915FRwCFSxYRN1thZbG4SM0",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "ጌቴ ሴማኒ መዝሙር",
-  "area": "bole-medhanialem"
  },
  {
   "cat": "services",
@@ -13755,19 +12741,6 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Kifle Ketema Qebele 01",
-  "am": null,
-  "lat": 8.9799617,
-  "lng": 38.7766046,
-  "placeId": "ChIJl_kpsF-ESxYRT0qhybcMKJM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Kifle%20Ketema%20Qebele%2001&query_place_id=ChIJl_kpsF-ESxYRT0qhybcMKJM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Kifle Ketema Qebele 01",
-  "area": "bole-michael"
- },
- {
-  "cat": "cafes-restaurants",
   "en": "Gavriel Addi Coffee House",
   "am": null,
   "lat": 8.9760932,
@@ -13790,19 +12763,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Tedi Bar | Bole Michael | ቴዲ ባር | ቦሌ ሚካኤል",
-  "area": "bole-michael"
- },
- {
-  "cat": "cafes-restaurants",
-  "en": "مطعم جريف",
-  "am": null,
-  "lat": 8.9775118,
-  "lng": 38.7733011,
-  "placeId": "ChIJNwAkgEKFSxYRB8kZeV1xznE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%AC%D8%B1%D9%8A%D9%81&query_place_id=ChIJNwAkgEKFSxYRB8kZeV1xznE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "مطعم جريف",
   "area": "bole-michael"
  },
  {
@@ -13937,7 +12897,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "مطعم درة اليمن أديس أبابا Yemen Corn Restaurant Addis Ababa",
+  "en": "Yemen Corn Restaurant",
   "am": null,
   "lat": 8.9838733,
   "lng": 38.7737853,
@@ -13963,7 +12923,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Alrukn al Yemeni restaurant /مطاعم الركن اليمني",
+  "en": "Alrukn Al Yemeni Restaurant",
   "am": null,
   "lat": 8.9832501,
   "lng": 38.7803164,
@@ -14028,19 +12988,6 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Akremhabeshaship Business Group",
-  "am": null,
-  "lat": 8.97562,
-  "lng": 38.7729165,
-  "placeId": "ChIJSwmU8mSFSxYRZ6s1qKXWz_Y",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Akremhabeshaship%20Business%20Group&query_place_id=ChIJSwmU8mSFSxYRZ6s1qKXWz_Y",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Akremhabeshaship Business Group",
-  "area": "bole-michael"
- },
- {
-  "cat": "cafes-restaurants",
   "en": "Mr. Burger",
   "am": null,
   "lat": 8.9817711,
@@ -14093,8 +13040,8 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Merkato Express መርካቶ. Bole Michael",
-  "am": "Merkato Express መርካቶ. Bole Michael",
+  "en": "Merkato Express — Bole Michael",
+  "am": "መርካቶ ኤክስፕረስ",
   "lat": 8.9836082,
   "lng": 38.775233,
   "placeId": "ChIJ9X9aOlmESxYRJfSTUtb3dJo",
@@ -14158,7 +13105,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Merga Kebena And Shewanesh Cafe And Restuarant P/S",
+  "en": "Merga Kebena and Shewanesh Cafe & Restaurant",
   "am": null,
   "lat": 8.9795225,
   "lng": 38.7793946,
@@ -14262,7 +13209,7 @@
  },
  {
   "cat": "bakeries",
-  "en": "አንድነት ዳቦና ኬክ መጋገሪያና መሸጫ",
+  "en": "Andinet Bread & Cake",
   "am": "አንድነት ዳቦና ኬክ መጋገሪያና መሸጫ",
   "lat": 8.9811583,
   "lng": 38.776436,
@@ -14297,19 +13244,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Bakeget bakery",
-  "area": "bole-michael"
- },
- {
-  "cat": "bakeries",
-  "en": "Tofiq",
-  "am": null,
-  "lat": 8.9834875,
-  "lng": 38.7734531,
-  "placeId": "ChIJARB1WACFSxYRnJZGYTqJDvM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Tofiq&query_place_id=ChIJARB1WACFSxYRnJZGYTqJDvM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Tofiq",
   "area": "bole-michael"
  },
  {
@@ -14392,8 +13326,8 @@
  },
  {
   "cat": "bakeries",
-  "en": "የ እናት ሐበሻ ዳቦ Ye Enat Habesha Bread",
-  "am": "የ እናት ሐበሻ ዳቦ Ye Enat Habesha Bread",
+  "en": "Ye Enat Habesha Bread",
+  "am": "የእናት ሐበሻ ዳቦ",
   "lat": 8.9806567,
   "lng": 38.7722449,
   "placeId": "ChIJ52jc00uFSxYR7lf0zABy5_8",
@@ -14404,20 +13338,7 @@
   "area": "bole-michael"
  },
  {
-  "cat": "bakeries",
-  "en": "ብሩክቲ",
-  "am": "ብሩክቲ",
-  "lat": 8.9801281,
-  "lng": 38.7749974,
-  "placeId": "ChIJ9aW6RACFSxYRQfyOGKakfyA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E1%89%A5%E1%88%A9%E1%8A%AD%E1%89%B2&query_place_id=ChIJ9aW6RACFSxYRQfyOGKakfyA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "ብሩክቲ",
-  "area": "bole-michael"
- },
- {
-  "cat": "bakeries",
+  "cat": "shops",
   "en": "Nisir Bole Shemachoch",
   "am": null,
   "lat": 8.9768745,
@@ -14457,33 +13378,7 @@
  },
  {
   "cat": "pharmacies",
-  "en": "صيدليه",
-  "am": null,
-  "lat": 8.9777207,
-  "lng": 38.772652,
-  "placeId": "ChIJ7cDF_SiFSxYRIsnck1QTl5o",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87&query_place_id=ChIJ7cDF_SiFSxYRIsnck1QTl5o",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "صيدليه",
-  "area": "bole-michael"
- },
- {
-  "cat": "pharmacies",
-  "en": "HelloCash LIB Agent Cab Pharmacy",
-  "am": null,
-  "lat": 8.9835783,
-  "lng": 38.7738779,
-  "placeId": "ChIJl89ymIGFSxYRbG2za0s08Hk",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=HelloCash%20LIB%20Agent%20Cab%20Pharmacy&query_place_id=ChIJl89ymIGFSxYRbG2za0s08Hk",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "HelloCash LIB Agent Cab Pharmacy",
-  "area": "bole-michael"
- },
- {
-  "cat": "pharmacies",
-  "en": "ዘ ኦሪት መድኃኒት ቤት",
+  "en": "The Orit Pharmacy",
   "am": "ዘ ኦሪት መድኃኒት ቤት",
   "lat": 8.9811701,
   "lng": 38.7764688,
@@ -14691,19 +13586,6 @@
  },
  {
   "cat": "clinics",
-  "en": "Ambo Miniral Water M.",
-  "am": null,
-  "lat": 8.984473,
-  "lng": 38.7700605,
-  "placeId": "ChIJWwCcPCCFSxYRDIzmOZq_DO8",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Ambo%20Miniral%20Water%20M.&query_place_id=ChIJWwCcPCCFSxYRDIzmOZq_DO8",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Ambo Miniral Water M.",
-  "area": "bole-michael"
- },
- {
-  "cat": "clinics",
   "en": "MTH OB/GYN Speciality Center",
   "am": null,
   "lat": 8.9843337,
@@ -14782,7 +13664,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Saint Urael Medical Service Private Limited Compan",
+  "en": "Saint Urael Medical Service",
   "am": null,
   "lat": 8.9879013,
   "lng": 38.7765784,
@@ -14834,19 +13716,6 @@
  },
  {
   "cat": "clinics",
-  "en": "Bole Michael Condominium 2",
-  "am": "ቦሌ ሚካኤል ኮንዶሚኒየም",
-  "lat": 8.9777491,
-  "lng": 38.7697468,
-  "placeId": "ChIJP9R1ScKFSxYRO656khYeLvY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20Michael%20Condominium%202%20%7C%20%E1%89%A6%E1%88%8C%20%E1%88%9A%E1%8A%AB%E1%8A%A4%E1%88%8D%20%E1%8A%AE%E1%8A%95%E1%8B%B6%E1%88%9A%E1%8A%92%E1%8B%A8%E1%88%9D%20%7C%20%E1%89%A0%E1%89%B3%E1%89%BD&query_place_id=ChIJP9R1ScKFSxYRO656khYeLvY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole Michael Condominium 2 | ቦሌ ሚካኤል ኮንዶሚኒየም | በታች",
-  "area": "bole-michael"
- },
- {
-  "cat": "clinics",
   "en": "Caydiid health center",
   "am": null,
   "lat": 8.9833924,
@@ -14885,21 +13754,8 @@
   "area": "gerji"
  },
  {
-  "cat": "clinics",
-  "en": "mesi",
-  "am": null,
-  "lat": 8.9867317,
-  "lng": 38.7860336,
-  "placeId": "ChIJw95NMgCFSxYRM4ng6HaRM5Y",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=mesi&query_place_id=ChIJw95NMgCFSxYRM4ng6HaRM5Y",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "mesi",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "clinics",
-  "en": "佰丽医美纹绣美甲美睫",
+  "cat": "beauty",
+  "en": "Baili Beauty Studio",
   "am": null,
   "lat": 8.9872391,
   "lng": 38.7803454,
@@ -14925,32 +13781,6 @@
  },
  {
   "cat": "clinics",
-  "en": "牙科",
-  "am": null,
-  "lat": 8.9855539,
-  "lng": 38.7733427,
-  "placeId": "ChIJxU2hFgCFSxYRu9zvjp2u_PU",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E7%89%99%E7%A7%91&query_place_id=ChIJxU2hFgCFSxYRu9zvjp2u_PU",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "牙科",
-  "area": "bole-michael"
- },
- {
-  "cat": "clinics",
-  "en": "Bole mikael",
-  "am": null,
-  "lat": 8.9840277,
-  "lng": 38.7790323,
-  "placeId": "ChIJ6xJZZwCFSxYRx_jpElBadsQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20mikael&query_place_id=ChIJ6xJZZwCFSxYRx_jpElBadsQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole mikael",
-  "area": "bole-michael"
- },
- {
-  "cat": "clinics",
   "en": "Health Centre",
   "am": null,
   "lat": 8.9819238,
@@ -14960,19 +13790,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Health Centre",
-  "area": "bole-michael"
- },
- {
-  "cat": "clinics",
-  "en": "Multiverse Business and Development Solutions",
-  "am": null,
-  "lat": 8.9799792,
-  "lng": 38.7736561,
-  "placeId": "ChIJUwWnOgCFSxYRhwwOqc2fTaY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Multiverse%20Business%20and%20Development%20Solutions&query_place_id=ChIJUwWnOgCFSxYRhwwOqc2fTaY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Multiverse Business and Development Solutions",
   "area": "bole-michael"
  },
  {
@@ -15064,19 +13881,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Sabina Beauty Salon",
-  "area": "bole-michael"
- },
- {
-  "cat": "beauty",
-  "en": "Zeya",
-  "am": null,
-  "lat": 8.9788351,
-  "lng": 38.7733789,
-  "placeId": "ChIJO2CpjoaFSxYRXYJ1bf0xXtw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Zeya&query_place_id=ChIJO2CpjoaFSxYRXYJ1bf0xXtw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Zeya",
   "area": "bole-michael"
  },
  {
@@ -15185,7 +13989,7 @@
  },
  {
   "cat": "beauty",
-  "en": "张艺美发",
+  "en": "Zhang Yi Hair Salon",
   "am": null,
   "lat": 8.989051,
   "lng": 38.7808809,
@@ -15367,32 +14171,6 @@
  },
  {
   "cat": "shops",
-  "en": "Hellocash Smfi Agent Buro Teashop",
-  "am": null,
-  "lat": 8.9842645,
-  "lng": 38.7748353,
-  "placeId": "ChIJQ7EFZt-FSxYRMP-XabTpDxA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Hellocash%20Smfi%20Agent%20Buro%20Teashop&query_place_id=ChIJQ7EFZt-FSxYRMP-XabTpDxA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Hellocash Smfi Agent Buro Teashop",
-  "area": "bole-michael"
- },
- {
-  "cat": "banks",
-  "en": "Hellocash Lion Bank Agent Surface Internet",
-  "am": null,
-  "lat": 8.982378,
-  "lng": 38.7748,
-  "placeId": "ChIJg3hvvGWFSxYRWFu5kn7pXlI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Hellocash%20Lion%20Bank%20Agent%20Surface%20Internet&query_place_id=ChIJg3hvvGWFSxYRWFu5kn7pXlI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Hellocash Lion Bank Agent Surface Internet",
-  "area": "bole-michael"
- },
- {
-  "cat": "shops",
   "en": "Ayyantu chat shop",
   "am": null,
   "lat": 8.9847519,
@@ -15406,8 +14184,8 @@
  },
  {
   "cat": "shops",
-  "en": "ማኅሌት ኤሌክትሮኒክስና የቤት እቃዎች መሸጫ Mahlet Electrlnics",
-  "am": "ማኅሌት ኤሌክትሮኒክስና የቤት እቃዎች መሸጫ Mahlet Electrlnics",
+  "en": "Mahlet Electronics",
+  "am": "ማኅሌት ኤሌክትሮኒክስና የቤት እቃዎች መሸጫ",
   "lat": 8.9804637,
   "lng": 38.7719301,
   "placeId": "ChIJZ5yyRKmFSxYRC0cfN9bDbdE",
@@ -15455,19 +14233,6 @@
   "landmarkAm": null,
   "googleName": "Level Up Et shop",
   "area": "gerji"
- },
- {
-  "cat": "shops",
-  "en": "CBE Birr Agent",
-  "am": null,
-  "lat": 8.982795,
-  "lng": 38.7737821,
-  "placeId": "ChIJxbD3QZWFSxYRpNikZS50OkA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=CBE%20Birr%20Agent%20-%20Addis%20Ababa&query_place_id=ChIJxbD3QZWFSxYRpNikZS50OkA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "CBE Birr Agent - Addis Ababa",
-  "area": "bole-michael"
  },
  {
   "cat": "education",
@@ -15575,7 +14340,7 @@
  },
  {
   "cat": "banks",
-  "en": "Commercial Bank is Ethiopia",
+  "en": "Commercial Bank of Ethiopia — Airport Cargo Branch",
   "am": null,
   "lat": 8.9807607,
   "lng": 38.7808682,
@@ -15588,7 +14353,7 @@
  },
  {
   "cat": "banks",
-  "en": "Bank of Abyssinia Bank of Abyssinia Abdissa Aga Branch",
+  "en": "Bank of Abyssinia — Abdissa Aga Branch",
   "am": null,
   "lat": 8.9818395,
   "lng": 38.7742996,
@@ -15597,32 +14362,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Bank of Abyssinia Bank of Abyssinia Abdissa Aga Branch",
-  "area": "bole-michael"
- },
- {
-  "cat": "banks",
-  "en": "Chapa Financial Technologies S.C",
-  "am": null,
-  "lat": 8.9876875,
-  "lng": 38.7753125,
-  "placeId": "ChIJO47esm2FSxYROjJIgmMsn-A",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Chapa%20Financial%20Technologies%20S.C&query_place_id=ChIJO47esm2FSxYROjJIgmMsn-A",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Chapa Financial Technologies S.C",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "banks",
-  "en": "HelloCash LION Bank Agent All In One Internet Center",
-  "am": null,
-  "lat": 8.9808839,
-  "lng": 38.7769652,
-  "placeId": "ChIJZWV5r-aFSxYRVld_gSKHhBI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=HelloCash%20LION%20Bank%20Agent%20All%20In%20One%20Internet%20Center&query_place_id=ChIJZWV5r-aFSxYRVld_gSKHhBI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "HelloCash LION Bank Agent All In One Internet Center",
   "area": "bole-michael"
  },
  {
@@ -15640,32 +14379,6 @@
  },
  {
   "cat": "banks",
-  "en": "CBE Birr Agent",
-  "am": null,
-  "lat": 8.9789464,
-  "lng": 38.7721049,
-  "placeId": "ChIJu3g5TauFSxYRnPgPxM__rfg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=CBE%20Birr%20Agent%20-%20BOLE&query_place_id=ChIJu3g5TauFSxYRnPgPxM__rfg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "CBE Birr Agent - BOLE",
-  "area": "bole-michael"
- },
- {
-  "cat": "banks",
-  "en": "Ethiopia Trading Enterprise",
-  "am": null,
-  "lat": 8.979749,
-  "lng": 38.7714441,
-  "placeId": "ChIJNx24XYKFSxYRWPqggDaZ0XE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Ethiopia%20Trading%20Enterprise&query_place_id=ChIJNx24XYKFSxYRWPqggDaZ0XE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Ethiopia Trading Enterprise",
-  "area": "bole-michael"
- },
- {
-  "cat": "banks",
   "en": "Intercontinental Investment Bank",
   "am": null,
   "lat": 8.9914892,
@@ -15679,7 +14392,7 @@
  },
  {
   "cat": "banks",
-  "en": "Comercial Bank of Ethiopia Bole Michael Branch",
+  "en": "Commercial Bank of Ethiopia — Bole Michael Branch",
   "am": null,
   "lat": 8.9805342,
   "lng": 38.7711208,
@@ -15688,19 +14401,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Comercial Bank of Ethiopia Bole Michael Branch",
-  "area": "bole-michael"
- },
- {
-  "cat": "hotels",
-  "en": "Vraj Hotel and Restaurant",
-  "am": null,
-  "lat": 8.982384,
-  "lng": 38.7782078,
-  "placeId": "ChIJR8Q8JC6FSxYRw8baMNgRuu0",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Vraj%20Hotel%20and%20Restaurant&query_place_id=ChIJR8Q8JC6FSxYRw8baMNgRuu0",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Vraj Hotel and Restaurant",
   "area": "bole-michael"
  },
  {
@@ -15770,19 +14470,6 @@
  },
  {
   "cat": "worship",
-  "en": "ባሌ ሚካኤል",
-  "am": "ባሌ ሚካኤል",
-  "lat": 8.9797666,
-  "lng": 38.7716475,
-  "placeId": "ChIJzSD5RACFSxYRlrbb3_BatKc",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E1%89%A3%E1%88%8C%20%E1%88%9A%E1%8A%AB%E1%8A%A4%E1%88%8D&query_place_id=ChIJzSD5RACFSxYRlrbb3_BatKc",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "ባሌ ሚካኤል",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
   "en": "Bole KHC Main Church Hall",
   "am": null,
   "lat": 8.9791158,
@@ -15831,45 +14518,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Miskabe Kidusan Aba Samuel Church | ምስባከ ቅዱሳን አባ ሳሙኤል ቤተክርስቲያን",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
-  "en": "casa di o'cane",
-  "am": null,
-  "lat": 8.9812753,
-  "lng": 38.7716107,
-  "placeId": "ChIJISfaGgCFSxYReDbrZ2H78MM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=casa%20di%20o%27cane&query_place_id=ChIJISfaGgCFSxYReDbrZ2H78MM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "casa di o'cane",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
-  "en": "FarmPastra-STIHL",
-  "am": null,
-  "lat": 8.9781747,
-  "lng": 38.7769501,
-  "placeId": "ChIJISWPh52FSxYRukucDq_boy0",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=FarmPastra-STIHL&query_place_id=ChIJISWPh52FSxYRukucDq_boy0",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "FarmPastra-STIHL",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
-  "en": "Aymen's Entertainment Studios",
-  "am": null,
-  "lat": 8.9785221,
-  "lng": 38.7776088,
-  "placeId": "ChIJ9fSofhuFSxYRkf2l4SUM1D4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Aymen%27s%20Entertainment%20Studios%20%28AES%29&query_place_id=ChIJ9fSofhuFSxYRkf2l4SUM1D4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Aymen's Entertainment Studios (AES)",
   "area": "bole-michael"
  },
  {
@@ -16381,19 +15029,6 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Mocha Coffee",
-  "am": null,
-  "lat": 9.0037763,
-  "lng": 38.8110891,
-  "placeId": "ChIJI-rlXwCFSxYRfMejgmYsfxY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Mocha%20Coffee&query_place_id=ChIJI-rlXwCFSxYRfMejgmYsfxY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Mocha Coffee",
-  "area": "gerji"
- },
- {
-  "cat": "cafes-restaurants",
   "en": "Yordanos Adiss Bar & Restaurant",
   "am": null,
   "lat": 9.0011732,
@@ -16498,7 +15133,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Crave Burgers PLC",
+  "en": "Crave Burgers",
   "am": null,
   "lat": 8.9995446,
   "lng": 38.8046943,
@@ -16507,19 +15142,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Crave Burgers PLC",
-  "area": "gerji"
- },
- {
-  "cat": "cafes-restaurants",
-  "en": "Gerji | ገርጂ አካባቢ",
-  "am": "Gerji | ገርጂ አካባቢ",
-  "lat": 8.997428,
-  "lng": 38.8065803,
-  "placeId": "ChIJNVvPqkmFSxYRB2G5rxTDeVE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Gerji%20%7C%20%E1%8C%88%E1%88%AD%E1%8C%82%20%E1%8A%A0%E1%8A%AB%E1%89%A3%E1%89%A2&query_place_id=ChIJNVvPqkmFSxYRB2G5rxTDeVE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Gerji | ገርጂ አካባቢ",
   "area": "gerji"
  },
  {
@@ -16550,7 +15172,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Beza coffee ☕",
+  "en": "Beza coffee",
   "am": null,
   "lat": 9.0004762,
   "lng": 38.8039236,
@@ -16667,7 +15289,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "እንጎቻ ማእድ",
+  "en": "Engocha Maed",
   "am": "እንጎቻ ማእድ",
   "lat": 9.0005748,
   "lng": 38.8038196,
@@ -16953,7 +15575,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "መሲ ቁርስ ቤት",
+  "en": "Mesi Breakfast House",
   "am": "መሲ ቁርስ ቤት",
   "lat": 9.0022372,
   "lng": 38.8183881,
@@ -16966,7 +15588,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Gerji fish 🐟 samabusa and habsha food",
+  "en": "Gerji Fish, Sambusa & Habesha Food",
   "am": null,
   "lat": 9.0002583,
   "lng": 38.8041522,
@@ -16979,7 +15601,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "ጥሩዬ ባህላዊ ምግብ ቤት",
+  "en": "Tiruye Traditional Restaurant",
   "am": "ጥሩዬ ባህላዊ ምግብ ቤት",
   "lat": 9.003055,
   "lng": 38.8177307,
@@ -17096,8 +15718,8 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Kertina Bar & Restaurant ኬርቲና ባርና ሬስቶራንት New",
-  "am": "Kertina Bar & Restaurant ኬርቲና ባርና ሬስቶራንት New",
+  "en": "Kertina Bar & Restaurant",
+  "am": "ኬርቲና ባርና ሬስቶራንት",
   "lat": 8.9955155,
   "lng": 38.8077695,
   "placeId": "ChIJg9rNTiaFSxYRY790ByTf9zI",
@@ -17109,7 +15731,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Oscar Chicken 🐔 Gerji",
+  "en": "Oscar Chicken — Gerji",
   "am": "ኦስካር ቺክን ገርጂ",
   "lat": 8.9973451,
   "lng": 38.8137223,
@@ -17498,9 +16120,9 @@
   "area": "gerji"
  },
  {
-  "cat": "bakeries",
-  "en": "ኦሊን ዱቄት ማከፋፊያ 🄾🄻🄸🄽ｆｌｏｕｒ'ｄｉｓｔｒｂｕｔｅｒ",
-  "am": "ኦሊን ዱቄት ማከፋፊያ 🄾🄻🄸🄽ｆｌｏｕｒ'ｄｉｓｔｒｂｕｔｅｒ",
+  "cat": "shops",
+  "en": "Olin Flour Distributor",
+  "am": "ኦሊን ዱቄት ማከፋፊያ",
   "lat": 8.9977753,
   "lng": 38.8136958,
   "placeId": "ChIJsTXuVACFSxYRDKJwMJVq5vA",
@@ -17615,7 +16237,7 @@
   "area": "gerji"
  },
  {
-  "cat": "bakeries",
+  "cat": "services",
   "en": "Gerji Weficho Bet",
   "am": "ገርጂ ወፍጮ ቤት",
   "lat": 9.0003786,
@@ -17733,19 +16355,6 @@
  },
  {
   "cat": "bakeries",
-  "en": "ቦሌ አራብሳ",
-  "am": "ቦሌ አራብሳ",
-  "lat": 8.9943757,
-  "lng": 38.8141239,
-  "placeId": "ChIJjzQrDACFSxYRV_jB0a1btjk",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E1%89%A6%E1%88%8C%20%E1%8A%A0%E1%88%AB%E1%89%A5%E1%88%B3&query_place_id=ChIJjzQrDACFSxYRV_jB0a1btjk",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "ቦሌ አራብሳ",
-  "area": "gerji"
- },
- {
-  "cat": "bakeries",
   "en": "La panera bakery",
   "am": "ላፓኔራ ቤከሪ",
   "lat": 8.9950698,
@@ -17758,7 +16367,7 @@
   "area": "gerji"
  },
  {
-  "cat": "bakeries",
+  "cat": "shops",
   "en": "Mela Flowers",
   "am": null,
   "lat": 9.0048125,
@@ -17850,19 +16459,6 @@
  },
  {
   "cat": "bakeries",
-  "en": "DMX",
-  "am": null,
-  "lat": 8.9920868,
-  "lng": 38.8086113,
-  "placeId": "ChIJ6XzRMIWFSxYRZ9jF4wGRQT8",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=DMX&query_place_id=ChIJ6XzRMIWFSxYRZ9jF4wGRQT8",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "DMX",
-  "area": "gerji"
- },
- {
-  "cat": "bakeries",
   "en": "Lehem Bakery",
   "am": null,
   "lat": 9.0092901,
@@ -17901,32 +16497,6 @@
   "area": "bole-atlas"
  },
  {
-  "cat": "bakeries",
-  "en": "CBE Birr Agent",
-  "am": null,
-  "lat": 8.9946082,
-  "lng": 38.8136071,
-  "placeId": "ChIJE4HNBsaFSxYRJhLRaxy3Sw4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=CBE%20Birr%20Agent%20-%20ADDIS%20ABABA&query_place_id=ChIJE4HNBsaFSxYRJhLRaxy3Sw4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "CBE Birr Agent - ADDIS ABABA",
-  "area": "gerji"
- },
- {
-  "cat": "bakeries",
-  "en": "SMart home",
-  "am": null,
-  "lat": 8.9976679,
-  "lng": 38.8148594,
-  "placeId": "ChIJrRPOKKqFSxYRE1-Zu_T_Yo0",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=SMart%20home&query_place_id=ChIJrRPOKKqFSxYRE1-Zu_T_Yo0",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "SMart home",
-  "area": "gerji"
- },
- {
   "cat": "pharmacies",
   "en": "Amari Pharmacies 2 Gerji Branch",
   "am": null,
@@ -17963,19 +16533,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Rise Pharmacy | Gerji",
-  "area": "gerji"
- },
- {
-  "cat": "pharmacies",
-  "en": "Pharmacy",
-  "am": null,
-  "lat": 8.9950318,
-  "lng": 38.8089267,
-  "placeId": "ChIJ0R0MEACFSxYR3J3GR7UjkU4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Pharmacy&query_place_id=ChIJ0R0MEACFSxYR3J3GR7UjkU4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Pharmacy",
   "area": "gerji"
  },
  {
@@ -18188,7 +16745,7 @@
  },
  {
   "cat": "pharmacies",
-  "en": "Nob Pharma PLC",
+  "en": "Nob Pharma",
   "am": null,
   "lat": 9.0032811,
   "lng": 38.8194719,
@@ -18396,19 +16953,6 @@
  },
  {
   "cat": "pharmacies",
-  "en": "Vitamed imports",
-  "am": null,
-  "lat": 8.9987149,
-  "lng": 38.8213341,
-  "placeId": "ChIJ5xSzCACbSxYR2o4HQ5kmMow",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Vitamed%20imports&query_place_id=ChIJ5xSzCACbSxYR2o4HQ5kmMow",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Vitamed imports",
-  "area": "gerji"
- },
- {
-  "cat": "pharmacies",
   "en": "Zaf Pharmaceuticals",
   "am": null,
   "lat": 9.0026523,
@@ -18422,7 +16966,7 @@
  },
  {
   "cat": "pharmacies",
-  "en": "Kenuma Number 1",
+  "en": "Kenema Pharmacy No. 1",
   "am": null,
   "lat": 8.9993403,
   "lng": 38.8051208,
@@ -18431,32 +16975,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Kenuma Number 1",
-  "area": "gerji"
- },
- {
-  "cat": "pharmacies",
-  "en": "Mobile clinic and pharmacy",
-  "am": null,
-  "lat": 9.0017401,
-  "lng": 38.8139188,
-  "placeId": "ChIJnSWwKgCFSxYR-OTfgLtlDmQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Mobile%20clinic%20and%20pharmacy&query_place_id=ChIJnSWwKgCFSxYR-OTfgLtlDmQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Mobile clinic and pharmacy",
-  "area": "gerji"
- },
- {
-  "cat": "pharmacies",
-  "en": "Ahadu Complex",
-  "am": "አሀዱ ኮምፕሌክስ",
-  "lat": 9.0052923,
-  "lng": 38.8087143,
-  "placeId": "ChIJwyr6IzqFSxYR_pYoagWWlsQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Ahadu%20Complex%7Cgerji%7C%E1%8A%A0%E1%88%80%E1%8B%B1%20%E1%8A%AE%E1%88%9D%E1%8D%95%E1%88%8C%E1%8A%AD%E1%88%B5%7C%E1%8C%88%E1%88%AD%E1%8C%82&query_place_id=ChIJwyr6IzqFSxYR_pYoagWWlsQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Ahadu Complex|gerji|አሀዱ ኮምፕሌክስ|ገርጂ",
   "area": "gerji"
  },
  {
@@ -18474,19 +16992,6 @@
  },
  {
   "cat": "pharmacies",
-  "en": "Alfoz Plaza",
-  "am": null,
-  "lat": 9.0009994,
-  "lng": 38.8017626,
-  "placeId": "ChIJZ3Lt0vuFSxYRqql60XuoErs",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Alfoz%20Plaza%20%7C%20Gerji&query_place_id=ChIJZ3Lt0vuFSxYRqql60XuoErs",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Alfoz Plaza | Gerji",
-  "area": "gerji"
- },
- {
-  "cat": "pharmacies",
   "en": "Abigiya Pharmacy",
   "am": null,
   "lat": 9.0097449,
@@ -18496,19 +17001,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Abigiya Pharmacy",
-  "area": "gerji"
- },
- {
-  "cat": "pharmacies",
-  "en": "MCM",
-  "am": null,
-  "lat": 8.9996572,
-  "lng": 38.808086,
-  "placeId": "ChIJ7WkuBCWFSxYR3mtHOGo204o",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=MCM&query_place_id=ChIJ7WkuBCWFSxYR3mtHOGo204o",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "MCM",
   "area": "gerji"
  },
  {
@@ -18747,19 +17239,6 @@
  },
  {
   "cat": "clinics",
-  "en": "REAL DESHET ደሸት //Yohannes Shiferaw –ዮሐንስ ሽፈራው",
-  "am": "REAL DESHET ደሸት //Yohannes Shiferaw –ዮሐንስ ሽፈራው",
-  "lat": 9.0015037,
-  "lng": 38.8055399,
-  "placeId": "ChIJ9U4bMACFSxYR24uQEYKw3JM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=REAL%20DESHET%20%E1%8B%B0%E1%88%B8%E1%89%B5%20//Yohannes%20Shiferaw%20%E2%80%93%E1%8B%AE%E1%88%90%E1%8A%95%E1%88%B5%20%E1%88%BD%E1%8D%88%E1%88%AB%E1%8B%8D&query_place_id=ChIJ9U4bMACFSxYR24uQEYKw3JM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "REAL DESHET ደሸት //Yohannes Shiferaw –ዮሐንስ ሽፈራው",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
   "en": "Bole Clinic 28",
   "am": null,
   "lat": 8.99857,
@@ -18773,20 +17252,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Enderase",
-  "am": null,
-  "lat": 8.9993323,
-  "lng": 38.8051115,
-  "placeId": "ChIJwwin8IiFSxYRnEj8GV_DvpE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Enderase&query_place_id=ChIJwwin8IiFSxYRnEj8GV_DvpE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Enderase",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "Jackros Medical Medium Clinic P L C",
+  "en": "Jackros Medical Medium Clinic",
   "am": null,
   "lat": 9.0028486,
   "lng": 38.8173148,
@@ -18851,7 +17317,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Wereda 14 tena tabiya",
+  "en": "Woreda 14 Health Center",
   "am": null,
   "lat": 9.0035383,
   "lng": 38.8103956,
@@ -18860,19 +17326,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Wereda 14 tena tabiya",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "Gerji — Bole",
-  "am": null,
-  "lat": 8.9946043,
-  "lng": 38.8040584,
-  "placeId": "ChIJjdfd2iCFSxYR-Mh6FMJ4IrM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Gerji%20-%20Bole&query_place_id=ChIJjdfd2iCFSxYR-Mh6FMJ4IrM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Gerji - Bole",
   "area": "gerji"
  },
  {
@@ -18955,20 +17408,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Signal",
-  "am": null,
-  "lat": 9.0040456,
-  "lng": 38.8197388,
-  "placeId": "ChIJfTc9EACFSxYRVXOmQDz5nA0",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Signal&query_place_id=ChIJfTc9EACFSxYRVXOmQDz5nA0",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Signal",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "Ethio Scandic Health Service Share Company",
+  "en": "Ethio Scandic Health Service",
   "am": null,
   "lat": 9.006666,
   "lng": 38.8061248,
@@ -18981,8 +17421,8 @@
  },
  {
   "cat": "clinics",
-  "en": "ሚና ባህላዊ ህክምና መስጫ ማዕከል _Mina Teradetional medicen center",
-  "am": "ሚና ባህላዊ ህክምና መስጫ ማዕከል _Mina Teradetional medicen center",
+  "en": "Mina Traditional Medicine Center",
+  "am": "ሚና ባህላዊ ህክምና መስጫ ማዕከል",
   "lat": 8.9970466,
   "lng": 38.8064876,
   "placeId": "ChIJEyVB4bKFSxYRpL_flbiw7ms",
@@ -18994,7 +17434,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Al Borg Medical Service Plc",
+  "en": "Al Borg Medical Service",
   "am": null,
   "lat": 8.9980469,
   "lng": 38.8039215,
@@ -19085,7 +17525,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Mekdem Speciality Clinic Plc",
+  "en": "Mekdem Speciality Clinic",
   "am": null,
   "lat": 9.0069775,
   "lng": 38.8065373,
@@ -19163,45 +17603,6 @@
  },
  {
   "cat": "clinics",
-  "en": "SelamIsAHOE",
-  "am": null,
-  "lat": 9.0072011,
-  "lng": 38.811416,
-  "placeId": "ChIJyxDfaACFSxYR1bK7rRrQjQI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=SelamIsAHOE&query_place_id=ChIJyxDfaACFSxYR1bK7rRrQjQI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "SelamIsAHOE",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "A T M M Trading P L C",
-  "am": null,
-  "lat": 8.9997247,
-  "lng": 38.8060943,
-  "placeId": "ChIJUZnvV7KFSxYRtA8Nb5YJNbM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=A%20T%20M%20M%20Trading%20P%20L%20C&query_place_id=ChIJUZnvV7KFSxYRtA8Nb5YJNbM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "A T M M Trading P L C",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "Blueglimpse",
-  "am": null,
-  "lat": 9.0038644,
-  "lng": 38.8095599,
-  "placeId": "ChIJ0zqKiIuFSxYRSRYt1NJMsFo",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Blueglimpse&query_place_id=ChIJ0zqKiIuFSxYRSRYt1NJMsFo",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Blueglimpse",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
   "en": "Novo Care American Clinic",
   "am": null,
   "lat": 9.0084806,
@@ -19237,19 +17638,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Worku Belife Medium Clinic",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "MELLA MEDICAL CONSULTANCY PLC.",
-  "am": null,
-  "lat": 8.9964345,
-  "lng": 38.8069717,
-  "placeId": "ChIJm5ZrYgSbSxYRjOpGwz3aV8A",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=MELLA%20MEDICAL%20CONSULTANCY%20PLC.&query_place_id=ChIJm5ZrYgSbSxYRjOpGwz3aV8A",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "MELLA MEDICAL CONSULTANCY PLC.",
   "area": "gerji"
  },
  {
@@ -19331,7 +17719,7 @@
   "area": "gerji"
  },
  {
-  "cat": "clinics",
+  "cat": "education",
   "en": "Aderaye Day Care",
   "am": null,
   "lat": 8.9965634,
@@ -19381,45 +17769,6 @@
   "landmarkAm": null,
   "googleName": "Mechal veterinary clinic (ተንቀሳቃሽ)",
   "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "Geri",
-  "am": null,
-  "lat": 8.9956223,
-  "lng": 38.8142336,
-  "placeId": "ChIJU378SgCFSxYRlYFjAmCOH1g",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Geri&query_place_id=ChIJU378SgCFSxYRlYFjAmCOH1g",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Geri",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "Salem's Ethiopia",
-  "am": null,
-  "lat": 9.002534,
-  "lng": 38.8142175,
-  "placeId": "ChIJLc7tZeKESxYRa4Q56HqP8Nw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Salem%27s%20Ethiopia&query_place_id=ChIJLc7tZeKESxYRa4Q56HqP8Nw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Salem's Ethiopia",
-  "area": "gerji"
- },
- {
-  "cat": "clinics",
-  "en": "Medanit it solution",
-  "am": null,
-  "lat": 8.9690261,
-  "lng": 38.7790478,
-  "placeId": "ChIJScCHdghQ3IMR6uIJGwhjuTI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Medanit%20it%20solution&query_place_id=ChIJScCHdghQ3IMR6uIJGwhjuTI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Medanit it solution",
-  "area": "bole-michael"
  },
  {
   "cat": "beauty",
@@ -19799,7 +18148,7 @@
   "area": "gerji"
  },
  {
-  "cat": "beauty",
+  "cat": "pharmacies",
   "en": "AL NOOR PHARNACY",
   "am": null,
   "lat": 9.0016723,
@@ -19865,7 +18214,7 @@
  },
  {
   "cat": "hotels",
-  "en": "imperial hotel /sami building",
+  "en": "Imperial Hotel",
   "am": null,
   "lat": 9.0013421,
   "lng": 38.8013523,
@@ -19929,7 +18278,7 @@
   "area": "gerji"
  },
  {
-  "cat": "beauty",
+  "cat": "shops",
   "en": "BEL Mart",
   "am": null,
   "lat": 9.0007326,
@@ -20017,32 +18366,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Getch mens barber",
-  "area": "gerji"
- },
- {
-  "cat": "beauty",
-  "en": "GOFER",
-  "am": null,
-  "lat": 8.9961749,
-  "lng": 38.8107269,
-  "placeId": "ChIJLWNxXACFSxYRp3QbOPb0kUY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=GOFER&query_place_id=ChIJLWNxXACFSxYRp3QbOPb0kUY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "GOFER",
-  "area": "gerji"
- },
- {
-  "cat": "shops",
-  "en": "Roba",
-  "am": null,
-  "lat": 8.994543,
-  "lng": 38.8117162,
-  "placeId": "ChIJk1Iz8iiFSxYR1B7fMuYZsEQ",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Roba&query_place_id=ChIJk1Iz8iiFSxYR1B7fMuYZsEQ",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Roba",
   "area": "gerji"
  },
  {
@@ -20177,7 +18500,7 @@
  },
  {
   "cat": "shops",
-  "en": "ገርጂ አሌክስ ግሮሰሪ",
+  "en": "Gerji Alex Grocery",
   "am": "ገርጂ አሌክስ ግሮሰሪ",
   "lat": 8.9932375,
   "lng": 38.8077969,
@@ -20696,19 +19019,6 @@
   "area": "gerji"
  },
  {
-  "cat": "education",
-  "en": "berkit",
-  "am": null,
-  "lat": 9.0015381,
-  "lng": 38.8050963,
-  "placeId": "ChIJKV1yZSiFSxYRJtALPHof70c",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=berkit&query_place_id=ChIJKV1yZSiFSxYRJtALPHof70c",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "berkit",
-  "area": "gerji"
- },
- {
   "cat": "shops",
   "en": "Whiz Kids Workshop",
   "am": null,
@@ -20748,7 +19058,7 @@
   "area": "gerji"
  },
  {
-  "cat": "shops",
+  "cat": "education",
   "en": "Classy Fashion Design Acdamy",
   "am": null,
   "lat": 9.001429,
@@ -20774,8 +19084,8 @@
   "area": "gerji"
  },
  {
-  "cat": "education",
-  "en": "Sandwich world",
+  "cat": "cafes-restaurants",
+  "en": "Sandwich World",
   "am": null,
   "lat": 9.0019412,
   "lng": 38.8095334,
@@ -20810,19 +19120,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Bis intercontinental school",
-  "area": "gerji"
- },
- {
-  "cat": "education",
-  "en": "Higher Education",
-  "am": null,
-  "lat": 8.9959425,
-  "lng": 38.8097358,
-  "placeId": "ChIJTZbLsgiFSxYRXX4Y_EquRLw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Higher%20Education&query_place_id=ChIJTZbLsgiFSxYRXX4Y_EquRLw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Higher Education",
   "area": "gerji"
  },
  {
@@ -20904,19 +19201,6 @@
   "area": "gerji"
  },
  {
-  "cat": "education",
-  "en": "Gerji condominium parking",
-  "am": null,
-  "lat": 8.99559,
-  "lng": 38.8111004,
-  "placeId": "ChIJKQnmdP6FSxYRMuKYzpAakOw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Gerji%20condominium%20parking&query_place_id=ChIJKQnmdP6FSxYRMuKYzpAakOw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Gerji condominium parking",
-  "area": "gerji"
- },
- {
   "cat": "fitness",
   "en": "Sami Black Korean World Taekwondo Club and Kick Boxing",
   "am": null,
@@ -20983,19 +19267,6 @@
  },
  {
   "cat": "fitness",
-  "en": "GTZ condominiums",
-  "am": null,
-  "lat": 9.0001013,
-  "lng": 38.8117643,
-  "placeId": "ChIJHQu98tyFSxYR33HJqLGq8oI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=GTZ%20condominiums%20%28Gerji%29&query_place_id=ChIJHQu98tyFSxYR33HJqLGq8oI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "GTZ condominiums (Gerji)",
-  "area": "gerji"
- },
- {
-  "cat": "fitness",
   "en": "Glow gym",
   "am": null,
   "lat": 9.0013117,
@@ -21021,19 +19292,6 @@
   "area": "gerji"
  },
  {
-  "cat": "shops",
-  "en": "Network marketing",
-  "am": null,
-  "lat": 8.9957252,
-  "lng": 38.8048055,
-  "placeId": "ChIJ72Xr5z2FSxYRsYgZUTof4Cc",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Network%20marketing&query_place_id=ChIJ72Xr5z2FSxYRsYgZUTof4Cc",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Network marketing",
-  "area": "gerji"
- },
- {
   "cat": "hotels",
   "en": "Swiss Inn Nexus Hotel",
   "am": "ስዊስ ኢን ኔክሰስ ሆቴል",
@@ -21044,32 +19302,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Swiss Inn Nexus Hotel | Gerji | ስዊስ ኢን ኔክሰስ ሆቴል | ገርጂ",
-  "area": "gerji"
- },
- {
-  "cat": "fitness",
-  "en": "The Venue Warehouse",
-  "am": null,
-  "lat": 9.0056477,
-  "lng": 38.8201827,
-  "placeId": "ChIJQ10wn7qFSxYRdBcYZFm50Sc",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=The%20Venue%20Warehouse%20%7C%20Jackros&query_place_id=ChIJQ10wn7qFSxYRdBcYZFm50Sc",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "The Venue Warehouse | Jackros",
-  "area": "gerji"
- },
- {
-  "cat": "fitness",
-  "en": "Ebm Building — Jacros",
-  "am": "ኢ ቢ ኤም ህንጻ",
-  "lat": 9.0046052,
-  "lng": 38.8196305,
-  "placeId": "ChIJgZUquDSFSxYRYNaer9gCl0M",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Ebm%20Building%20%7C%20Jacros%20%7C%20%E1%8A%A2%20%E1%89%A2%20%E1%8A%A4%E1%88%9D%20%E1%88%85%E1%8A%95%E1%8C%BB%20%7C%20%E1%8C%83%E1%8A%AD%E1%88%AE%E1%88%B5&query_place_id=ChIJgZUquDSFSxYRYNaer9gCl0M",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Ebm Building | Jacros | ኢ ቢ ኤም ህንጻ | ጃክሮስ",
   "area": "gerji"
  },
  {
@@ -21269,7 +19501,7 @@
  },
  {
   "cat": "banks",
-  "en": "berhan bank Gerji Mebrat Hail Branch, Addis Ababa, Ethiopia",
+  "en": "berhan bank Gerji Mebrat Hail Branch",
   "am": null,
   "lat": 9.005319,
   "lng": 38.8089621,
@@ -21516,19 +19748,6 @@
  },
  {
   "cat": "banks",
-  "en": "Sheza Building",
-  "am": null,
-  "lat": 9.002291,
-  "lng": 38.8008218,
-  "placeId": "ChIJuVfdSj2FSxYRGl4OBIpPJug",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Sheza%20Building&query_place_id=ChIJuVfdSj2FSxYRGl4OBIpPJug",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Sheza Building",
-  "area": "gerji"
- },
- {
-  "cat": "banks",
   "en": "United Bank",
   "am": null,
   "lat": 9.0059915,
@@ -21551,19 +19770,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Dashen Bank",
-  "area": "gerji"
- },
- {
-  "cat": "banks",
-  "en": "EMS Gerji branch",
-  "am": null,
-  "lat": 8.9945141,
-  "lng": 38.8132041,
-  "placeId": "ChIJ_YDhLy6FSxYRf28HbxJR4VE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=EMS%20Gerji%20branch&query_place_id=ChIJ_YDhLy6FSxYRf28HbxJR4VE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "EMS Gerji branch",
   "area": "gerji"
  },
  {
@@ -21594,8 +19800,8 @@
  },
  {
   "cat": "hotels",
-  "en": "Zenagode Building — Flora Hotel",
-  "am": "ዘናጎዴ ህንፃ",
+  "en": "Flora Hotel",
+  "am": "ፍሎራ ሆቴል",
   "lat": 9.0007399,
   "lng": 38.8137238,
   "placeId": "ChIJYT_C6vSFSxYR1cKKKDI4xVE",
@@ -21619,7 +19825,7 @@
   "area": "gerji"
  },
  {
-  "cat": "beauty",
+  "cat": "hotels",
   "en": "Fountain Hotel & SPA",
   "am": null,
   "lat": 9.0033763,
@@ -21633,19 +19839,6 @@
  },
  {
   "cat": "hotels",
-  "en": "imperial",
-  "am": null,
-  "lat": 8.9957969,
-  "lng": 38.8103297,
-  "placeId": "ChIJ76hq4RqFSxYRlG_tNo7ehoY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=imperial&query_place_id=ChIJ76hq4RqFSxYRlG_tNo7ehoY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "imperial",
-  "area": "gerji"
- },
- {
-  "cat": "beauty",
   "en": "Triple-e Hotel and Spa",
   "am": null,
   "lat": 9.0082951,
@@ -21737,19 +19930,6 @@
  },
  {
   "cat": "worship",
-  "en": "Gerji mebrat haile",
-  "am": null,
-  "lat": 9.0047355,
-  "lng": 38.8099521,
-  "placeId": "ChIJsZ4mAQCbSxYRmbDD66z-RjM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Gerji%20mebrat%20haile&query_place_id=ChIJsZ4mAQCbSxYRmbDD66z-RjM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Gerji mebrat haile",
-  "area": "gerji"
- },
- {
-  "cat": "worship",
   "en": "FBI church Gerji mebrat hail",
   "am": null,
   "lat": 9.0059165,
@@ -21776,7 +19956,7 @@
  },
  {
   "cat": "worship",
-  "en": "የቦሌ ኆኅተ ብርሃን ቅድስት ድንግል ማርያም ካቴድራል",
+  "en": "Bole Hohete Birhan St. Mary Cathedral",
   "am": "የቦሌ ኆኅተ ብርሃን ቅድስት ድንግል ማርያም ካቴድራል",
   "lat": 8.9987899,
   "lng": 38.8021455,
@@ -21876,19 +20056,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Winners Life International church",
-  "area": "gerji"
- },
- {
-  "cat": "worship",
-  "en": "Malkam wetet — marsil Tv",
-  "am": null,
-  "lat": 8.9968875,
-  "lng": 38.8053783,
-  "placeId": "ChIJv_7SeMeFSxYRLECtjIFA7-c",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Malkam%20wetet%20%28marsil%20Tv%29&query_place_id=ChIJv_7SeMeFSxYRLECtjIFA7-c",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Malkam wetet (marsil Tv)",
   "area": "gerji"
  },
  {
@@ -22152,7 +20319,7 @@
   "area": "gerji"
  },
  {
-  "cat": "cafes-restaurants",
+  "cat": "shops",
   "en": "Smart kitchen electronics",
   "am": null,
   "lat": 9.0038767,
@@ -22308,7 +20475,7 @@
   "area": "gerji"
  },
  {
-  "cat": "shops",
+  "cat": "services",
   "en": "Tesfaye techale Dinamo & Generator maintainance",
   "am": null,
   "lat": 9.001301,
@@ -22543,19 +20710,6 @@
  },
  {
   "cat": "worship",
-  "en": "Fnan",
-  "am": null,
-  "lat": 8.9961144,
-  "lng": 38.789515,
-  "placeId": "ChIJI8e4i7iFSxYR-X1GAryUul4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Fnan&query_place_id=ChIJI8e4i7iFSxYR-X1GAryUul4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Fnan",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "worship",
   "en": "Hebron Faith Life Church and Hebron Bible School",
   "am": null,
   "lat": 8.9946651,
@@ -22578,19 +20732,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Phillipisiyos Church",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "worship",
-  "en": "Bole Medhanialem Church Noh",
-  "am": null,
-  "lat": 8.9953572,
-  "lng": 38.7894681,
-  "placeId": "ChIJ3_FmRgCFSxYRw1iFHOF1ONI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20Medhanialem%20Church%20Noh&query_place_id=ChIJ3_FmRgCFSxYRw1iFHOF1ONI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole Medhanialem Church Noh",
   "area": "bole-medhanialem"
  },
  {
@@ -22643,19 +20784,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Full Pentecostal Church Ethiopia",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "worship",
-  "en": "Designer Nuraddis",
-  "am": null,
-  "lat": 8.9956831,
-  "lng": 38.7883484,
-  "placeId": "ChIJD5zwRPuFSxYRbjO95F0GLp4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Designer%20Nuraddis&query_place_id=ChIJD5zwRPuFSxYRbjO95F0GLp4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Designer Nuraddis",
   "area": "bole-medhanialem"
  },
  {
@@ -22816,19 +20944,6 @@
  },
  {
   "cat": "bakeries",
-  "en": "Fatumajibril",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJM0H3IzeFSxYRoflE1-vD6_4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Fatumajibril&query_place_id=ChIJM0H3IzeFSxYRoflE1-vD6_4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Fatumajibril",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "bakeries",
   "en": "Ruhama Bakery No.2",
   "am": null,
   "lat": null,
@@ -22838,19 +20953,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Ruhama Bakery No.2",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "bakeries",
-  "en": "zeyasitewekafi Video editor",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJwR_CvD-FSxYR3mpXvooBm6U",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=zeyasitewekafi%20Video%20editor&query_place_id=ChIJwR_CvD-FSxYR3mpXvooBm6U",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "zeyasitewekafi Video editor",
   "area": "bole-rwanda"
  },
  {
@@ -22864,19 +20966,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "bobo foods",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "bakeries",
-  "en": "Jale Tube",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJ20Pg7xaFSxYRWHmhnhxsHBg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Jale%20Tube&query_place_id=ChIJ20Pg7xaFSxYRWHmhnhxsHBg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Jale Tube",
   "area": "bole-rwanda"
  },
  {
@@ -22920,19 +21009,6 @@
  },
  {
   "cat": "clinics",
-  "en": "HCG — Hakimslink Consultancy, Ethiopia",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJSY3kiZeFSxYRZtKUUhvIV5w",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=HCG%20-%20Hakimslink%20Consultancy%2C%20Ethiopia&query_place_id=ChIJSY3kiZeFSxYRZtKUUhvIV5w",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "HCG - Hakimslink Consultancy, Ethiopia",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "clinics",
   "en": "HAM Addis Dental Clinic",
   "am": null,
   "lat": null,
@@ -22955,19 +21031,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "The Suisse Clinic",
-  "area": "bole-medhanialem"
- },
- {
-  "cat": "clinics",
-  "en": "CELL HEALTHCARE SOLUTIONS",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJQ1V5oIOFSxYRvDHCKwQ4ZqA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=CELL%20HEALTHCARE%20SOLUTIONS&query_place_id=ChIJQ1V5oIOFSxYRvDHCKwQ4ZqA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "CELL HEALTHCARE SOLUTIONS",
   "area": "bole-medhanialem"
  },
  {
@@ -23049,19 +21112,6 @@
   "area": "bole-medhanialem"
  },
  {
-  "cat": "beauty",
-  "en": "Awlo Business center",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJJ-j9uQKFSxYR2jOyzSQX3qI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Awlo%20Business%20center&query_place_id=ChIJJ-j9uQKFSxYR2jOyzSQX3qI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Awlo Business center",
-  "area": "bole-medhanialem"
- },
- {
   "cat": "shops",
   "en": "Yem fashion",
   "am": null,
@@ -23128,19 +21178,6 @@
  },
  {
   "cat": "education",
-  "en": "Abdenaf Asefa",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJYaHHtPWFSxYRoHxMm-XJhMI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Abdenaf%20Asefa&query_place_id=ChIJYaHHtPWFSxYRoHxMm-XJhMI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Abdenaf Asefa",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "education",
   "en": "Little Steps International School",
   "am": null,
   "lat": null,
@@ -23192,19 +21229,6 @@
   "area": "bole-rwanda"
  },
  {
-  "cat": "fitness",
-  "en": "one stock",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJ7U_KZVyFSxYRtnjJ9D_2zmE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=one%20stock&query_place_id=ChIJ7U_KZVyFSxYRtnjJ9D_2zmE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "one stock",
-  "area": "bole-rwanda"
- },
- {
   "cat": "clinics",
   "en": "Health",
   "am": null,
@@ -23215,71 +21239,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Health",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "fitness",
-  "en": "Kira boss",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJx4jaD26FSxYR1GnWnOZnFH0",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Kira%20boss&query_place_id=ChIJx4jaD26FSxYR1GnWnOZnFH0",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Kira boss",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "fitness",
-  "en": "Daniel solomn",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJ_VjrTG2FSxYRwzgQg9P1jp4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Daniel%20solomn&query_place_id=ChIJ_VjrTG2FSxYRwzgQg9P1jp4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Daniel solomn",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "fitness",
-  "en": "Ama promo",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJkfyuA0qFSxYRRKkYGg1Nshk",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Ama%20promo&query_place_id=ChIJkfyuA0qFSxYRRKkYGg1Nshk",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Ama promo",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "fitness",
-  "en": "Content matters",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJHbWygh6FSxYRvA1jz44AXF4",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Content%20matters&query_place_id=ChIJHbWygh6FSxYRvA1jz44AXF4",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Content matters",
-  "area": "bole-rwanda"
- },
- {
-  "cat": "fitness",
-  "en": "Mina Teach AI",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJlZMMcXeFSxYRb1DpUabU1fg",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Mina%20Teach%20AI&query_place_id=ChIJlZMMcXeFSxYRb1DpUabU1fg",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Mina Teach AI",
   "area": "bole-rwanda"
  },
  {
@@ -23294,19 +21253,6 @@
   "landmarkAm": null,
   "googleName": "Bank of Abyssinia Ruwanda mazoria Branch",
   "area": "bole-rwanda"
- },
- {
-  "cat": "worship",
-  "en": "Bole Michael",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJreaczl2ESxYR8gkLca8wxOY",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20Michael&query_place_id=ChIJreaczl2ESxYR8gkLca8wxOY",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole Michael",
-  "area": "bole-michael"
  },
  {
   "cat": "worship",
@@ -23739,19 +21685,6 @@
  },
  {
   "cat": "bakeries",
-  "en": "አሊ አደም",
-  "am": "አሊ አደም",
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJAXvoDwCFSxYR9wA03IPteJA",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E1%8A%A0%E1%88%8A%20%E1%8A%A0%E1%8B%B0%E1%88%9D&query_place_id=ChIJAXvoDwCFSxYR9wA03IPteJA",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "አሊ አደም",
-  "area": "bole-michael"
- },
- {
-  "cat": "bakeries",
   "en": "Gubel bakery 2",
   "am": null,
   "lat": null,
@@ -23869,7 +21802,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Leman speciality Dental clinic Addis Ababa Ethiopia",
+  "en": "Leman speciality Dental clinic",
   "am": null,
   "lat": null,
   "lng": null,
@@ -23947,19 +21880,6 @@
  },
  {
   "cat": "beauty",
-  "en": "Tayech dubisa",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJBdjUbACFSxYRY2EeCsaDtEI",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Tayech%20dubisa&query_place_id=ChIJBdjUbACFSxYRY2EeCsaDtEI",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Tayech dubisa",
-  "area": "bole-michael"
- },
- {
-  "cat": "beauty",
   "en": "Lunessa Hair Lounge",
   "am": null,
   "lat": null,
@@ -23995,19 +21915,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "WoW Massage",
-  "area": "bole-michael"
- },
- {
-  "cat": "worship",
-  "en": "Bole Arabsa",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJq8E0BACFSxYRrDUN_e8yTeE",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bole%20Arabsa&query_place_id=ChIJq8E0BACFSxYRrDUN_e8yTeE",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Bole Arabsa",
   "area": "bole-michael"
  },
  {
@@ -24271,19 +22178,6 @@
   "area": "gerji"
  },
  {
-  "cat": "fitness",
-  "en": "Impact Life Coach-Merga Getachew",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJTaRWg2-FSxYRjrWq_1n9X-M",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Impact%20Life%20Coach-Merga%20Getachew&query_place_id=ChIJTaRWg2-FSxYRjrWq_1n9X-M",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Impact Life Coach-Merga Getachew",
-  "area": "gerji"
- },
- {
   "cat": "banks",
   "en": "Berhan bank",
   "am": null,
@@ -24311,7 +22205,7 @@
  },
  {
   "cat": "banks",
-  "en": "Visionfund Micro Finance Institution Share Company",
+  "en": "Visionfund Micro Finance Institution",
   "am": null,
   "lat": null,
   "lng": null,
@@ -24320,19 +22214,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Visionfund Micro Finance Institution Share Company",
-  "area": "gerji"
- },
- {
-  "cat": "banks",
-  "en": "My Ekub",
-  "am": null,
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJXVqADw2FSxYR5-ulQhT52I0",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=My%20Ekub&query_place_id=ChIJXVqADw2FSxYR5-ulQhT52I0",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "My Ekub",
   "area": "gerji"
  },
  {
@@ -24346,19 +22227,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "Addis Kidan Baptist Church",
-  "area": "gerji"
- },
- {
-  "cat": "worship",
-  "en": "ጃክሮስ ሜታ",
-  "am": "ጃክሮስ ሜታ",
-  "lat": null,
-  "lng": null,
-  "placeId": "ChIJg0BMZgCFSxYRL0wdl2AUucw",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=%E1%8C%83%E1%8A%AD%E1%88%AE%E1%88%B5%20%E1%88%9C%E1%89%B3&query_place_id=ChIJg0BMZgCFSxYRL0wdl2AUucw",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "ጃክሮስ ሜታ",
   "area": "gerji"
  },
  {

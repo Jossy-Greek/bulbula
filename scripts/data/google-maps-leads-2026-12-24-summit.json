@@ -274,7 +274,7 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "Yami Coffee summit branch ☕️",
+  "en": "Yami Coffee — Summit",
   "am": null,
   "lat": 9.011195,
   "lng": 38.852864,
@@ -1054,8 +1054,8 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "ሳቤህ ሽሮ Sabehi Shiro",
-  "am": "ሳቤህ ሽሮ Sabehi Shiro",
+  "en": "Sabehi Shiro",
+  "am": "ሳቤህ ሽሮ",
   "lat": 8.989116,
   "lng": 38.858948,
   "placeId": "ChIJrfNDKiKbSxYRqIAzio7JDkI",
@@ -1587,8 +1587,8 @@
  },
  {
   "cat": "cafes-restaurants",
-  "en": "ማራኪ ጃንቦ ሀውስ Maraki Jambo House",
-  "am": "ማራኪ ጃንቦ ሀውስ Maraki Jambo House",
+  "en": "Maraki Jambo House",
+  "am": "ማራኪ ጃንቦ ሀውስ",
   "lat": 8.985629,
   "lng": 38.857936,
   "placeId": "ChIJU8l8ymqbSxYR-uOtK9VhgL0",
@@ -1821,7 +1821,7 @@
  },
  {
   "cat": "clinics",
-  "en": "Pommy Pediatric Center/",
+  "en": "Pommy Pediatric Center",
   "am": "ፖሚ የልጆች ህክምና ማዕከል",
   "lat": 9.010828,
   "lng": 38.851257,
@@ -2198,7 +2198,7 @@
  },
  {
   "cat": "shops",
-  "en": "Afrosouls Market/Marketing",
+  "en": "Afrosouls Market",
   "am": null,
   "lat": 8.996743,
   "lng": 38.842957,
@@ -3368,8 +3368,8 @@
  },
  {
   "cat": "beauty",
-  "en": "አፎሚያ የወንዶች የውበት ሳሎን Afomiya Barbershop",
-  "am": "አፎሚያ የወንዶች የውበት ሳሎን Afomiya Barbershop",
+  "en": "Afomiya Barbershop",
+  "am": "አፎሚያ የወንዶች የውበት ሳሎን",
   "lat": 8.994873,
   "lng": 38.861407,
   "placeId": "ChIJM5PCC-ubSxYRNSOadxZFfUY",
@@ -4421,7 +4421,7 @@
  },
  {
   "cat": "services",
-  "en": "Auto Spa car detailing and wash/",
+  "en": "Auto Spa Car Detailing and Wash",
   "am": "አውቶ ስፓ የመኪና እጥበት",
   "lat": 9.010764,
   "lng": 38.843088,
@@ -4482,19 +4482,6 @@
   "landmarkEn": null,
   "landmarkAm": null,
   "googleName": "ኢዮበኒ የመኪና እጥበት | Eyobeni Car wash",
-  "area": "summit"
- },
- {
-  "cat": "services",
-  "en": "Car wash",
-  "am": null,
-  "lat": 8.996393,
-  "lng": 38.842501,
-  "placeId": "ChIJ83vpeACbSxYRLOw9LCxi5kM",
-  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Car%20wash&query_place_id=ChIJ83vpeACbSxYRLOw9LCxi5kM",
-  "landmarkEn": null,
-  "landmarkAm": null,
-  "googleName": "Car wash",
   "area": "summit"
  },
  {
@@ -4759,7 +4746,7 @@
  },
  {
   "cat": "beauty",
-  "en": "Alex barber shop💈",
+  "en": "Alex Barber Shop",
   "am": null,
   "lat": null,
   "lng": null,
